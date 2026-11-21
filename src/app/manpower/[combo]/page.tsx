@@ -81,9 +81,32 @@ const SERVICE_SLUG_ALIASES: Record<string, string> = {
   "cleaning": "housekeeping",
   "facility-management": "housekeeping",
   "mep": "mep-maintenance",
+
+  // Karnataka Regional & Vernacular B2B Shorthands
+  "hamali-labour": "loading-unloading-labour",
+  "coolie-contractor": "loading-unloading-labour",
+  "apmc-hamali": "loading-unloading-labour",
+  "truck-unloading-labour": "loading-unloading-labour",
+  "container-stuffing": "loading-unloading-labour",
+  "forklift-operator": "warehouse-manpower-supply",
+  "bopt-operator": "warehouse-manpower-supply",
+  "wireman": "industrial-electrician-contractors",
+  "ht-lt-electrician": "industrial-electrician-contractors",
+  "substation-electrician": "industrial-electrician-contractors",
+  "chiller-operator": "hvac-ac-maintenance-staffing",
+  "cold-storage-refrigeration": "hvac-ac-maintenance-staffing",
+  "pallet-makers": "carpentry-painting-civil-labour",
+  "crate-makers": "carpentry-painting-civil-labour",
+  "shed-painting": "carpentry-painting-civil-labour",
+  "cnc-operator": "industrial-factory-workers",
+  "vmc-operator": "industrial-factory-workers",
+  "machine-operators": "industrial-factory-workers",
+  "assembly-helpers": "industrial-factory-workers",
+  "garment-helpers": "industrial-factory-workers",
 };
 
 const CITY_SLUG_ALIASES: Record<string, string> = {
+  // West Bengal Aliases
   calcutta: "kolkata",
   haora: "howrah",
   berhampore: "baharampur",
@@ -96,6 +119,35 @@ const CITY_SLUG_ALIASES: Record<string, string> = {
   "new-town-rajarhat": "new-town",
   "rajarhat-new-town": "new-town",
   "bardhaman-town": "burdwan",
+
+  // Karnataka Regional Aliases & KIADB Cluster Shorthands
+  bangalore: "bengaluru",
+  "bengaluru-urban": "bengaluru",
+  "bengaluru-rural": "devanahalli",
+  mysore: "mysore",
+  hubli: "hubli",
+  "hubli-dharwad": "hubli-and-dharwad",
+  dharwad: "hubli-and-dharwad",
+  mangalore: "mangalore",
+  belgaum: "belgaum",
+  bellary: "bellary",
+  gulbarga: "gulbarga",
+  tumkur: "tumkur",
+  bijapur: "bijapur",
+  shimoga: "shimoga",
+  chikmagalur: "chikmagalur",
+  coorg: "kodagu",
+  madikeri: "kodagu",
+  hospet: "hospet",
+  "peenya-industrial-area": "peenya",
+  "bommasandra-industrial-area": "bommasandra",
+  "jigani-industrial-area": "jigani",
+  "bidadi-industrial-area": "bidadi",
+  "harohalli-industrial-area": "harohalli",
+  "narasapura-industrial-area": "narasapura",
+  "vemagal-industrial-area": "vemgal",
+  "dobbaspet-industrial-area": "dobbaspet",
+  "vasanthanarasapura-industrial-area": "vasanthanarasapura",
 };
 
 function resolveServiceSlug(rawService: string): string | null {

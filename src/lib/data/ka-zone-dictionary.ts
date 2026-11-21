@@ -804,6 +804,48 @@ export const KA_ZONE_DICTIONARY: Record<string, KALocationProfile> = {
     "policeJurisdiction": "Karnataka State Police",
     "labourDepartmentOffice": "Deputy Labour Commissioner Office, Uttara Kannada Jurisdiction (Karmika Bhavana)",
     "labourWelfareFundRule": "Karnataka Labour Welfare Fund (Employee ₹50 / Employer ₹100 annual - Dec deduction)"
+  },
+  "chamarajanagar": {
+    "slug": "chamarajanagar",
+    "name": "Chamarajanagar",
+    "district": "Chamarajanagar",
+    "tier": 3,
+    "wageZone": 3,
+    "kiadbZone": 1,
+    "statutoryMinimumWageNote": "Karnataka Minimum Wages Act (Zone 3) — Unskilled ₹20,350 / Semi-Skilled ₹22,282 / Skilled ₹24,407 per month (effective April 2026 – March 2027) with full statutory EPF (13%), ESIC (3.25%), Bonus & KLWF remittances.",
+    "nearestCommandHQ": "Mysuru Hebbal & Nanjangud Industrial Operations Hub",
+    "deploymentSlaHours": 4,
+    "policeJurisdiction": "Chamarajanagar District Police",
+    "labourDepartmentOffice": "Assistant Labour Commissioner Office, Chamarajanagar Jurisdiction (Karmika Bhavana)",
+    "labourWelfareFundRule": "Karnataka Labour Welfare Fund (Employee ₹50 / Employer ₹100 annual - Dec deduction)"
+  },
+  "chikkaballapur": {
+    "slug": "chikkaballapur",
+    "name": "Chikkaballapur",
+    "district": "Chikkaballapur",
+    "tier": 3,
+    "wageZone": 3,
+    "kiadbZone": 2,
+    "statutoryMinimumWageNote": "Karnataka Minimum Wages Act (Zone 3) — Unskilled ₹20,350 / Semi-Skilled ₹22,282 / Skilled ₹24,407 per month (effective April 2026 – March 2027) with full statutory EPF (13%), ESIC (3.25%), Bonus & KLWF remittances.",
+    "nearestCommandHQ": "Devanahalli Aerospace & North Bengaluru Operations Desk",
+    "deploymentSlaHours": 2,
+    "policeJurisdiction": "Chikkaballapur District Police",
+    "labourDepartmentOffice": "Assistant Labour Commissioner Office, Chikkaballapur Jurisdiction (Karmika Bhavana)",
+    "labourWelfareFundRule": "Karnataka Labour Welfare Fund (Employee ₹50 / Employer ₹100 annual - Dec deduction)"
+  },
+  "kodagu": {
+    "slug": "kodagu",
+    "name": "Kodagu",
+    "district": "Kodagu",
+    "tier": 3,
+    "wageZone": 3,
+    "kiadbZone": 1,
+    "statutoryMinimumWageNote": "Karnataka Minimum Wages Act (Zone 3) — Unskilled ₹20,350 / Semi-Skilled ₹22,282 / Skilled ₹24,407 per month (effective April 2026 – March 2027) with full statutory EPF (13%), ESIC (3.25%), Bonus & KLWF remittances.",
+    "nearestCommandHQ": "Mysuru Hebbal & Nanjangud Industrial Operations Hub",
+    "deploymentSlaHours": 4,
+    "policeJurisdiction": "Kodagu District Police",
+    "labourDepartmentOffice": "Assistant Labour Commissioner Office, Madikeri/Kodagu Jurisdiction (Karmika Bhavana)",
+    "labourWelfareFundRule": "Karnataka Labour Welfare Fund (Employee ₹50 / Employer ₹100 annual - Dec deduction)"
   }
 };
 

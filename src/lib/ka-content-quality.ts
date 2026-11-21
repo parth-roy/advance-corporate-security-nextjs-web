@@ -44,7 +44,8 @@ export const KA_ENRICHED_DICTIONARY_SLUGS: ReadonlySet<string> = new Set([
   "electronic-city", "marathahalli", "bellandur", "bommasandra", "jigani", "bidadi",
   "harohalli", "dobbaspet", "nelamangala", "malur", "narasapura", "vemgal", "kgf",
   "hoskote", "devanahalli", "doddaballapur", "vasanthanarasapura", "nanjangud",
-  "hebbal-mysore", "baikampady", "koppal", "yadgir", "karwar"
+  "hebbal-mysore", "baikampady", "koppal", "yadgir", "karwar",
+  "chamarajanagar", "chikkaballapur", "kodagu"
 ]);
 
 /**

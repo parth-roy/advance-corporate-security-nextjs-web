@@ -9,7 +9,12 @@ import { ACS_SERVICES } from "@/lib/services";
 import { getAllCorridors } from "@/lib/corridors";
 import { getAllIndustrialParks } from "@/lib/industrialParks";
 import { WB_ZONE_DICTIONARY } from "@/lib/data/wb-zone-dictionary";
-import { buildBreadcrumbSchema, serializeJsonLd } from "@/lib/schema";
+import { KA_ZONE_DICTIONARY } from "@/lib/data/ka-zone-dictionary";
+import {
+  buildBreadcrumbSchema,
+  buildKarnatakaStateHubGraphSchema,
+  serializeJsonLd,
+} from "@/lib/schema";
 
 interface Params { state: string; }
 
@@ -34,6 +39,27 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { state: stateSlug } = await params;
   const stateName = STATE_NAMES[stateSlug] ?? stateSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+  if (stateSlug === "karnataka") {
+    return {
+      title: "B2B Blue-Collar Manpower & Industrial Staffing Agency in Karnataka | Advance Corporate Security",
+      description: "Hire 5 to 500+ verified factory helpers, warehouse hamali labour, HT/LT electricians, machine operators, and PSARA security across all 31 Karnataka districts. 100% CLRA, EPF, ESIC & KAE 411 compliant.",
+      keywords: [
+        "manpower supply Karnataka",
+        "labour contractor Bengaluru",
+        "warehouse loading unloading labour Hoskote",
+        "industrial electrician Peenya",
+        "factory helpers Bidadi",
+        "KIADB manpower agency",
+        "PSARA security Karnataka",
+        "hamali contractor Bengaluru",
+        "contract labour supplier Karnataka",
+        "Advance Corporate Security Karnataka",
+      ],
+      alternates: { canonical: `${siteConfig.url}/location/state/karnataka` },
+    };
+  }
+
   const title = `Security & Facility Management Services in ${stateName}`;
   const description = `ACS provides PSARA-licensed security guard services, facility management, and manpower outsourcing across all major cities in ${stateName}. ISO 9001:2015 certified. 25+ years. Get free quote.`;
   return {
@@ -59,6 +85,12 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbSchema(breadcrumbs)) }} />
+      {stateSlug === "karnataka" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildKarnatakaStateHubGraphSchema()) }}
+        />
+      )}
 
       <section className="bg-gradient-to-br from-navy to-navy-light text-white py-16">
         <div className="container-acs">
@@ -75,14 +107,27 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
               ))}
             </ol>
           </nav>
-          <span className="badge-sky mb-4 inline-block">🗺️ {stateName}</span>
+          <span className="badge-sky mb-4 inline-block">
+            {stateSlug === "karnataka" ? "🗺️ Karnataka — All 31 Districts & 80+ KIADB Clusters" : `🗺️ ${stateName}`}
+          </span>
           <h1 className="text-white font-roboto font-black text-3xl sm:text-5xl leading-tight mb-4">
-            Security &amp; Facility Management Services in {stateName}
+            {stateSlug === "karnataka"
+              ? "B2B Blue-Collar Manpower, Industrial Staffing & IFM Partner in Karnataka"
+              : `Security & Facility Management Services in ${stateName}`}
           </h1>
           <p className="text-sky-200 text-lg mb-8 max-w-2xl">
-            ACS provides PSARA-licensed security guard services, integrated facility management, and manpower outsourcing across {stateCities.length}+ cities in {stateName}.
+            {stateSlug === "karnataka"
+              ? `ACS deploys 5 to 500+ verified factory helpers, warehouse hamali labour, HT/LT electricians, machine operators, and PSARA security across all 31 districts of Karnataka. 100% compliant with Notification No. KAE 411 LWA 2023, CLRA, EPF, and ESIC.`
+              : `ACS provides PSARA-licensed security guard services, integrated facility management, and manpower outsourcing across ${stateCities.length}+ cities in ${stateName}.`}
           </p>
-          <Link href="/contact" className="btn-primary">Get Free Quote</Link>
+          <div className="flex flex-wrap gap-4 items-center">
+            <Link href="/contact" className="btn-primary">Request Commercial Quotation</Link>
+            {stateSlug === "karnataka" && (
+              <Link href="/procurement/security-minimum-wages-karnataka" className="btn-secondary">
+                📊 Karnataka Minimum Wages 2026–27
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 
@@ -214,6 +259,151 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
                       ))}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                         {wbParks.map((p) => (
+                          <Link
+                            key={p.slug}
+                            href={`/industrial-parks/${p.slug}`}
+                            className="p-3 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/30 transition-colors"
+                          >
+                            <div className="font-bold text-xs text-navy">🏭 {p.name}</div>
+                            <div className="text-[11px] text-slate-500 mt-0.5">{p.location}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </>
+        );
+      })()}
+
+      {stateSlug === "karnataka" && (() => {
+        const kaProfiles = Object.values(KA_ZONE_DICTIONARY);
+        const districtMap = new Map<string, typeof kaProfiles>();
+        for (const prof of kaProfiles) {
+          const arr = districtMap.get(prof.district) || [];
+          arr.push(prof);
+          districtMap.set(prof.district, arr);
+        }
+        const districts = Array.from(districtMap.entries()).sort(([a], [b]) => a.localeCompare(b));
+        const kaCorridors = getAllCorridors().filter((c) => c.state === "Karnataka");
+        const kaParks = getAllIndustrialParks().filter((p) => p.location.includes("Karnataka"));
+        const blueCollarServices = ACS_SERVICES.filter((s) =>
+          [
+            "loading-unloading-labour",
+            "warehouse-manpower-supply",
+            "industrial-factory-workers",
+            "industrial-electrician-contractors",
+            "commercial-plumbing-contractors",
+            "hvac-ac-maintenance-staffing",
+            "carpentry-painting-civil-labour",
+            "office-support-peon-pantry-staff",
+            "commercial-shifting-relocation-labour",
+            "security-guard",
+          ].includes(s.slug)
+        );
+
+        return (
+          <>
+            {/* Karnataka Statutory Compliance Shield Banner */}
+            <section className="bg-sky-50 border-y border-sky-100 py-8">
+              <div className="container-acs">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div>
+                    <span className="badge-sky mb-2 inline-block">⚖️ Karnataka Statutory Compliance Shield</span>
+                    <h2 className="text-navy font-roboto font-bold text-xl sm:text-2xl">
+                      100% Compliant with Karnataka Labour Department Notification No. KAE 411 LWA 2023
+                    </h2>
+                    <p className="text-slate-600 text-sm mt-1 max-w-3xl">
+                      Unified wage framework across Zone 1 (BBMP/Greater Bengaluru), Zone 2 (City Corporations &amp; District HQs), and Zone 3 (Taluks). Complete EPF (13%), ESIC (3.25%), KLWF (₹50/₹100), and CLRA Form V verification.
+                    </p>
+                  </div>
+                  <Link
+                    href="/procurement/security-minimum-wages-karnataka"
+                    className="btn-primary text-xs shrink-0 whitespace-nowrap"
+                  >
+                    View Karnataka Wage Rate Card →
+                  </Link>
+                </div>
+              </div>
+            </section>
+
+            {/* 31 Districts Grid */}
+            <section className="section-py bg-slate-50 border-t border-slate-200">
+              <div className="container-acs">
+                <div className="text-center mb-10">
+                  <p className="section-label">All {districts.length} Districts Covered</p>
+                  <h2 className="text-navy">Karnataka District-by-District Industrial Manpower &amp; Security Network</h2>
+                  <div className="divider-sky mx-auto" />
+                  <p className="text-gray-600 mt-3 text-sm max-w-2xl mx-auto">
+                    Active B2B workforce deployment across all {districts.length} districts of Karnataka covering 80+ KIADB/KSSIDC industrial estates with 12–24h mobilization SLAs.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {districts.map(([district, hubs]) => (
+                    <div key={district} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <h3 className="font-roboto font-bold text-navy text-base">{district}</h3>
+                        <span className="text-xs font-mono bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded-full">
+                          {hubs.length} {hubs.length === 1 ? "Hub" : "Hubs"}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {hubs.map((h) => (
+                          <Link
+                            key={h.slug}
+                            href={`/location/${h.slug}`}
+                            className="text-xs px-2.5 py-1 rounded-md bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 hover:border-sky-300 transition-colors"
+                          >
+                            {h.name} (Zone {h.wageZone})
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Blue-Collar & Industrial Trades */}
+            <section className="section-py bg-white border-t border-slate-200">
+              <div className="container-acs">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                  <div>
+                    <p className="section-label">10 Blue-Collar &amp; Facility Pillars</p>
+                    <h2 className="text-navy text-2xl font-roboto font-bold mb-4">Karnataka Trade Verticals</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {blueCollarServices.map((svc) => (
+                        <Link
+                          key={svc.slug}
+                          href={`/services/${svc.slug}`}
+                          className="p-3.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/40 transition-all block"
+                        >
+                          <div className="font-bold text-sm text-navy">{svc.icon} {svc.shortName}</div>
+                          <p className="text-xs text-slate-500 mt-1 line-clamp-2">{svc.description}</p>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="section-label">KIADB Mega Parks, SEZs &amp; Highways</p>
+                    <h2 className="text-navy text-2xl font-roboto font-bold mb-4">Karnataka Corridors &amp; Industrial Parks</h2>
+                    <div className="space-y-3">
+                      {kaCorridors.map((c) => (
+                        <Link
+                          key={c.slug}
+                          href={`/corridors/${c.slug}`}
+                          className="block p-3.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:bg-amber-50 transition-colors"
+                        >
+                          <div className="font-bold text-sm text-navy">🛣️ {c.name}</div>
+                          <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">{c.description}</p>
+                        </Link>
+                      ))}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        {kaParks.map((p) => (
                           <Link
                             key={p.slug}
                             href={`/industrial-parks/${p.slug}`}

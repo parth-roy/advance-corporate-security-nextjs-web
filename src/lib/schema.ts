@@ -945,3 +945,122 @@ export function buildBlueCollarServiceSchema({
     },
   };
 }
+
+/**
+ * Production-ready JSON-LD @graph schema for the Karnataka state hub.
+ * Structured for EmploymentAgency + LocalBusiness + Service Catalog + BreadcrumbList.
+ */
+export function buildKarnatakaStateHubGraphSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['Organization', 'EmploymentAgency', 'LocalBusiness'],
+        '@id': `${siteConfig.url}/#organization`,
+        name: 'Advance Corporate Security',
+        alternateName: [
+          'Advanced Corporate Security',
+          'Advance Corporate Security & Integrated Manpower Services',
+        ],
+        url: siteConfig.url,
+        foundingDate: '2001',
+        slogan: '25+ Years of B2B Blue-Collar Manpower, Industrial Staffing & Integrated Facility Management',
+        description:
+          'Founded over 25 years ago, Advance Corporate Security is a pan-regional B2B blue-collar manpower contractor, registered labour supplier, and integrated facility management (IFM) provider serving all 31 districts of Karnataka. We supply 5 to 500+ verified loading-unloading workers, industrial electricians, commercial plumbers, HVAC technicians, carpenters, factory helpers, machine operators, mechanized housekeeping teams, office movers, and PSARA-licensed security guards.',
+        areaServed: [
+          { '@type': 'State', name: 'Karnataka', sameAs: 'https://en.wikipedia.org/wiki/Karnataka' },
+          { '@type': 'City', name: 'Bengaluru' },
+          { '@type': 'City', name: 'Peenya' },
+          { '@type': 'City', name: 'Hoskote' },
+          { '@type': 'City', name: 'Bommasandra' },
+          { '@type': 'City', name: 'Jigani' },
+          { '@type': 'City', name: 'Bidadi' },
+          { '@type': 'City', name: 'Harohalli' },
+          { '@type': 'City', name: 'Narasapura' },
+          { '@type': 'City', name: 'Dobbaspet' },
+          { '@type': 'City', name: 'Devanahalli' },
+          { '@type': 'City', name: 'Mysuru' },
+          { '@type': 'City', name: 'Mangaluru' },
+          { '@type': 'City', name: 'Hubballi-Dharwad' },
+          { '@type': 'City', name: 'Belagavi' },
+          { '@type': 'City', name: 'Ballari' },
+          { '@type': 'City', name: 'Kalaburagi' },
+          { '@type': 'City', name: 'Tumakuru' },
+          { '@type': 'City', name: 'Davanagere' },
+          { '@type': 'City', name: 'Shivamogga' },
+          { '@type': 'City', name: 'Udupi' },
+          { '@type': 'City', name: 'Hassan' },
+          { '@type': 'City', name: 'Chamarajanagar' },
+          { '@type': 'City', name: 'Chikkaballapur' },
+          { '@type': 'City', name: 'Kodagu' },
+        ],
+        knowsAbout: [
+          'B2B Blue-Collar Manpower Supply in Karnataka',
+          'Warehouse Loading and Unloading Hamali Contracting',
+          'Industrial HT and LT Electricians',
+          'Commercial Plumbing and STP WTP Operations',
+          'HVAC, Chiller and Commercial AC Maintenance',
+          'Industrial Carpentry, Painting and Fabrication',
+          'Factory, MSME and KIADB Manufacturing Floor Helpers',
+          'Mechanized Industrial and IT Park Housekeeping',
+          'Commercial Furniture Moving and Heavy Machinery Shifting',
+          'PSARA Licensed Industrial, Corporate and Event Security',
+          'Karnataka CLRA, EPF, ESIC and Minimum Wages Compliance',
+        ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          '@id': `${siteConfig.url}/location/state/karnataka/#catalog`,
+          name: 'Karnataka B2B Blue-Collar Manpower & Facility Services Catalog',
+          itemListElement: [
+            {
+              '@type': 'OfferCatalog',
+              name: 'Warehouse, Logistics & Loading-Unloading Manpower',
+              itemListElement: [
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Bulk Loading and Unloading Labour (Hamali) in Karnataka' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Warehouse Pickers, Packers, Sorters and Dispatch Helpers' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Forklift, Reach Truck and BOPT Operators' } },
+              ],
+            },
+            {
+              '@type': 'OfferCatalog',
+              name: 'Technical Trades & MEP Maintenance Staffing',
+              itemListElement: [
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Industrial and Commercial Electricians (HT/LT)' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Commercial Plumbers, Pipe Fitters and Utility Operators' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Commercial AC, HVAC and Cold Storage Technicians' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Industrial Carpenters, Crate Makers, Painters and Welders' } },
+              ],
+            },
+            {
+              '@type': 'OfferCatalog',
+              name: 'Factory Workforce, Housekeeping, Relocation & Security',
+              itemListElement: [
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Factory General Helpers and Production Line Manpower' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Mechanized Industrial and Corporate Housekeeping Crew' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Office Furniture Moving and Heavy Machinery Shifting Labour' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'PSARA Licensed Security Guards, Armed Gunmen and Event Bouncers' } },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${siteConfig.url}/location/state/karnataka/#webpage`,
+        url: `${siteConfig.url}/location/state/karnataka`,
+        name: 'B2B Blue-Collar Manpower & Industrial Staffing Agency in Karnataka | Advance Corporate Security',
+        isPartOf: { '@id': `${siteConfig.url}/#website` },
+        about: { '@id': `${siteConfig.url}/#organization` },
+        breadcrumb: { '@id': `${siteConfig.url}/location/state/karnataka/#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${siteConfig.url}/location/state/karnataka/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteConfig.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Karnataka B2B Manpower', item: `${siteConfig.url}/location/state/karnataka` },
+        ],
+      },
+    ],
+  };
+}

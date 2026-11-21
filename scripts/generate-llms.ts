@@ -53,6 +53,7 @@ import {
   isWBCityIndexable,
   isWBIndustryComboIndexable,
 } from "../src/lib/wb-content-quality.ts";
+import { generateKarnatakaLLMsFull } from "./generate-karnataka-llms.ts";
 
 const BASE_URL = "https://advancecorporatesecurity.com";
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
@@ -491,7 +492,12 @@ function generateLlmsFull(): string {
     "",
     "### Q4: Which districts of West Bengal does Advance Corporate Security serve?",
     `All 23 districts of West Bengal (${indexableWB.length} primary hubs + peripheral blocks across Greater Kolkata, North & South 24 Parganas, Howrah, Hooghly, Purba & Paschim Bardhaman, Purba & Paschim Medinipur, Jhargram, Bankura, Purulia, Birbhum, Nadia, Murshidabad, Malda, Uttar & Dakshin Dinajpur, Jalpaiguri, Darjeeling, Kalimpong, Alipurduar, and Cooch Behar) with 24–48 hr standard mobilization.`,
-    ""
+    "",
+    "---",
+    "",
+    "## SECTION 6: COMPREHENSIVE KARNATAKA B2B INDUSTRIAL WORKFORCE & STATUTORY KNOWLEDGE BASE",
+    "",
+    generateKarnatakaLLMsFull()
   );
 
   return lines.join("\n");
@@ -504,19 +510,24 @@ function main() {
 
   const llmsTxt = generateLlmsIndex();
   const llmsFullTxt = generateLlmsFull();
+  const kaLlmsFullTxt = generateKarnatakaLLMsFull();
 
   const llmsPath = path.join(PUBLIC_DIR, "llms.txt");
   const llmsFullPath = path.join(PUBLIC_DIR, "llms-full.txt");
+  const kaLlmsFullPath = path.join(PUBLIC_DIR, "llms-full-karnataka.txt");
 
   fs.writeFileSync(llmsPath, llmsTxt, "utf-8");
   fs.writeFileSync(llmsFullPath, llmsFullTxt, "utf-8");
+  fs.writeFileSync(kaLlmsFullPath, kaLlmsFullTxt, "utf-8");
 
   const llmsLines = llmsTxt.split("\n").length;
   const llmsFullLines = llmsFullTxt.split("\n").length;
+  const kaLlmsFullLines = kaLlmsFullTxt.split("\n").length;
 
   console.log("🤖 Dynamic GEO llms Engine Executed:");
   console.log(`   - ${llmsPath} (${llmsLines} lines)`);
   console.log(`   - ${llmsFullPath} (${llmsFullLines} lines)`);
+  console.log(`   - ${kaLlmsFullPath} (${kaLlmsFullLines} lines)`);
 }
 
 main();

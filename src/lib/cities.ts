@@ -6279,6 +6279,33 @@ export const ACS_CITIES: ACSCity[] = [
     "placeId": "in-karnataka-karwar"
   },
   {
+    "name": "Chamarajanagar",
+    "slug": "chamarajanagar",
+    "state": "Karnataka",
+    "stateSlug": "karnataka",
+    "tier": 3,
+    "id": "in-karnataka-chamarajanagar",
+    "placeId": "in-karnataka-chamarajanagar"
+  },
+  {
+    "name": "Chikkaballapur",
+    "slug": "chikkaballapur",
+    "state": "Karnataka",
+    "stateSlug": "karnataka",
+    "tier": 3,
+    "id": "in-karnataka-chikkaballapur",
+    "placeId": "in-karnataka-chikkaballapur"
+  },
+  {
+    "name": "Kodagu",
+    "slug": "kodagu",
+    "state": "Karnataka",
+    "stateSlug": "karnataka",
+    "tier": 3,
+    "id": "in-karnataka-kodagu",
+    "placeId": "in-karnataka-kodagu"
+  },
+  {
     "name": "Patancheru",
     "slug": "patancheru",
     "state": "Telangana",

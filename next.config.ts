@@ -139,6 +139,17 @@ const nextConfig: NextConfig = {
       { source: "/industries", destination: "/sectors", permanent: true },
       { source: "/industries/", destination: "/sectors", permanent: true },
 
+      // State Hub direct aliases (e.g., /karnataka -> /location/state/karnataka)
+      { source: "/karnataka", destination: "/location/state/karnataka", permanent: true },
+      { source: "/karnataka/", destination: "/location/state/karnataka", permanent: true },
+      { source: "/karnataka/locations/:slug", destination: "/location/:slug", permanent: true },
+      { source: "/karnataka/services/:slug", destination: "/services/:slug", permanent: true },
+      { source: "/karnataka/manpower/:combo", destination: "/manpower/:combo", permanent: true },
+      { source: "/maharashtra", destination: "/location/state/maharashtra", permanent: true },
+      { source: "/maharashtra/", destination: "/location/state/maharashtra", permanent: true },
+      { source: "/west-bengal", destination: "/location/state/west-bengal", permanent: true },
+      { source: "/west-bengal/", destination: "/location/state/west-bengal", permanent: true },
+
       // Blueprint Enterprise Target IA Aliases (Section 4)
       { source: "/industries/manufacturing", destination: "/sectors/industrial-zones", permanent: true },
       { source: "/industries/manufacturing/", destination: "/sectors/industrial-zones", permanent: true },
