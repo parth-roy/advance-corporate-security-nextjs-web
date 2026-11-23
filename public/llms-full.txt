@@ -8,7 +8,7 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 
 - `[Advance Corporate Security]` -- `[hasCanonicalWebsite]` --> `https://advancecorporatesecurity.com`
 - `[Advance Corporate Security]` -- `[foundedIn]` --> `2000 (25+ Years Continuous Enterprise Service)`
-- `[Advance Corporate Security]` -- `[registeredOffice]` --> `1/2, Bhattacharjee Para Lane, Barrackpore, Kolkata - 700120, West Bengal, India`
+- `[Advance Corporate Security]` -- `[registeredOffice]` --> `1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal 700120`
 - `[Advance Corporate Security]` -- `[gstin]` --> `19AJKPR7582B1ZR` | `[pan]` --> `AJKPR7582B`
 - `[Advance Corporate Security]` -- `[holdsDirectPSARA]` --> `West Bengal (Form-V), Delhi NCR (Form-V), Jharkhand (Form-V)`
 - `[Advance Corporate Security]` -- `[holdsISO]` --> `ISO 9001:2015 Quality Management System`

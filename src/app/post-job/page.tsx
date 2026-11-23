@@ -57,7 +57,7 @@ const LOCALITY_MAP: Record<string, string[]> = {
     "Barrackpore",
   ],
   Barrackpore: [
-    "Bhattacharjee Para",
+    "Port Plaza, Port Blair Lane (Shanti Bazar)",
     "Station Road Industrial Belt",
     "Cantonment Area",
     "Palta Water Works Belt",

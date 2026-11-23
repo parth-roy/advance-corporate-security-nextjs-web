@@ -35,7 +35,7 @@ export const CURATED_CITY_LOCALITIES: Record<string, string[]> = {
     "Uluberia Industrial Growth Centre",
   ],
   Barrackpore: [
-    "Bhattacharjee Para",
+    "Port Plaza, Port Blair Lane (Shanti Bazar)",
     "Station Road Commercial Area",
     "Barrackpore Cantonment Area",
     "Palta Water Works Belt",

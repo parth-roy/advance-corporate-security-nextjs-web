@@ -33,8 +33,8 @@ export const siteConfig = {
 
   // --- NAP (Name, Address, Phone) — DO NOT change format, used in JSON-LD ---
   address: {
-    streetAddress: "1/2, Bhattacharjee Para Lane, Barrackpore",
-    addressLocality: "Kolkata",
+    streetAddress: "1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane",
+    addressLocality: "Barrackpore",
     addressRegion: "West Bengal",
     postalCode: "700120",
     addressCountry: "IN",

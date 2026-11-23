@@ -549,7 +549,7 @@ export default function IndustrialSecurityLandingPage() {
           </div>
 
           <div className="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-wrap justify-center gap-6">
-            <span>Corporate Office: 1/2, Bhattacharjee Para, Barrackpore, Kolkata — 700120</span>
+            <span>Corporate Office: 1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal 700120</span>
             <span>Email: {siteConfig.email}</span>
             <span>Helpline: +91 93399 88999 / +91 94770 06681</span>
           </div>

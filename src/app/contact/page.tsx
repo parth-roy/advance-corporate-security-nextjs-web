@@ -101,7 +101,7 @@ export default function ContactPage() {
                     </address>
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                       <a
-                        href="https://maps.google.com/?q=1/2+Bhattacharjee+Para+Lane+Barrackpore+Kolkata+700120"
+                        href="https://maps.google.com/?q=1st+Floor+Port+Plaza+Port+Blair+Lane+Shanti+Bazar+Lane+Barrackpore+West+Bengal+700120"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-navy font-bold hover:text-gold transition-colors inline-flex items-center gap-1"
