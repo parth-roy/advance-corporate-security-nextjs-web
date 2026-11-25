@@ -32,9 +32,9 @@ export default function Footer() {
   const topCities = ACS_CITIES.filter((c) => c.tier <= 2).slice(0, 50);
 
   return (
-    <footer className="bg-navy-dark text-white" role="contentinfo">
+    <footer className="bg-[#f8f9fa] text-slate-800 border-t border-slate-200" role="contentinfo">
       {/* Main footer grid */}
-      <div className="container-acs py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-white/10">
+      <div className="container-acs py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-slate-200">
         {/* Brand column */}
         <div className="lg:col-span-1">
           <Link href="/" className="inline-block mb-4 group focus:outline-none" aria-label="ACS Home">
@@ -48,26 +48,26 @@ export default function Footer() {
               />
             </div>
           </Link>
-          <p className="text-gray-400 text-sm leading-relaxed mb-5">
-            Advance Corporate Security is India&apos;s trusted <strong className="text-gray-300 font-semibold">security guard company</strong> and <strong className="text-gray-300 font-semibold">B2B blue-collar manpower &amp; facility management partner</strong>. Deploying PSARA-licensed (WB, Delhi, Jharkhand) <strong className="text-gray-300 font-semibold">security guards</strong>, warehouse loading crews, industrial MEP technicians, and certified <strong className="text-gray-300 font-semibold">ISO 9001:2015 facility management</strong> across {ACS_CITIES.length}+ cities since {siteConfig.foundedYear}.
+          <p className="text-slate-600 text-sm leading-relaxed mb-5">
+            Advance Corporate Security is India&apos;s trusted <strong className="text-slate-900 font-semibold">security guard company</strong> and <strong className="text-slate-900 font-semibold">B2B blue-collar manpower &amp; facility management partner</strong>. Deploying PSARA-licensed (WB, Delhi, Jharkhand) <strong className="text-slate-900 font-semibold">security guards</strong>, warehouse loading crews, industrial MEP technicians, and certified <strong className="text-slate-900 font-semibold">ISO 9001:2015 facility management</strong> across {ACS_CITIES.length}+ cities since {siteConfig.foundedYear}.
           </p>
           <div className="space-y-2 text-sm">
             {siteConfig.phones.map((p) => (
               <a
                 key={p}
                 href={`tel:${p.replace(/[^+\d]/g, "")}`}
-                className="flex items-center gap-2 text-gray-300 hover:text-sky transition-colors"
+                className="flex items-center gap-2 text-slate-700 hover:text-sky font-medium transition-colors"
                 aria-label={`Call ${p}`}
               >
                 <svg className="w-4 h-4 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                 {p}
               </a>
             ))}
-            <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 text-gray-300 hover:text-sky transition-colors break-all">
+            <a href={`mailto:${siteConfig.email}`} className="flex items-center gap-2 text-slate-700 hover:text-sky font-medium transition-colors break-all">
               <svg className="w-4 h-4 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
               {siteConfig.email}
             </a>
-            <div className="flex items-start gap-2 text-gray-400">
+            <div className="flex items-start gap-2 text-slate-600">
               <svg className="w-4 h-4 text-sky shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               <span className="text-xs">{siteConfig.address.streetAddress}, {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion} — {siteConfig.address.postalCode}</span>
             </div>
@@ -82,20 +82,20 @@ export default function Footer() {
 
         {/* Services column */}
         <div>
-          <h3 className="font-roboto font-bold text-white text-sm uppercase tracking-wider mb-5 pb-2 border-b border-white/10">
+          <h3 className="font-roboto font-bold text-navy text-sm uppercase tracking-wider mb-5 pb-2 border-b border-slate-200">
             Our Services
           </h3>
           <ul className="space-y-1">
             {ACS_SERVICE_CATEGORIES.map((cat) => (
               <li key={cat.slug}>
-                <Link href={`/services/${cat.slug}`} className="text-gray-400 text-sm hover:text-sky transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
-                  <span className="text-sky text-xs">›</span>
+                <Link href={`/services/${cat.slug}`} className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                  <span className="text-sky font-bold text-xs">›</span>
                   {cat.name}
                 </Link>
               </li>
             ))}
-            <li className="pt-2 border-t border-white/10 mt-2">
-              <p className="text-xs text-gray-500 mb-1 uppercase tracking-wide">Blue-Collar &amp; Core Trades</p>
+            <li className="pt-2 border-t border-slate-200 mt-2">
+              <p className="text-xs text-slate-500 font-semibold mb-1 uppercase tracking-wide">Blue-Collar &amp; Core Trades</p>
             </li>
             {ACS_SERVICES.filter((s) =>
               [
@@ -111,8 +111,8 @@ export default function Footer() {
               ].includes(s.slug)
             ).map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-gray-400 text-xs hover:text-sky transition-colors inline-flex items-center min-h-[28px] py-0.5 gap-1.5">
-                  <span className="text-sky/60 text-xs">›</span>
+                <Link href={`/services/${s.slug}`} className="text-slate-600 text-xs hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[28px] py-0.5 gap-1.5">
+                  <span className="text-sky/80 text-xs">›</span>
                   {s.shortName}
                 </Link>
               </li>
@@ -122,14 +122,14 @@ export default function Footer() {
 
         {/* Company column */}
         <div>
-          <h3 className="font-roboto font-bold text-white text-sm uppercase tracking-wider mb-5 pb-2 border-b border-white/10">
+          <h3 className="font-roboto font-bold text-navy text-sm uppercase tracking-wider mb-5 pb-2 border-b border-slate-200">
             Company
           </h3>
           <ul className="space-y-1">
             {footerLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-gray-400 text-sm hover:text-sky transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
-                  <span className="text-sky text-xs">›</span>
+                <Link href={link.href} className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                  <span className="text-sky font-bold text-xs">›</span>
                   {link.label}
                 </Link>
               </li>
@@ -138,26 +138,26 @@ export default function Footer() {
 
           {/* State hubs */}
           <div className="mt-8">
-            <h4 className="font-roboto font-bold text-white text-xs uppercase tracking-wider mb-3">
+            <h4 className="font-roboto font-bold text-navy text-xs uppercase tracking-wider mb-3">
               States We Serve
             </h4>
             <div className="flex flex-wrap gap-2">
               {ACS_STATES.slice(0, 12).map((state) => {
                 const stateSlug = ACS_CITIES.find((c) => c.state === state)?.stateSlug ?? state.toLowerCase().replace(/\s+/g, "-");
                 return (
-                  <Link key={state} href={`/location/state/${stateSlug}`} className="text-slate-300 text-xs hover:text-sky transition-colors bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-1.5 rounded min-h-[28px] inline-flex items-center">
+                  <Link key={state} href={`/location/state/${stateSlug}`} className="text-slate-700 text-xs hover:text-navy hover:border-sky/50 hover:bg-sky-50 transition-colors bg-white border border-slate-200 px-2.5 py-1.5 rounded shadow-xs min-h-[28px] inline-flex items-center">
                     {state}
                   </Link>
                 );
               })}
-              <Link href="/location" className="text-sky text-xs hover:underline px-2.5 py-1.5 min-h-[28px] inline-flex items-center">+{ACS_STATES.length - 12} more →</Link>
+              <Link href="/location" className="text-sky-dark font-medium text-xs hover:underline px-2.5 py-1.5 min-h-[28px] inline-flex items-center">+{ACS_STATES.length - 12} more →</Link>
             </div>
           </div>
         </div>
 
         {/* Cities column — compact preview grid + link to dedicated directory */}
         <div>
-          <h3 className="font-roboto font-bold text-white text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/10">
+          <h3 className="font-roboto font-bold text-navy text-sm uppercase tracking-wider mb-4 pb-2 border-b border-slate-200">
             Cities We Serve ({ACS_CITIES.length}+)
           </h3>
           <div className="flex flex-wrap gap-1.5">
@@ -165,16 +165,16 @@ export default function Footer() {
               <Link
                 key={city.slug}
                 href={`/location/${city.slug}`}
-                className={`text-xs transition-colors hover:text-sky ${city.tier === 1 ? "text-gray-300 font-medium" : "text-gray-500"}`}
+                className={`text-xs transition-colors hover:text-sky ${city.tier === 1 ? "text-slate-800 font-semibold" : "text-slate-600"}`}
               >
                 {city.name}
-                {city !== topCities[topCities.length - 1] && <span className="text-white/20 ml-1">·</span>}
+                {city !== topCities[topCities.length - 1] && <span className="text-slate-300 ml-1">·</span>}
               </Link>
             ))}
           </div>
           <Link
             href="/location"
-            className="inline-flex items-center gap-1.5 mt-3.5 text-sky text-xs font-bold hover:underline transition-all group cursor-pointer"
+            className="inline-flex items-center gap-1.5 mt-3.5 text-sky-dark text-xs font-bold hover:underline transition-all group cursor-pointer"
           >
             <span>Show all {ACS_CITIES.length} cities</span>
             <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -183,16 +183,16 @@ export default function Footer() {
       </div>
 
       {/* Enterprise Keywords & Popular Solutions Index */}
-      <div className="container-acs py-8 border-b border-white/10 text-xs">
+      <div className="container-acs py-8 border-b border-slate-200 text-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="shrink-0">
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-gold"></span>
-              <h4 className="font-roboto font-bold text-white uppercase tracking-wider text-xs">
+              <h4 className="font-roboto font-bold text-navy uppercase tracking-wider text-xs">
                 Popular Enterprise Solutions &amp; Industry Searches
               </h4>
             </div>
-            <p className="text-gray-400 text-xs">
+            <p className="text-slate-600 text-xs">
               Fast-track corporate procurement &amp; statutory facility operations for high-risk enterprises
             </p>
           </div>
@@ -200,85 +200,85 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/services/security-guard"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Security Guards
             </Link>
             <Link
               href="/services/facility-management"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Facilities Management
             </Link>
             <Link
               href="/about"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Security Guard Company
             </Link>
             <Link
               href="/services/facility-management"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Facility Management Services
             </Link>
             <Link
               href="/services/facility-management"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Building Maintenance Company
             </Link>
             <Link
               href="/services/facility-management"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Facility Maintenance Company
             </Link>
             <Link
               href="/services/security-safety"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Corporate Security
             </Link>
             <Link
               href="/about"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Facility Management Company
             </Link>
             <Link
               href="/contact"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Business Security Companies
             </Link>
             <Link
               href="/about#compliance"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               ISO Facility Management
             </Link>
             <Link
               href="/services/loading-unloading-labour"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Warehouse Hamali &amp; Loaders
             </Link>
             <Link
               href="/services/industrial-electrician-contractors"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Industrial Electricians
             </Link>
             <Link
               href="/services/hvac-ac-maintenance-staffing"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               HVAC &amp; Chiller Techs
             </Link>
             <Link
               href="/services/commercial-shifting-relocation-labour"
-              className="px-3 py-1.5 rounded-md bg-white/5 hover:bg-gold/20 text-gray-300 hover:text-gold border border-white/10 hover:border-gold/40 transition-all font-medium"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Machinery &amp; Office Shifting
             </Link>
@@ -286,116 +286,116 @@ export default function Footer() {
         </div>
 
         {/* Eastern Industrial Corridors & Logistics Hubs Bar */}
-        <div className="mt-6 pt-6 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-6 pt-6 border-t border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="shrink-0">
-            <h4 className="font-roboto font-bold text-white uppercase tracking-wider text-xs">
+            <h4 className="font-roboto font-bold text-navy uppercase tracking-wider text-xs">
               West Bengal &amp; Eastern Industrial Corridors &amp; Logistics Parks
             </h4>
-            <p className="text-gray-400 text-xs">
+            <p className="text-slate-600 text-xs">
               PSARA guarding, bulk loading &amp; MEP mobilization across all 23 WB districts &amp; Eastern India
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/location/state/west-bengal"
-              className="px-2.5 py-1 rounded bg-sky/20 hover:bg-sky/30 text-white border border-sky/40 text-xs font-semibold transition-colors"
+              className="px-2.5 py-1 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-semibold transition-colors shadow-xs"
             >
               West Bengal (23 Districts)
             </Link>
             <Link
               href="/corridors/dankuni-hooghly-industrial-belt"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Dankuni–Hooghly Belt
             </Link>
             <Link
               href="/corridors/haldia-petrochemical-port-industrial-zone"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Haldia Petrochemical
             </Link>
             <Link
               href="/corridors/durgapur-asansol-heavy-industrial-belt"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Durgapur–Asansol Belt
             </Link>
             <Link
               href="/corridors/kolkata-it-data-center-corridor-sector-v-new-town"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Kolkata Sector V &amp; New Town
             </Link>
             <Link
               href="/corridors/bhubaneswar"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Bhubaneswar–Kalinga Nagar
             </Link>
             <Link
               href="/corridors/jamshedpur"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Jamshedpur–Adityapur
             </Link>
             <Link
               href="/corridors/ranchi"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Ranchi–Ramgarh
             </Link>
             <Link
               href="/corridors/guwahati"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-sky/20 text-sky-light hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
             >
               Guwahati–Amingaon ICD
             </Link>
-            <span className="text-white/20 hidden sm:inline">|</span>
+            <span className="text-slate-300 hidden sm:inline">|</span>
             <Link
               href="/industrial-parks/esr-uluberia"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               ESR Uluberia (Howrah)
             </Link>
             <Link
               href="/industrial-parks/sfa-dankuni"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               SFA Dankuni (Hooghly)
             </Link>
             <Link
               href="/industrial-parks/transindia-dankuni"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               Transindia Dankuni
             </Link>
             <Link
               href="/industrial-parks/panagarh-industrial-park"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               Panagarh Industrial Park
             </Link>
             <Link
               href="/industrial-parks/vidyasagar-industrial-park"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               Vidyasagar Park (Kharagpur)
             </Link>
             <Link
               href="/industrial-parks/bantala-leather-complex"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               Bantala Leather Complex
             </Link>
             <Link
               href="/industrial-parks/falta-sez"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               Falta SEZ
             </Link>
             <Link
               href="/industrial-parks/barjora-industrial-park"
-              className="px-2.5 py-1 rounded bg-white/5 hover:bg-amber-400/20 text-amber-300 hover:text-white border border-white/10 text-xs transition-colors"
+              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
             >
               Barjora Industrial Park
             </Link>
@@ -404,29 +404,31 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="container-acs py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 border-t border-white/5">
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-            {" · "}PSARA Licensed (Multi-State) · ISO 9001:2015 Certified
-          </p>
-          <span className="hidden sm:inline text-white/20">|</span>
-          <p>
-            Developed by{" "}
-            <a
-              href="https://parthertech.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold hover:text-gold-light font-medium transition-colors underline-offset-2 hover:underline"
-            >
-              Parther Technologies Private Limited
-            </a>
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-4">
-          <Link href="/privacy-policy" className="hover:text-sky transition-colors min-h-[32px] inline-flex items-center py-1">Privacy Policy</Link>
-          <Link href="/terms-of-service" className="hover:text-sky transition-colors min-h-[32px] inline-flex items-center py-1">Terms of Service</Link>
-          <Link href="/sitemap.xml" className="hover:text-sky transition-colors min-h-[32px] inline-flex items-center py-1">Sitemap</Link>
+      <div className="bg-slate-100/90 border-t border-slate-200">
+        <div className="container-acs py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-600">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+            <p>
+              © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+              {" · "}PSARA Licensed (Multi-State) · ISO 9001:2015 Certified
+            </p>
+            <span className="hidden sm:inline text-slate-300">|</span>
+            <p>
+              Developed by{" "}
+              <a
+                href="https://parthertech.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold-dark hover:text-gold font-semibold transition-colors underline-offset-2 hover:underline"
+              >
+                Parther Technologies Private Limited
+              </a>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/privacy-policy" className="hover:text-navy transition-colors font-medium min-h-[32px] inline-flex items-center py-1">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-navy transition-colors font-medium min-h-[32px] inline-flex items-center py-1">Terms of Service</Link>
+            <Link href="/sitemap.xml" className="hover:text-navy transition-colors font-medium min-h-[32px] inline-flex items-center py-1">Sitemap</Link>
+          </div>
         </div>
       </div>
     </footer>
