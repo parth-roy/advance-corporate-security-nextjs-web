@@ -90,9 +90,13 @@ export default function TermsOfServicePage() {
 
           <div>
             <h2 className="text-navy font-roboto font-bold text-xl sm:text-2xl mb-3">6. Contact & Legal Inquiries</h2>
-            <div className="bg-off-white rounded-2xl p-5 border border-gray-200/80 space-y-1 text-sm">
+            <div className="bg-off-white rounded-2xl p-5 border border-gray-200/80 space-y-2 text-sm">
               <p className="font-semibold text-navy">Advance Corporate Security</p>
-              <p>1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal 700120</p>
+              {siteConfig.offices.map((office) => (
+                <p key={office.id}>
+                  <strong className="text-navy">{office.label}:</strong> {office.fullAddress}
+                </p>
+              ))}
               <p>Phone: {siteConfig.phone}</p>
               <p>Email: <a href={`mailto:${siteConfig.email}`} className="text-sky hover:underline">{siteConfig.email}</a></p>
             </div>

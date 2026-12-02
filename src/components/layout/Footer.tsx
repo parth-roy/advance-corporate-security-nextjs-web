@@ -49,9 +49,9 @@ export default function Footer() {
             </div>
           </Link>
           <p className="text-slate-600 text-sm leading-relaxed mb-5">
-            Advance Corporate Security is India&apos;s trusted <strong className="text-slate-900 font-semibold">security guard company</strong> and <strong className="text-slate-900 font-semibold">B2B blue-collar manpower &amp; facility management partner</strong>. Deploying PSARA-licensed (WB, Delhi, Jharkhand) <strong className="text-slate-900 font-semibold">security guards</strong>, warehouse loading crews, industrial MEP technicians, and certified <strong className="text-slate-900 font-semibold">ISO 9001:2015 facility management</strong> across {ACS_CITIES.length}+ cities since {siteConfig.foundedYear}.
+            Advance Corporate Security is India&apos;s trusted <strong className="text-slate-900 font-semibold">security guard company</strong> and <strong className="text-slate-900 font-semibold">B2B blue-collar manpower &amp; facility management partner</strong>. Operating from our <strong className="text-slate-900 font-semibold">West Bengal Registered HQ (Barrackpore)</strong> and <strong className="text-slate-900 font-semibold">Karnataka Regional Office (HSR Layout, Bengaluru)</strong>, deploying PSARA-licensed <strong className="text-slate-900 font-semibold">security guards</strong>, warehouse loading crews, industrial MEP technicians, and certified <strong className="text-slate-900 font-semibold">ISO 9001:2015 facility management</strong> across {ACS_CITIES.length}+ cities since {siteConfig.foundedYear}.
           </p>
-          <div className="space-y-2 text-sm">
+          <div className="space-y-2.5 text-sm">
             {siteConfig.phones.map((p) => (
               <a
                 key={p}
@@ -67,9 +67,23 @@ export default function Footer() {
               <svg className="w-4 h-4 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
               {siteConfig.email}
             </a>
-            <div className="flex items-start gap-2 text-slate-600">
-              <svg className="w-4 h-4 text-sky shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-              <span className="text-xs">{siteConfig.address.streetAddress}, {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion} — {siteConfig.address.postalCode}</span>
+            <div className="space-y-2 pt-1">
+              {siteConfig.offices.map((office) => (
+                <div
+                  key={office.id}
+                  className="bg-white border border-slate-200 rounded-lg p-2.5 shadow-2xs"
+                >
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <svg className="w-3.5 h-3.5 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-navy">
+                      {office.label}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {office.fullAddress}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
           {/* Trust badges */}

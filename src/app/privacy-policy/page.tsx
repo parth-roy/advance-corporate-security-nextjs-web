@@ -95,9 +95,13 @@ export default function PrivacyPolicyPage() {
             <p>
               If you have any questions or concerns regarding our privacy practices or wish to review or update your submitted personal details, please contact us at:
             </p>
-            <div className="bg-off-white rounded-2xl p-5 border border-gray-200/80 mt-3 space-y-1 text-sm">
+            <div className="bg-off-white rounded-2xl p-5 border border-gray-200/80 mt-3 space-y-2 text-sm">
               <p className="font-semibold text-navy">Advance Corporate Security</p>
-              <p>Address: {siteConfig.address.streetAddress}, {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion} — {siteConfig.address.postalCode}</p>
+              {siteConfig.offices.map((office) => (
+                <p key={office.id}>
+                  <strong className="text-navy">{office.label}:</strong> {office.fullAddress}
+                </p>
+              ))}
               <p>Email: <a href={`mailto:${siteConfig.email}`} className="text-sky hover:underline">{siteConfig.email}</a></p>
               <p>Phone: {siteConfig.phone}</p>
             </div>

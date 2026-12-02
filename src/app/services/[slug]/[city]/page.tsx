@@ -571,7 +571,7 @@ export default async function ServiceCityPage({
                 </p>
                 {wbProfile && (
                   <p className="text-slate-500">
-                    🏛️ Jurisdiction: <strong>{wbProfile.policeJurisdiction}</strong> | ⚖️ Labour Office: <strong>{wbProfile.labourDepartmentOffice}</strong> | ⚡ Mobilization SLA: <strong>{wbProfile.deploymentSlaHours} hrs</strong> from <strong>{wbProfile.nearestCommandHQ}</strong>.
+                    🏛️ Jurisdiction: <strong>{wbProfile.policeJurisdiction}</strong> | ⚖️ Labour Office: <strong>{wbProfile.labourDepartmentOffice}</strong> | ⚡ Mobilization SLA: <strong>{wbProfile.deploymentSlaHours} hrs</strong> from <strong>{wbProfile.nearestCommandHQ}</strong> (West Bengal Registered HQ: 1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, WB 700120).
                   </p>
                 )}
               </div>
@@ -661,7 +661,7 @@ export default async function ServiceCityPage({
                 </p>
                 {kaProfile && (
                   <p className="text-slate-500">
-                    🏛️ Jurisdiction: <strong>{kaProfile.policeJurisdiction}</strong> | ⚖️ Labour Office: <strong>{kaProfile.labourDepartmentOffice}</strong> | ⚡ Mobilization SLA: <strong>{kaProfile.deploymentSlaHours} hrs</strong> from <strong>{kaProfile.nearestCommandHQ}</strong>.
+                    🏛️ Jurisdiction: <strong>{kaProfile.policeJurisdiction}</strong> | ⚖️ Labour Office: <strong>{kaProfile.labourDepartmentOffice}</strong> | ⚡ Mobilization SLA: <strong>{kaProfile.deploymentSlaHours} hrs</strong> from <strong>{kaProfile.nearestCommandHQ}</strong> (Karnataka Regional Office: {siteConfig.bengaluruAddress.streetAddress}, {siteConfig.bengaluruAddress.addressLocality} — {siteConfig.bengaluruAddress.postalCode}).
                   </p>
                 )}
               </div>

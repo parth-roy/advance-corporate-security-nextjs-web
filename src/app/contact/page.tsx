@@ -86,34 +86,41 @@ export default function ContactPage() {
               <BrochureDownloadButton variant="card" className="mb-6" />
 
               <div className="space-y-6">
-                <div className="flex items-start gap-4 p-5 bg-off-white rounded-lg">
-                  <div className="w-10 h-10 bg-gold rounded-lg flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5 text-navy-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-roboto font-bold text-navy text-sm mb-1">Registered Corporate Head Office</h3>
-                    <address className="not-italic text-gray-600 text-sm leading-relaxed">
-                      {siteConfig.address.streetAddress}, {siteConfig.address.addressLocality},<br />
-                      {siteConfig.address.addressRegion} — {siteConfig.address.postalCode}
-                    </address>
-                    <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                      <a
-                        href="https://maps.google.com/?q=1st+Floor+Port+Plaza+Port+Blair+Lane+Shanti+Bazar+Lane+Barrackpore+West+Bengal+700120"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-navy font-bold hover:text-gold transition-colors inline-flex items-center gap-1"
-                      >
-                        <span>Get Directions on Google Maps</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
-                      <span className="text-gray-300">•</span>
-                      <span className="text-gray-500 font-medium">Service-Area Hub: WB, NCR, Jharkhand</span>
+                {siteConfig.offices.map((office) => (
+                  <div key={office.id} className="flex items-start gap-4 p-5 bg-off-white rounded-lg border border-slate-200/80">
+                    <div className="w-10 h-10 bg-gold rounded-lg flex items-center justify-center shrink-0">
+                      <svg className="w-5 h-5 text-navy-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-navy text-white">
+                          {office.badge}
+                        </span>
+                      </div>
+                      <h3 className="font-roboto font-bold text-navy text-sm mb-1">{office.label}</h3>
+                      <address className="not-italic text-gray-600 text-sm leading-relaxed">
+                        {office.streetAddress},<br />
+                        {office.addressLocality}, {office.addressRegion} — {office.postalCode}
+                      </address>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                        <a
+                          href={office.mapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-navy font-bold hover:text-gold transition-colors inline-flex items-center gap-1"
+                        >
+                          <span>Get Directions on Google Maps</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                        <span className="text-gray-300">•</span>
+                        <span className="text-gray-500 font-medium">{office.serviceCoverage}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                ))}
 
                 <div className="flex items-start gap-4 p-5 bg-off-white rounded-lg">
                   <div className="w-10 h-10 bg-gold rounded-lg flex items-center justify-center shrink-0">

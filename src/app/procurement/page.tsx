@@ -988,8 +988,8 @@ export default function ProcurementCenterPage() {
               Email: {siteConfig.email}
             </a>
           </div>
-          <p className="text-gray-400 text-xs mt-6">
-            Direct Helpline: {siteConfig.phoneDisplay} | Address: {siteConfig.address.streetAddress}, {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion} — {siteConfig.address.postalCode}
+          <p className="text-gray-400 text-xs mt-6 leading-relaxed">
+            Direct Helpline: {siteConfig.phoneDisplay} | <strong className="text-gray-200">{siteConfig.offices[0].shortLabel}:</strong> {siteConfig.offices[0].fullAddress} | <strong className="text-gray-200">{siteConfig.offices[1].shortLabel}:</strong> {siteConfig.offices[1].fullAddress}
           </p>
         </div>
       </section>

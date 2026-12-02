@@ -215,6 +215,7 @@ export const CURATED_CITY_LOCALITIES: Record<string, string[]> = {
     "College Road Commercial Zone",
   ],
   Bengaluru: [
+    "HSR Layout 6th Sector (Outer Ring Road)",
     "Electronic City Phase 1 & 2",
     "Whitefield ITPL & Export Promotion Industrial Park (EPIP)",
     "Outer Ring Road (Bellandur to Marathahalli Tech Corridor)",

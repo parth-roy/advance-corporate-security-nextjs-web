@@ -118,6 +118,7 @@ const LOCALITY_MAP: Record<string, string[]> = {
     "Chakan Auto Cluster",
   ],
   Bengaluru: [
+    "HSR Layout 6th Sector (Outer Ring Road)",
     "Electronic City Ph 1 & 2",
     "Whitefield ITPL",
     "Outer Ring Road Tech Corridor",

@@ -47,7 +47,7 @@ export default function EnterpriseTrustStrip() {
             <div className="flex items-center gap-2 mb-1">
               <span className="w-4 h-[2px] bg-[#da1e25] rounded-full" aria-hidden="true" />
               <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#0d2458]">
-                GeM Empanelled • ₹1.40 Cr+ Bid Track
+                GeM Empanelled • CPPP Bid-Ready
               </span>
             </div>
             <p className="text-xs sm:text-[13px] font-bold text-[#0d2458] leading-snug">

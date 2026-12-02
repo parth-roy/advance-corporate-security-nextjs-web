@@ -14,7 +14,7 @@ export const siteConfig = {
   shortName: "ACS",
   tagline: "Eastern India's Trusted Manpower & Facility Management Since 2000",
   description:
-    "Advance Corporate Security (ACS) is a professionally managed, PSARA-licensed and ISO 9001:2015 certified Facility Management and Manpower Outsourcing company serving Eastern India, NCR & 500+ cities since 2000. We provide Security Guard Services, Corporate Housekeeping, Manpower Outsourcing, Pest Control, MEP Maintenance, Fire Fighting, Surveillance, Placement, Payroll Management, and Horticulture services.",
+    "Advance Corporate Security (ACS) is a professionally managed, PSARA-licensed and ISO 9001:2015 certified Integrated B2B Industrial Workforce, Facility Management & Security Partner headquartered in Barrackpore (West Bengal) with a Regional Office in HSR Layout, Bengaluru (Karnataka), serving 850+ cities nationwide since 2000. We provide PSARA Security Guards, Bulk Blue-Collar Manpower, Warehouse Hamali Labour, Corporate Housekeeping, Pest Control, MEP Maintenance, Fire Fighting, Payroll Management, and Horticulture services.",
   foundedYear: 2000,
   certification: "ISO 9001:2015",
   founder: "Jai Gopal Roy",
@@ -39,6 +39,51 @@ export const siteConfig = {
     postalCode: "700120",
     addressCountry: "IN",
   },
+  bengaluruAddress: {
+    streetAddress:
+      "No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout",
+    addressLocality: "Bengaluru",
+    addressRegion: "Karnataka",
+    postalCode: "560102",
+    addressCountry: "IN",
+  },
+  offices: [
+    {
+      id: "west-bengal-hq",
+      label: "West Bengal Office (Registered Corporate HQ)",
+      shortLabel: "West Bengal HQ",
+      badge: "West Bengal • Registered HQ",
+      streetAddress: "1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane",
+      addressLocality: "Barrackpore",
+      addressRegion: "West Bengal",
+      postalCode: "700120",
+      addressCountry: "IN",
+      fullAddress:
+        "1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal — 700120",
+      mapsUrl:
+        "https://maps.google.com/?q=1st+Floor+Port+Plaza+Port+Blair+Lane+Shanti+Bazar+Lane+Barrackpore+West+Bengal+700120",
+      serviceCoverage: "Eastern & Northern Hub: West Bengal, Delhi NCR, Jharkhand",
+      geo: { lat: 22.7591, lng: 88.3655 },
+    },
+    {
+      id: "karnataka-bengaluru",
+      label: "Karnataka & Bengaluru Regional Office",
+      shortLabel: "Karnataka / Bengaluru Office",
+      badge: "Karnataka • Bengaluru Office",
+      streetAddress:
+        "No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout",
+      addressLocality: "Bengaluru",
+      addressRegion: "Karnataka",
+      postalCode: "560102",
+      addressCountry: "IN",
+      fullAddress:
+        "No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka — 560102",
+      mapsUrl:
+        "https://maps.google.com/?q=No+2+3rd+Floor+Khata+No+41+2+Outer+Ring+Road+6th+Sector+HSR+Layout+Bengaluru+Karnataka+560102",
+      serviceCoverage: "Southern Industrial Hub: Bengaluru, KIADB & All 31 Karnataka Districts",
+      geo: { lat: 12.9141, lng: 77.6387 },
+    },
+  ] as const,
   phone: "+91 93399 88999",
   phones: [
     "+91 93399 88999",
@@ -63,6 +108,10 @@ export const siteConfig = {
   geo: {
     lat: 22.7591,
     lng: 88.3655, // Barrackpore, Kolkata
+  },
+  bengaluruGeo: {
+    lat: 12.9141,
+    lng: 77.6387, // HSR Layout 6th Sector, Outer Ring Road, Bengaluru
   },
 
   // --- JSON-LD Entity IDs ---

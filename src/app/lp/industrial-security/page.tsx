@@ -548,10 +548,15 @@ export default function IndustrialSecurityLandingPage() {
             </a>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-wrap justify-center gap-6">
-            <span>Corporate Office: 1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal 700120</span>
-            <span>Email: {siteConfig.email}</span>
-            <span>Helpline: +91 93399 88999 / +91 94770 06681</span>
+          <div className="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col items-center gap-2 text-center">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+              <span><strong className="text-slate-200">West Bengal HQ:</strong> 1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal 700120</span>
+              <span><strong className="text-slate-200">Karnataka / Bengaluru Office:</strong> No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka 560102</span>
+            </div>
+            <div className="flex flex-wrap justify-center gap-6">
+              <span>Email: {siteConfig.email}</span>
+              <span>Helpline: +91 93399 88999 / +91 94770 06681</span>
+            </div>
           </div>
         </div>
       </section>

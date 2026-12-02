@@ -1132,10 +1132,11 @@ export default function StatutoryCompliancePage() {
               Email: {siteConfig.email}
             </a>
           </div>
-          <p className="text-gray-400 text-xs mt-6">
+          <p className="text-gray-400 text-xs mt-6 leading-relaxed">
             Compliance Helpdesk: {siteConfig.phoneDisplay} &nbsp;|&nbsp;{" "}
-            {siteConfig.address.streetAddress}, {siteConfig.address.addressLocality},{" "}
-            {siteConfig.address.addressRegion} — {siteConfig.address.postalCode}
+            <strong className="text-gray-200">{siteConfig.offices[0].shortLabel}:</strong> {siteConfig.offices[0].fullAddress}
+            {" "}&nbsp;|&nbsp;{" "}
+            <strong className="text-gray-200">{siteConfig.offices[1].shortLabel}:</strong> {siteConfig.offices[1].fullAddress}
           </p>
         </div>
       </section>

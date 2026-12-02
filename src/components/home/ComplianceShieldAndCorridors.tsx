@@ -25,7 +25,7 @@ const SHIELD_PILLARS = [
     href: "/rate-card-calculator",
   },
   {
-    code: "GeM ₹51.99L – ₹1.40 Cr+ Track",
+    code: "GeM & CPPP Empanelled",
     title: "Audit-Verified Public & Private Scale",
     detail:
       "Pre-qualified under GeM SAC 998525, ISO 9001:2015, and multi-state PSARA licenses with full MSME/Udyam tender readiness and Integrated Command & Response Hub oversight.",

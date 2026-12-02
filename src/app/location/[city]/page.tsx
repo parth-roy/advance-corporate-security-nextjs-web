@@ -458,6 +458,13 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
             <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary">📞 Speak to Local Team</a>
             <Link href={`/location/state/${stateSlug}`} className="btn-secondary">More cities in {stateName}</Link>
           </div>
+          <div className="mt-6 pt-5 border-t border-white/10 text-[11px] text-gray-300 flex flex-col sm:flex-row justify-center gap-2 sm:gap-6">
+            {siteConfig.offices.map((office) => (
+              <span key={office.id}>
+                <strong className="text-white">{office.shortLabel}:</strong> {office.fullAddress}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
     </>

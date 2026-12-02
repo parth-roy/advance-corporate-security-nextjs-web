@@ -186,6 +186,34 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
 
         return (
           <>
+            {/* West Bengal Registered HQ & Regional Command Banner */}
+            <section className="bg-sky-50 border-y border-sky-100 py-8">
+              <div className="container-acs">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {siteConfig.offices.map((office) => (
+                    <div
+                      key={office.id}
+                      className={`rounded-2xl p-5 border shadow-2xs ${
+                        office.id === "west-bengal-hq"
+                          ? "bg-white border-sky-300 ring-1 ring-sky-200"
+                          : "bg-white/80 border-slate-200"
+                      }`}
+                    >
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy text-white mb-2">
+                        {office.badge}
+                      </span>
+                      <h3 className="font-roboto font-bold text-navy text-sm sm:text-base mb-1">
+                        {office.label}
+                      </h3>
+                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        {office.fullAddress}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
             <section className="section-py bg-slate-50 border-t border-slate-200">
               <div className="container-acs">
                 <div className="text-center mb-10">
@@ -306,6 +334,42 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
 
         return (
           <>
+            {/* Karnataka Regional Office & Registered HQ Banner */}
+            <section className="bg-white border-t border-slate-200 py-8">
+              <div className="container-acs">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {[siteConfig.offices[1], siteConfig.offices[0]].map((office) => (
+                    <div
+                      key={office.id}
+                      className={`rounded-2xl p-5 border shadow-2xs ${
+                        office.id === "karnataka-bengaluru"
+                          ? "bg-sky-50/70 border-sky-300 ring-1 ring-sky-200"
+                          : "bg-slate-50 border-slate-200"
+                      }`}
+                    >
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy text-white mb-2">
+                        {office.badge}
+                      </span>
+                      <h3 className="font-roboto font-bold text-navy text-sm sm:text-base mb-1">
+                        {office.label}
+                      </h3>
+                      <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
+                        {office.fullAddress}
+                      </p>
+                      <a
+                        href={office.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 mt-2 text-xs font-bold text-sky-dark hover:underline"
+                      >
+                        <span>View on Google Maps →</span>
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
             {/* Karnataka Statutory Compliance Shield Banner */}
             <section className="bg-sky-50 border-y border-sky-100 py-8">
               <div className="container-acs">

@@ -468,7 +468,7 @@ export default function EvidenceTrustEngine({
                     <span className="badge-gold text-xs mb-3 inline-block">GeM &amp; CPPP Empanelment</span>
                     <h3 className="font-bold text-navy text-sm mb-2">Government &amp; PSU Bidding Readiness</h3>
                     <p className="text-slate-600 text-xs leading-relaxed mb-3">
-                      Empanelled GeM Seller (₹51.99 Lakh to ₹1.40 Crore+ tender track) with capability to participate in custom bids, BOQ bids, PAC purchases, and CPPP tenders across Security Guarding, IFM &amp; Manpower Outsourcing.
+                      Empanelled GeM Seller with capability to participate in custom bids, BOQ bids, PAC purchases, and CPPP tenders across Security Guarding, IFM &amp; Manpower Outsourcing.
                     </p>
                     <Link href="/procurement" className="text-sky font-bold text-xs hover:underline inline-flex items-center gap-1">
                       Visit Government &amp; PSU Procurement Center →

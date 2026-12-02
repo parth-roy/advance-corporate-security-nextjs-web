@@ -9,7 +9,7 @@ import ComplianceTrustSection from "@/components/common/ComplianceTrustSection";
 export const metadata: Metadata = {
   title: "About Us — 25 Years of Trusted Security & Facility Management",
   description:
-    "Learn about Advance Corporate Security (ACS) — founded in 2000, ISO 9001:2015 certified, PSARA licensed in West Bengal, Delhi & Jharkhand. Serving Eastern India, NCR & 500+ cities with Security, Facility Management, and Manpower Outsourcing services.",
+    "Learn about Advance Corporate Security (ACS) — founded in 2000, ISO 9001:2015 certified, PSARA licensed in West Bengal, Delhi & Jharkhand, with Registered Corporate HQ in Barrackpore (West Bengal) and Regional Office in HSR Layout, Bengaluru (Karnataka). Serving 850+ cities across India.",
   alternates: { canonical: `${siteConfig.url}/about` },
 };
 
@@ -191,7 +191,25 @@ export default function AboutPage() {
               <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
                 <div className="font-black text-emerald-700 text-base">2025 &amp; Beyond</div>
                 <div className="font-semibold text-slate-800 mt-1">25+ Years Pan-India Leadership</div>
-                <div className="text-slate-500 mt-0.5">Deploying 5,000+ professionals across 800+ cities with 100% statutory indemnification.</div>
+                <div className="text-slate-500 mt-0.5">Deploying 5,000+ professionals across 850+ cities from our West Bengal HQ and Bengaluru Regional Office.</div>
+              </div>
+            </div>
+
+            {/* Official Corporate & Regional Offices */}
+            <div className="mt-6 pt-6 border-t border-slate-200">
+              <p className="text-xs font-bold uppercase tracking-wider text-navy mb-3 font-roboto">
+                Corporate &amp; Regional Command Offices
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {siteConfig.offices.map((office) => (
+                  <div key={office.id} className="bg-sky-50/50 rounded-xl p-4 border border-sky-200/80">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-navy text-white mb-1.5">
+                      {office.badge}
+                    </span>
+                    <h4 className="font-roboto font-bold text-navy text-sm mb-1">{office.label}</h4>
+                    <p className="text-xs text-slate-700 leading-relaxed">{office.fullAddress}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

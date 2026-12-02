@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Search, ChevronRight, Building2, MapPin, ShieldCheck, X } from "lucide-react";
 import type { ACSCity } from "@/lib/cities";
+import { siteConfig } from "@/lib/config";
 
 interface LocationDirectoryClientProps {
   allCities: ACSCity[];
@@ -90,8 +91,20 @@ export default function LocationDirectoryClient({
               ACS Pan-India Deployment Directory
             </h1>
             <p className="text-sm sm:text-base text-sky-100/90 leading-relaxed mb-6 font-normal">
-              Explore ACS&apos;s nationwide service footprint covering <strong className="text-white font-bold">{allCities.length}+ commercial and industrial centers</strong>. Direct PSARA Form-V licensed security operations in West Bengal (Head Office), Delhi NCR, and Jharkhand; Integrated Facility Management, corporate housekeeping, and compliant partner-network security deployment across all major Indian states.
+              Explore ACS&apos;s nationwide service footprint covering <strong className="text-white font-bold">{allCities.length}+ commercial and industrial centers</strong>. Operated from our <strong className="text-white font-semibold">West Bengal Registered Corporate HQ (Barrackpore)</strong> and <strong className="text-white font-semibold">Karnataka &amp; Bengaluru Regional Office (HSR Layout, Bengaluru)</strong>, with direct PSARA Form-V licensed security operations in West Bengal, Delhi NCR, and Jharkhand, plus Integrated Facility Management and bulk manpower deployment across Karnataka, Maharashtra, and pan-India.
             </p>
+
+            {/* Dual Command Office Badges */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-6">
+              {siteConfig.offices.map((office) => (
+                <div key={office.id} className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-3.5 text-xs">
+                  <div className="font-bold text-gold uppercase tracking-wider text-[10px] mb-1">
+                    {office.label}
+                  </div>
+                  <p className="text-sky-50 leading-relaxed">{office.fullAddress}</p>
+                </div>
+              ))}
+            </div>
 
             {/* Interactive Search Bar */}
             <div className="relative max-w-xl mx-auto">

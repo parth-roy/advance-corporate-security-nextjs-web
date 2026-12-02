@@ -188,7 +188,7 @@ export default function HeroSection() {
 
             {/* Description: Dark navy blue with little bold font (font-medium) */}
             <p className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-6 max-w-[515px]">
-              GeM-empanelled (₹51.99L – ₹1.40 Cr+ tender-ready), multi-state
+              GeM-empanelled, multi-state
               PSARA licensed &amp; ISO 9001:2015 certified — deploying 5,000+
               trained guards, mechanized Soft IFM crews &amp; verified factory,
               warehouse &amp; MEP blue-collar workers across 500+ industrial and
@@ -279,7 +279,7 @@ export default function HeroSection() {
                 >
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>GeM Empanelled (₹1.40 Cr+ Track) • Pan India</span>
+                <span>GeM Empanelled • Pan India</span>
               </div>
             </div>
           </div>

@@ -173,7 +173,7 @@ const GOVT_PORTALS = [
     domain: "gem.gov.in",
     icon: "🛒",
     description:
-      "ACS is an active GeM Empanelled Seller for Security Guarding (SAC 998525), Housekeeping/IFM, and Skilled/Unskilled Manpower Outsourcing — backed by ₹51.99 Lakh to ₹1.40 Crore+ institutional contract execution readiness across Direct Purchase, L1, Custom Bids & Reverse Auction (RA).",
+      "ACS is an active GeM Empanelled Seller for Security Guarding (SAC 998525), Housekeeping/IFM, and Skilled/Unskilled Manpower Outsourcing — backed by institutional contract execution readiness across Direct Purchase, L1, Custom Bids & Reverse Auction (RA).",
     badgeClass: "bg-emerald-100 text-emerald-800",
   },
   {
@@ -327,7 +327,7 @@ export default function TendersPage() {
           {/* Credential badges */}
           <div className="flex flex-wrap items-center gap-2 mb-5">
             <span className="badge-gold">✅ PSARA Licensed</span>
-            <span className="badge-sky">🛒 GeM Empanelled (₹51.99L – ₹1.40 Cr+ Track)</span>
+            <span className="badge-sky">🛒 GeM Empanelled Seller</span>
             <span className="badge-navy border border-white/20">
               ISO 9001:2015
             </span>
@@ -348,7 +348,7 @@ export default function TendersPage() {
             ACS actively monitors <strong className="text-white">CPPP</strong>,{" "}
             <strong className="text-white">GeM</strong>, and all state
             e-procurement portals for security guarding, mechanized housekeeping (IFM), and industrial manpower tenders — including{" "}
-            <strong className="text-white">QCBS</strong> bids, Rate Contracts (₹51.99 Lakh to ₹1.40 Crore+ capability),
+            <strong className="text-white">QCBS</strong> bids, Rate Contracts,
             and Custom Bids. As a pre-qualified PSARA-licensed vendor, ACS is
             bid-ready for Central Ministries, PSUs, Railways, Defence, Hospitals
             &amp; Universities.
@@ -381,7 +381,7 @@ export default function TendersPage() {
                 CPPP &amp; GeM Track
               </div>
               <div className="text-slate-200 text-xs">
-                ₹51.99L – ₹1.40 Cr+ tender capability
+                Institutional tender execution capability
               </div>
             </div>
             <div className="bg-white/10 border border-white/15 rounded-xl p-3.5 backdrop-blur-xs">
@@ -741,15 +741,17 @@ export default function TendersPage() {
                     {siteConfig.email}
                   </a>
                 </p>
-                <p className="flex items-center gap-2">
-                  <span className="text-gold">📍</span>
-                  <span>
-                    {siteConfig.address.streetAddress},{" "}
-                    {siteConfig.address.addressLocality},{" "}
-                    {siteConfig.address.addressRegion} —{" "}
-                    {siteConfig.address.postalCode}
-                  </span>
-                </p>
+                <div className="space-y-2">
+                  {siteConfig.offices.map((office) => (
+                    <p key={office.id} className="flex items-start gap-2">
+                      <span className="text-gold shrink-0">📍</span>
+                      <span>
+                        <strong className="text-navy">{office.shortLabel}:</strong>{" "}
+                        {office.fullAddress}
+                      </span>
+                    </p>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -959,7 +961,7 @@ export default function TendersPage() {
               Email Our Tender Desk
             </a>
           </div>
-          <p className="text-gray-400 text-xs mt-6">
+          <p className="text-gray-400 text-xs mt-6 leading-relaxed">
             Direct Helpline:{" "}
             <a
               href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
@@ -967,10 +969,8 @@ export default function TendersPage() {
             >
               {siteConfig.phoneDisplay}
             </a>{" "}
-            | {siteConfig.address.streetAddress},{" "}
-            {siteConfig.address.addressLocality},{" "}
-            {siteConfig.address.addressRegion} —{" "}
-            {siteConfig.address.postalCode}
+            | <strong className="text-gray-200">{siteConfig.offices[0].shortLabel}:</strong> {siteConfig.offices[0].fullAddress}{" "}
+            | <strong className="text-gray-200">{siteConfig.offices[1].shortLabel}:</strong> {siteConfig.offices[1].fullAddress}
           </p>
         </div>
       </section>

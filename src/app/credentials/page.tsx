@@ -147,10 +147,10 @@ const CREDENTIAL_GROUPS = [
         id: "gem-vendor",
         title: "Government e-Marketplace (GeM) Empanelled Seller",
         issuer: "GeM SPV, Ministry of Commerce & Industry",
-        reference: "Verified Multi-Service Provider (₹51.99L – ₹1.40 Cr+ Bid Track)",
+        reference: "Verified Multi-Service Provider (GeM & CPPP Bid-Ready)",
         status: "Bid-Ready & Pre-Qualified",
         scope: "Pan-India Guarding, IFM & Blue-Collar Manpower Tenders",
-        description: "Pre-qualified for high-value government security (SAC 998525), mechanized facility management, and outsourced industrial/office manpower bids (including ₹51.99 Lakh to ₹1.40 Crore+ multi-year public procurement packages) adhering strictly to the Ministry of Finance ≥ 3.85% floor.",
+        description: "Pre-qualified for government security (SAC 998525), mechanized facility management, and outsourced industrial/office manpower bids across multi-year public procurement packages adhering strictly to the Ministry of Finance ≥ 3.85% floor.",
       },
       {
         id: "cppp-portal",
