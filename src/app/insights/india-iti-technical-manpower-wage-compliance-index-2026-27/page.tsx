@@ -11,7 +11,9 @@ import { siteConfig } from "@/lib/config";
 import { getAllItiWageBenchmarks, computeItiIndicativeRate } from "@/lib/data/iti-state-wages";
 import { ITI_CATEGORIES, ITI_TRADES } from "@/lib/data/iti-trades";
 import { buildItiTechnicalPageSchema, serializeJsonLd, type BreadcrumbItem } from "@/lib/schema";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ItiFunnelActionSuite } from "@/components/iti/ItiLeadFunnels";
+import { ItiDynamicWageIndexSpotlight } from "@/components/iti/ItiDynamicRegionalSections";
 
 export const metadata: Metadata = {
   title: "2026–27 India ITI Technical Manpower Wage & Compliance Index | ACS",
@@ -66,13 +68,14 @@ export default function ItiWageComplianceIndexPage() {
 
   const leadCtx = {
     tradeName: "Skilled & Highly Skilled ITI Workforce",
-    cityName: "All Industrial States",
-    stateName: "India National Index",
+    cityName: "Kolkata",
+    stateName: "West Bengal",
     industrialZone: "WB, KA, MH, NCR, TN, GJ Hubs",
-    skilledMonthly: 29316,
-    highlySkilledMonthly: 32145,
+    skilledMonthly: 12777,
+    highlySkilledMonthly: 14054,
     authorityName: "State Labour Department Notifications (2026–27)",
     effectivePeriod: "2026–27 Annual Edition",
+    syncWithCityContext: true,
   };
 
   return (
@@ -98,9 +101,13 @@ export default function ItiWageComplianceIndexPage() {
         </div>
       </section>
 
+      <RegionalContextBanner compact />
+
       {/* Main Comparison Table */}
       <section className="section-py bg-white">
         <div className="container-acs space-y-10">
+          <ItiDynamicWageIndexSpotlight />
+
           <div className="p-6 rounded-2xl bg-sky-50 border border-sky-200">
             <h2 className="text-navy font-roboto font-black text-xl mb-2">
               Executive Procurement Takeaways (2026–27)

@@ -27,7 +27,7 @@ export default function RegionalContextBanner({
     siteConfig.offices[0];
 
   const primaryCtaHref = serviceSlug
-    ? buildCityServiceHref(serviceSlug, currentCity.slug)
+    ? buildCityServiceHref(serviceSlug, currentCity.slug, currentCity.stateSlug)
     : industrySlug
     ? `/quote?city=${currentCity.slug}&industry=${industrySlug}`
     : `/quote?city=${currentCity.slug}`;

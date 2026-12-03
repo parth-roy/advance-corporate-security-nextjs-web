@@ -23,8 +23,12 @@ import {
 import { siteConfig } from "@/lib/config";
 import type { ItiTrade } from "@/lib/data/iti-trades";
 import type { ItiLocationNode } from "@/lib/data/iti-locations";
-import { buildItiPageContent } from "@/lib/data/iti-content-engine";
+import {
+  buildItiPageContent,
+  buildMultiAreaDeploymentCards,
+} from "@/lib/data/iti-content-engine";
 import { buildItiTechnicalPageSchema, serializeJsonLd, type BreadcrumbItem } from "@/lib/schema";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ItiQuickQuoteForm, ItiFunnelActionSuite } from "./ItiLeadFunnels";
 
 interface ItiServicePageTemplateProps {
@@ -43,6 +47,7 @@ export default function ItiServicePageTemplate({
   pageUrl,
 }: ItiServicePageTemplateProps) {
   const content = buildItiPageContent(trade, location);
+  const multiAreaCards = buildMultiAreaDeploymentCards(location, trade.name);
   const { wageBreakdown } = content;
   const { benchmark } = wageBreakdown;
   const primaryZone = location.industrialZones[0] || location.cityDisplay;
@@ -152,6 +157,8 @@ export default function ItiServicePageTemplate({
         </div>
       </section>
 
+      <RegionalContextBanner serviceSlug={trade.urlSlug} compact />
+
       {/* ── SECTION 2: Direct Answer / AI-Overview Summary Block (Inverted Pyramid) ─ */}
       <section className="py-6 bg-sky-50/80 border-b border-sky-200/80">
         <div className="container-acs">
@@ -188,6 +195,36 @@ export default function ItiServicePageTemplate({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
                 <strong className="text-navy">Regional Operations Note:</strong> {location.localPowerAndShiftNote}{" "}
                 <span className="text-slate-600">{location.statutoryHook}</span>
+              </div>
+
+              {/* Multi-Area Micro-Zones & Corridor Deployment Grid */}
+              <div className="pt-2 space-y-3">
+                <h3 className="font-roboto font-bold text-navy text-lg">
+                  Multi-Area Coverage Zones Across {location.cityDisplay} &amp; Surrounding Belts
+                </h3>
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  {multiAreaCards.map((area) => (
+                    <div
+                      key={area.areaName}
+                      className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-sky-300 transition space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
+                          {area.sectorType}
+                        </span>
+                        <span className="text-[10px] font-semibold text-slate-500">
+                          📍 {area.distanceLabel}
+                        </span>
+                      </div>
+                      <div className="font-roboto font-bold text-navy text-sm leading-snug">
+                        {area.areaName}
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {area.tradeCoverageDetail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 

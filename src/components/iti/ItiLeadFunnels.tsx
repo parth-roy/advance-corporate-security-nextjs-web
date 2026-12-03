@@ -23,6 +23,9 @@ import {
   Building2,
 } from "lucide-react";
 import { siteConfig } from "@/lib/config";
+import { useCity } from "@/context/CityContext";
+import { getItiLocationBySlug, getItiLocationsByState } from "@/lib/data/iti-locations";
+import { getItiStateWageBenchmark } from "@/lib/data/iti-state-wages";
 
 export interface ItiLeadContextProps {
   tradeName: string;
@@ -33,6 +36,34 @@ export interface ItiLeadContextProps {
   highlySkilledMonthly: number;
   authorityName: string;
   effectivePeriod: string;
+  syncWithCityContext?: boolean;
+}
+
+function useResolvedItiContext(props: ItiLeadContextProps): ItiLeadContextProps {
+  const { currentCity, regionConfig } = useCity();
+
+  if (!props.syncWithCityContext) {
+    return props;
+  }
+
+  const itiLoc =
+    getItiLocationBySlug(currentCity.slug) ||
+    getItiLocationsByState(currentCity.stateSlug)[0];
+  const benchmark = getItiStateWageBenchmark(currentCity.stateSlug);
+
+  return {
+    ...props,
+    cityName: currentCity.name,
+    stateName: currentCity.state,
+    industrialZone:
+      itiLoc?.industrialZones?.[0] ||
+      regionConfig.corridors?.[0]?.name ||
+      `${currentCity.name} Industrial Belt`,
+    skilledMonthly: benchmark.skilledMonthly,
+    highlySkilledMonthly: benchmark.highlySkilledMonthly,
+    authorityName: benchmark.authorityName,
+    effectivePeriod: benchmark.effectivePeriod,
+  };
 }
 
 function triggerTextDownload(filename: string, content: string) {
@@ -98,7 +129,8 @@ function buildWageIndexCsvText(ctx: ItiLeadContextProps, refId: string): string 
 }
 
 // ─── 1. Inline 4-Field Instant Pre-Filled Quote Form ──────────────────────────
-export function ItiQuickQuoteForm(props: ItiLeadContextProps) {
+export function ItiQuickQuoteForm(rawProps: ItiLeadContextProps) {
+  const props = useResolvedItiContext(rawProps);
   const [companyName, setCompanyName] = useState("");
   const [headcount, setHeadcount] = useState("20–50 Technicians");
   const [phone, setPhone] = useState("");
@@ -315,7 +347,8 @@ export function ItiQuickQuoteForm(props: ItiLeadContextProps) {
 // ─── 2 & 3. Vendor Empanelment + Wage Index Modal Suite + Sticky Bar ──────────
 type ModalKind = null | "dossier" | "wage_index";
 
-export function ItiFunnelActionSuite(props: ItiLeadContextProps) {
+export function ItiFunnelActionSuite(rawProps: ItiLeadContextProps) {
+  const props = useResolvedItiContext(rawProps);
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
   const [exitTriggered, setExitTriggered] = useState(false);
 

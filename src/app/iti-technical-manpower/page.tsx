@@ -19,10 +19,11 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import { ITI_CATEGORIES, ITI_TRADES } from "@/lib/data/iti-trades";
-import { ITI_LOCATIONS, getItiStatesSummary, getItiZoneHubs } from "@/lib/data/iti-locations";
-import { getAllItiWageBenchmarks } from "@/lib/data/iti-state-wages";
+import { ITI_LOCATIONS } from "@/lib/data/iti-locations";
 import { buildItiTechnicalPageSchema, serializeJsonLd, type BreadcrumbItem } from "@/lib/schema";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ItiQuickQuoteForm, ItiFunnelActionSuite } from "@/components/iti/ItiLeadFunnels";
+import { ItiPillarRegionalShowcase } from "@/components/iti/ItiDynamicRegionalSections";
 
 export const metadata: Metadata = {
   title: "ITI Technical Manpower Outsourcing India | NCVT & PM-SETU – ACS",
@@ -70,9 +71,6 @@ const NATIONAL_FAQS = [
 ];
 
 export default function ItiTechnicalManpowerPillarPage() {
-  const statesSummary = getItiStatesSummary();
-  const zoneHubs = getItiZoneHubs().slice(0, 12);
-  const wageBenchmarks = getAllItiWageBenchmarks().slice(0, 8);
   const pageUrl = `${siteConfig.url}/iti-technical-manpower`;
 
   const breadcrumbs: BreadcrumbItem[] = [
@@ -91,13 +89,14 @@ export default function ItiTechnicalManpowerPillarPage() {
 
   const leadCtx = {
     tradeName: "Multi-Trade ITI Technical Staffing",
-    cityName: "Pan-India Industrial Hubs",
-    stateName: "WB / Karnataka / Maharashtra",
+    cityName: "Kolkata",
+    stateName: "West Bengal",
     industrialZone: "WBIDC, KIADB & MIDC Clusters",
-    skilledMonthly: 29316,
-    highlySkilledMonthly: 32145,
+    skilledMonthly: 12777,
+    highlySkilledMonthly: 14054,
     authorityName: "State Statutory Wage Notifications (2026–27)",
     effectivePeriod: "2026–27 Statutory Cycle",
+    syncWithCityContext: true,
   };
 
   return (
@@ -168,6 +167,8 @@ export default function ItiTechnicalManpowerPillarPage() {
         </div>
       </section>
 
+      <RegionalContextBanner serviceSlug="iti-electrician-manpower" compact />
+
       {/* Master 6-Category × 40 Trade Matrix */}
       <section className="section-py bg-white">
         <div className="container-acs space-y-10">
@@ -234,99 +235,17 @@ export default function ItiTechnicalManpowerPillarPage() {
         </div>
       </section>
 
-      {/* Priority State Hubs & Industrial Zones */}
+      {/* Priority State Hubs, Industrial Zones & Wage Matrix (Active State First) */}
       <section className="section-py bg-slate-50 border-y border-slate-200">
-        <div className="container-acs space-y-10">
-          <div className="max-w-3xl">
-            <p className="section-label">Pan-India Geographic Coverage</p>
-            <h2 className="text-navy text-2xl sm:text-3xl font-roboto font-black">
-              State ITI Manpower Hubs &amp; Industrial Corridors
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-1">
-              Phase 1 Fortress dominance in West Bengal, Karnataka, and Maharashtra alongside Phase 2–3 industrial corridors across 18 states.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {statesSummary.map((st) => (
-              <Link
-                key={st.stateSlug}
-                href={`/locations/${st.stateSlug}/iti-manpower`}
-                className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-sky-400 hover:shadow-sm transition flex items-start justify-between gap-3"
-              >
-                <div>
-                  <div className="font-roboto font-black text-navy text-base">{st.state} ITI Hub</div>
-                  <div className="text-xs text-slate-500 mt-1">
-                    {st.hubs.length} Industrial Clusters ({st.hubs.slice(0, 3).map((h) => h.cityDisplay).join(", ")})
-                  </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-sky-600 shrink-0 mt-1" />
-              </Link>
-            ))}
-          </div>
-
-          <div>
-            <h3 className="font-roboto font-bold text-navy text-xl mb-4 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-sky-600" />
-              Featured Dedicated Industrial Zone Pages (MIDC / KIADB / WBIDC)
-            </h3>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              {zoneHubs.map((z) => (
-                <Link
-                  key={z.slug}
-                  href={`/industrial-zones/${z.zoneHubSlug}-manpower`}
-                  className="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 transition"
-                >
-                  <div className="font-bold text-navy text-xs sm:text-sm">{z.name}</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">{z.state}</div>
-                </Link>
-              ))}
-            </div>
-          </div>
+        <div className="container-acs">
+          <ItiPillarRegionalShowcase />
         </div>
       </section>
 
-      {/* Multi-State Skilled Minimum Wage Matrix */}
+      {/* National Pillar FAQs */}
       <section className="section-py bg-white">
-        <div className="container-acs space-y-6">
-          <div className="max-w-3xl">
-            <p className="section-label">2026–27 Compliance Matrix</p>
-            <h2 className="text-navy text-2xl sm:text-3xl font-roboto font-black">
-              State Minimum Wage &amp; Statutory Governance Benchmarks
-            </h2>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-navy text-white">
-                <tr>
-                  <th className="py-3.5 px-4">State</th>
-                  <th className="py-3.5 px-4">Skilled Min Monthly</th>
-                  <th className="py-3.5 px-4">Highly Skilled Min</th>
-                  <th className="py-3.5 px-4">NCVT / State Board</th>
-                  <th className="py-3.5 px-4">Statutory Period</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {wageBenchmarks.map((w) => (
-                  <tr key={w.stateSlug} className="hover:bg-slate-50">
-                    <td className="py-3.5 px-4 font-bold text-navy">
-                      <Link href={`/locations/${w.stateSlug}/iti-manpower`} className="hover:underline">
-                        {w.state}
-                      </Link>
-                    </td>
-                    <td className="py-3.5 px-4 font-bold text-emerald-700">₹{w.skilledMonthly.toLocaleString("en-IN")}</td>
-                    <td className="py-3.5 px-4 font-bold text-sky-800">₹{w.highlySkilledMonthly.toLocaleString("en-IN")}</td>
-                    <td className="py-3.5 px-4 text-slate-600">{w.itiBoardName}</td>
-                    <td className="py-3.5 px-4 text-slate-500">{w.effectivePeriod}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* National Pillar FAQs */}
-          <div className="pt-6 border-t border-slate-200">
+        <div className="container-acs">
+          <div>
             <h2 className="text-navy text-2xl font-roboto font-black mb-5">
               Enterprise Procurement &amp; PM-SETU Contracting FAQs
             </h2>

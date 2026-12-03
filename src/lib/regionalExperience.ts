@@ -9,6 +9,7 @@ import { WB_WAGES_ZONE_A, WB_CURRENT_PERIOD } from "./wb-wages";
 import { KA_WAGES_ZONE_1, KA_CURRENT_PERIOD } from "./ka-wages";
 import { MH_WAGES_ZONE_I, MH_WAGES_ENG_ZONE_I, MH_CURRENT_PERIOD } from "./mh-wages";
 import { NCR_WAGES_DELHI, NCR_CURRENT_PERIOD } from "./ncr-wages";
+import { getItiLocationBySlug, getItiLocationsByState } from "./data/iti-locations";
 
 export type RegionId =
   | "delhi-ncr"
@@ -781,9 +782,27 @@ export function getRegionalExperience(city: ACSCity): RegionalExperienceConfig {
 }
 
 /** Build a valid service×city URL when city is active, falling back safely */
-export function buildCityServiceHref(serviceSlug: string, citySlug?: string | null): string {
+export function buildCityServiceHref(
+  serviceSlug: string,
+  citySlug?: string | null,
+  stateSlug?: string | null
+): string {
   const safeService =
     serviceSlug === "integrated-facility-management" ? "facility-management" : serviceSlug;
+
+  // Track A ITI Technical Manpower URL format: /[city]/iti-[trade]-manpower
+  if (safeService.startsWith("iti-") && safeService.endsWith("-manpower")) {
+    if (citySlug) {
+      const directLoc = getItiLocationBySlug(citySlug);
+      if (directLoc) return `/${directLoc.slug}/${safeService}`;
+    }
+    if (stateSlug) {
+      const stateHubs = getItiLocationsByState(stateSlug);
+      if (stateHubs.length > 0) return `/${stateHubs[0].slug}/${safeService}`;
+    }
+    return `/services/${safeService}`;
+  }
+
   if (!citySlug) return `/services/${safeService}`;
   return `/services/${safeService}/${citySlug}`;
 }

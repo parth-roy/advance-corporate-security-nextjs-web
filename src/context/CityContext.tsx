@@ -15,6 +15,10 @@ import {
   getRegionalExperience,
   type RegionalExperienceConfig,
 } from "@/lib/regionalExperience";
+import {
+  getItiLocationBySlug,
+  getItiLocationByZoneParam,
+} from "@/lib/data/iti-locations";
 
 export interface CityContextValue {
   currentCity: ACSCity;
@@ -129,6 +133,53 @@ export function extractCityFromUrl(pathname: string | null): ACSCity | null {
       if (CITY_SLUG_MAP.has(candidate)) {
         return CITY_SLUG_MAP.get(candidate)!;
       }
+    }
+  }
+
+  // Pattern: /locations/[state]/iti-manpower
+  if (segments[0] === "locations" && segments[1] && segments[2] === "iti-manpower") {
+    const stateSlug = segments[1].toLowerCase();
+    const stateHubCity =
+      ACS_CITIES.find((c) => c.stateSlug === stateSlug && c.tier === 1) ||
+      ACS_CITIES.find((c) => c.stateSlug === stateSlug);
+    if (stateHubCity) return stateHubCity;
+  }
+
+  // Pattern: /industrial-zones/[zone]
+  if (segments[0] === "industrial-zones" && segments[1]) {
+    const zoneNode = getItiLocationByZoneParam(segments[1]);
+    if (zoneNode) {
+      const mapped =
+        CITY_SLUG_MAP.get(zoneNode.slug) ||
+        ACS_CITIES.find((c) => c.stateSlug === zoneNode.stateSlug && c.tier === 1);
+      if (mapped) return mapped;
+    }
+  }
+
+  // Pattern: /[city]/iti-[trade]-manpower
+  if (
+    segments.length === 2 &&
+    segments[1].startsWith("iti-") &&
+    segments[1].endsWith("-manpower")
+  ) {
+    let candidate = segments[0].toLowerCase();
+    if (CITY_ALIASES[candidate]) {
+      candidate = CITY_ALIASES[candidate];
+    }
+    if (CITY_SLUG_MAP.has(candidate)) {
+      return CITY_SLUG_MAP.get(candidate)!;
+    }
+    const itiLoc = getItiLocationBySlug(candidate);
+    if (itiLoc) {
+      return (
+        CITY_SLUG_MAP.get(itiLoc.slug) || {
+          name: itiLoc.cityDisplay,
+          slug: itiLoc.slug,
+          state: itiLoc.state,
+          stateSlug: itiLoc.stateSlug,
+          tier: itiLoc.wave === 1 ? 1 : 2,
+        }
+      );
     }
   }
 

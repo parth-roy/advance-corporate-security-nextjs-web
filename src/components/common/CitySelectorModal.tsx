@@ -7,6 +7,7 @@ import { Search, X, LocateFixed, Check } from "lucide-react";
 import { ACS_CITIES, type ACSCity } from "@/lib/cities";
 import { useCity } from "@/context/CityContext";
 import { trackEvent } from "@/lib/analytics";
+import { getItiLocationBySlug, getItiLocationsByState } from "@/lib/data/iti-locations";
 
 export const TOP_CITIES = [
   { name: "Mumbai", slug: "mumbai", image: "/cities/mumbai.webp", state: "Maharashtra" },
@@ -161,8 +162,53 @@ export default function CitySelectorModal({
       const mapServiceSlug = (s: string) =>
         s === "integrated-facility-management" ? "facility-management" : s;
 
+      const itiTargetLoc =
+        getItiLocationBySlug(citySlug) ||
+        (matched.stateSlug ? getItiLocationsByState(matched.stateSlug)[0] : undefined);
+
+      // /services/iti-[trade]-manpower -> jump directly to /[itiCity]/iti-[trade]-manpower
+      if (
+        segments[0] === "services" &&
+        segments.length === 2 &&
+        segments[1].startsWith("iti-") &&
+        segments[1].endsWith("-manpower")
+      ) {
+        if (itiTargetLoc) {
+          router.push(`/${itiTargetLoc.slug}/${segments[1]}`);
+        } else if (matched.stateSlug && getItiLocationsByState(matched.stateSlug).length > 0) {
+          router.push(`/locations/${matched.stateSlug}/iti-manpower`);
+        }
+      }
+      // /[city]/iti-[trade]-manpower -> keep same ITI trade on new city hub
+      else if (
+        segments.length === 2 &&
+        segments[1].startsWith("iti-") &&
+        segments[1].endsWith("-manpower")
+      ) {
+        if (itiTargetLoc) {
+          router.push(`/${itiTargetLoc.slug}/${segments[1]}`);
+        } else {
+          router.push(`/services/${segments[1]}`);
+        }
+      }
+      // /locations/[state]/iti-manpower -> switch state hub
+      else if (segments[0] === "locations" && segments[2] === "iti-manpower") {
+        if (matched.stateSlug && getItiLocationsByState(matched.stateSlug).length > 0) {
+          router.push(`/locations/${matched.stateSlug}/iti-manpower`);
+        } else if (itiTargetLoc) {
+          router.push(`/locations/${itiTargetLoc.stateSlug}/iti-manpower`);
+        }
+      }
+      // /industrial-zones/[zone] -> switch to matching city zone or state ITI hub
+      else if (segments[0] === "industrial-zones" && segments[1]) {
+        if (itiTargetLoc?.zoneHubSlug) {
+          router.push(`/industrial-zones/${itiTargetLoc.zoneHubSlug}-manpower`);
+        } else if (itiTargetLoc) {
+          router.push(`/${itiTargetLoc.slug}/iti-electrician-manpower`);
+        }
+      }
       // /services/[slug]/[city]/[industry] (4-tier matrix)
-      if (segments[0] === "services" && segments.length >= 4 && segments[3]) {
+      else if (segments[0] === "services" && segments.length >= 4 && segments[3]) {
         router.push(`/services/${mapServiceSlug(segments[1])}/${citySlug}/${segments[3]}`);
       }
       // /services/[slug]/[city]

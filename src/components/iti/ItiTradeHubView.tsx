@@ -19,15 +19,18 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import { ITI_TRADES, getRelatedItiTrades, type ItiTrade } from "@/lib/data/iti-trades";
-import { ITI_LOCATIONS } from "@/lib/data/iti-locations";
 import { buildTradeHubContent } from "@/lib/data/iti-content-engine";
 import { buildItiTechnicalPageSchema, serializeJsonLd, type BreadcrumbItem } from "@/lib/schema";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ItiQuickQuoteForm, ItiFunnelActionSuite } from "./ItiLeadFunnels";
+import {
+  ItiActiveHubHeroStrip,
+  ItiDynamicTradeHubDirectory,
+} from "./ItiDynamicRegionalSections";
 
 export default function ItiTradeHubView({ trade }: { trade: ItiTrade }) {
   const { h1, metaDescription, nationalBenchmarks, faqs } = buildTradeHubContent(trade);
   const relatedTrades = getRelatedItiTrades(trade, 8);
-  const priorityLocations = ITI_LOCATIONS.filter((l) => l.wave <= 2).slice(0, 24);
   const pageUrl = `${siteConfig.url}/services/${trade.urlSlug}`;
 
   const breadcrumbs: BreadcrumbItem[] = [
@@ -54,6 +57,7 @@ export default function ItiTradeHubView({ trade }: { trade: ItiTrade }) {
     highlySkilledMonthly: defaultWb.benchmark.highlySkilledMonthly,
     authorityName: "State Notified Skilled Minimum Wages (2026)",
     effectivePeriod: defaultWb.benchmark.effectivePeriod,
+    syncWithCityContext: true,
   };
 
   return (
@@ -119,6 +123,8 @@ export default function ItiTradeHubView({ trade }: { trade: ItiTrade }) {
                   </span>
                 ))}
               </div>
+
+              <ItiActiveHubHeroStrip tradeName={trade.shortName} tradeUrlSlug={trade.urlSlug} />
             </div>
 
             <div className="lg:col-span-5">
@@ -127,6 +133,8 @@ export default function ItiTradeHubView({ trade }: { trade: ItiTrade }) {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner serviceSlug={trade.urlSlug} compact />
 
       {/* Equipment & Role Scope Table */}
       <section className="section-py bg-white">
@@ -182,89 +190,22 @@ export default function ItiTradeHubView({ trade }: { trade: ItiTrade }) {
         </div>
       </section>
 
-      {/* Multi-State Wage Comparison */}
+      {/* Multi-State Wage Comparison & City Deployment Directory (Live Active Region First) */}
       <section className="section-py bg-slate-50 border-y border-slate-200">
-        <div className="container-acs space-y-6">
-          <div className="max-w-3xl">
-            <p className="section-label">Statutory Wage Parity</p>
-            <h2 className="text-navy text-2xl sm:text-3xl font-roboto font-black">
-              2026–27 State Skilled Wage Benchmarks for {trade.name}
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base mt-1">
-              Indicative Base + VDA statutory benchmarks prior to EPF (13%), ESIC (3.25% / WC 2%), Statutory Bonus (8.33%), Gratuity (4.81%), and shift allowances.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-xs">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-slate-100 text-navy font-bold">
-                <tr>
-                  <th className="py-3.5 px-4">State</th>
-                  <th className="py-3.5 px-4">Skilled Min Monthly</th>
-                  <th className="py-3.5 px-4">Highly Skilled Min Monthly</th>
-                  <th className="py-3.5 px-4">NCVT / State Board</th>
-                  <th className="py-3.5 px-4">State Hub</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {nationalBenchmarks.map((item) => (
-                  <tr key={item.benchmark.stateSlug} className="hover:bg-slate-50">
-                    <td className="py-3.5 px-4 font-bold text-navy">{item.benchmark.state}</td>
-                    <td className="py-3.5 px-4 font-bold text-emerald-700">
-                      ₹{item.benchmark.skilledMonthly.toLocaleString("en-IN")}/mo
-                    </td>
-                    <td className="py-3.5 px-4 font-bold text-sky-800">
-                      ₹{item.benchmark.highlySkilledMonthly.toLocaleString("en-IN")}/mo
-                    </td>
-                    <td className="py-3.5 px-4 text-slate-600">{item.benchmark.itiBoardName}</td>
-                    <td className="py-3.5 px-4">
-                      <Link
-                        href={`/locations/${item.benchmark.stateSlug}/iti-manpower`}
-                        className="text-sky-700 font-bold hover:underline inline-flex items-center gap-1"
-                      >
-                        Explore <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        <div className="container-acs">
+          <ItiDynamicTradeHubDirectory
+            tradeName={trade.name}
+            tradeUrlSlug={trade.urlSlug}
+            skillTier={trade.skillTier}
+          />
         </div>
       </section>
 
-      {/* City × Trade Deployment Directory */}
+      {/* FAQs & Related Trades */}
       <section className="section-py bg-white">
         <div className="container-acs space-y-8">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <MapPin className="w-5 h-5 text-sky-600" />
-              <h2 className="text-navy text-2xl font-roboto font-black">
-                Deploy {trade.name} Manpower Across Industrial Hubs
-              </h2>
-            </div>
-            <p className="text-slate-600 text-sm mb-5">
-              Select a priority manufacturing belt, KIADB zone, MIDC cluster, or IT corridor for localized statutory wages and deployment SLAs:
-            </p>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              {priorityLocations.map((loc) => (
-                <Link
-                  key={loc.slug}
-                  href={`/${loc.slug}/${trade.urlSlug}`}
-                  className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-sky-400 hover:shadow-xs transition flex items-center justify-between gap-2"
-                >
-                  <div>
-                    <div className="font-bold text-navy text-xs sm:text-sm">{loc.cityDisplay}</div>
-                    <div className="text-[11px] text-slate-500">{loc.state}</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-sky-600 shrink-0" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
           {/* FAQs */}
-          <div className="pt-4 border-t border-slate-200">
+          <div>
             <h2 className="text-navy text-2xl font-roboto font-black mb-5">
               {trade.name} B2B Contracting FAQs
             </h2>

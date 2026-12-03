@@ -25,6 +25,8 @@ import {
 } from "@/lib/data/iti-locations";
 import { computeItiIndicativeRate } from "@/lib/data/iti-state-wages";
 import { buildItiTechnicalPageSchema, serializeJsonLd, type BreadcrumbItem } from "@/lib/schema";
+import { getLocalDeploymentZones } from "@/lib/locationFaqHelper";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ItiQuickQuoteForm, ItiFunnelActionSuite } from "@/components/iti/ItiLeadFunnels";
 
 interface Params {
@@ -195,6 +197,8 @@ export default async function StateItiManpowerHubPage({
         </div>
       </section>
 
+      <RegionalContextBanner serviceSlug="iti-electrician-manpower" compact />
+
       {/* Industrial Cities & Clusters Matrix */}
       <section className="section-py bg-white">
         <div className="container-acs space-y-8">
@@ -225,6 +229,9 @@ export default async function StateItiManpowerHubPage({
                     </span>
                   </div>
                   <p className="text-xs text-slate-600">{hub.industrialZones.join(" • ")}</p>
+                  <p className="text-[11px] text-slate-500">
+                    ITIs: {hub.nearestItis.slice(0, 2).join(", ")} • {getLocalDeploymentZones(hub.slug, hub.state)[0]?.type || hub.economyProfile.replace(/_/g, " ")}
+                  </p>
                 </div>
 
                 <div className="space-y-1.5 pt-2 border-t border-slate-200">

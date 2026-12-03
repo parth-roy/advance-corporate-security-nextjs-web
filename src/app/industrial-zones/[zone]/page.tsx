@@ -26,7 +26,9 @@ import {
   getNearbyItiLocations,
 } from "@/lib/data/iti-locations";
 import { computeItiIndicativeRate } from "@/lib/data/iti-state-wages";
+import { buildMultiAreaDeploymentCards } from "@/lib/data/iti-content-engine";
 import { buildItiTechnicalPageSchema, serializeJsonLd, type BreadcrumbItem } from "@/lib/schema";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ItiQuickQuoteForm, ItiFunnelActionSuite } from "@/components/iti/ItiLeadFunnels";
 
 interface Params {
@@ -76,6 +78,7 @@ export default async function IndustrialZoneItiPage({
   const skilledRate = computeItiIndicativeRate(loc.stateSlug, "skilled");
   const highRate = computeItiIndicativeRate(loc.stateSlug, "highlySkilled");
   const nearbyLocs = getNearbyItiLocations(loc, 5);
+  const multiAreaCards = buildMultiAreaDeploymentCards(loc, "ITI Technical Workforce");
   const pageUrl = `${siteConfig.url}/industrial-zones/${zone}`;
 
   const breadcrumbs: BreadcrumbItem[] = [
@@ -185,8 +188,30 @@ export default async function IndustrialZoneItiPage({
         </div>
       </section>
 
+      <RegionalContextBanner serviceSlug="iti-electrician-manpower" compact />
+
       <section className="section-py bg-white">
         <div className="container-acs space-y-10">
+          {/* Multi-Area Industrial Zone Cards */}
+          <div>
+            <h2 className="text-navy text-2xl font-roboto font-black mb-4">
+              Multi-Area Industrial Zones &amp; Corridor Footprint in {loc.name}
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {multiAreaCards.map((area) => (
+                <div key={area.areaName} className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
+                      {area.sectorType}
+                    </span>
+                    <span className="text-[10px] font-semibold text-slate-500">📍 {area.distanceLabel}</span>
+                  </div>
+                  <div className="font-roboto font-bold text-navy text-sm">{area.areaName}</div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{area.tradeCoverageDetail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
               <div className="flex items-center gap-2 font-roboto font-black text-navy text-lg">

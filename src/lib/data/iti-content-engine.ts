@@ -7,6 +7,49 @@
 import type { ItiTrade } from "./iti-trades";
 import type { ItiLocationNode, EconomyProfile } from "./iti-locations";
 import { computeItiIndicativeRate, type StateWageBenchmark } from "./iti-state-wages";
+import { getLocalDeploymentZones } from "../locationFaqHelper";
+
+export interface MultiAreaDeploymentCard {
+  areaName: string;
+  sectorType: string;
+  distanceLabel: string;
+  tradeCoverageDetail: string;
+}
+
+export function buildMultiAreaDeploymentCards(
+  loc: ItiLocationNode,
+  tradeLabel: string
+): MultiAreaDeploymentCard[] {
+  const knownZones = getLocalDeploymentZones(loc.slug, loc.state);
+  const seen = new Set<string>();
+  const cards: MultiAreaDeploymentCard[] = [];
+
+  for (const z of knownZones) {
+    const key = z.name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    cards.push({
+      areaName: z.name,
+      sectorType: z.type,
+      distanceLabel: z.distance,
+      tradeCoverageDetail: `24×7 compliant ${tradeLabel} shift coverage with ${loc.deploymentSlaHours}-hr bench replacement from ${loc.commandHq.split(",")[0]}.`,
+    });
+  }
+
+  for (const iz of loc.industrialZones) {
+    const key = iz.toLowerCase();
+    if (seen.has(key) || cards.length >= 6) continue;
+    seen.add(key);
+    cards.push({
+      areaName: iz,
+      sectorType: loc.economyProfile.replace(/_/g, " "),
+      distanceLabel: "Active Belt",
+      tradeCoverageDetail: `Dedicated ${tradeLabel} deployment aligned with ${loc.nearestItis[0] || loc.cityDisplay} talent feeders & statutory CLRA payroll.`,
+    });
+  }
+
+  return cards.slice(0, 6);
+}
 
 export const BANNED_AI_SLOP_PHRASES = [
   "in today's fast-paced",
