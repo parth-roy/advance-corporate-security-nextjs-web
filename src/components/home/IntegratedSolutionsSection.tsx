@@ -12,9 +12,12 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Shield, Cog, Users, Leaf, ArrowRight } from "lucide-react";
+import { useCity } from "@/context/CityContext";
+import { buildCityServiceHref } from "@/lib/regionalExperience";
 
 interface ServiceItem {
   id: string;
+  cityServiceSlug: string;
   title: string;
   description: string;
   href: string;
@@ -26,6 +29,7 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     id: "security",
+    cityServiceSlug: "security-guard",
     title: "Corporate Security",
     description:
       "PSARA armed & unarmed guarding, gate weighbridge access control, and 24/7 Integrated Command and Response Hub escalation.",
@@ -36,6 +40,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "facility",
+    cityServiceSlug: "housekeeping",
     title: "Mechanized Housekeeping",
     description:
       "Soft Facility Management ROI using scrubber-drier fleets to cut IT-park asset depreciation and keep plant floors audit-ready.",
@@ -46,6 +51,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "manpower",
+    cityServiceSlug: "warehouse-manpower-supply",
     title: "Factory & Warehouse Manpower",
     description:
       "CLRA-compliant blue-collar trades: Hamali loading/unloading gangs, factory operators, HT/LT electricians, plumbers, HVAC & office support.",
@@ -56,6 +62,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: "ifm",
+    cityServiceSlug: "facility-management",
     title: "Integrated Facility Management",
     description:
       "Single-vendor IFM consolidating guarding, Soft FM, MEP utilities, horticulture & 100% EPF/ESIC pass-through governance.",
@@ -104,6 +111,8 @@ function ServiceBadgeIcon({ type }: { type: ServiceItem["iconType"] }) {
 }
 
 export default function IntegratedSolutionsSection() {
+  const { currentCity, regionConfig } = useCity();
+
   return (
     <section
       className="pt-5 pb-6 sm:pt-6 sm:pb-7 bg-white relative"
@@ -114,15 +123,16 @@ export default function IntegratedSolutionsSection() {
         <div className="mb-4 sm:mb-5 max-w-4xl">
           <div className="flex items-center gap-2 mb-1">
             <span className="w-4 h-[2px] bg-[#da1e25] rounded-full shrink-0" aria-hidden="true" />
-            <span className="text-[10px] sm:text-[11px] font-black tracking-[0.16em] uppercase text-[#0d2458]">
-              OUR SERVICES
+            <span suppressHydrationWarning className="text-[10px] sm:text-[11px] font-black tracking-[0.16em] uppercase text-[#0d2458]">
+              OUR SERVICES IN {currentCity.name.toUpperCase()} ({regionConfig.mobilizationSla} SLA)
             </span>
           </div>
           <h2
             id="solutions-heading"
+            suppressHydrationWarning
             className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0d2458] tracking-tight leading-snug font-roboto"
           >
-            Integrated Solutions for a Safer, Cleaner and More Productive Tomorrow
+            Integrated Solutions for {currentCity.name}, {currentCity.state} Enterprises
           </h2>
         </div>
 
@@ -131,7 +141,7 @@ export default function IntegratedSolutionsSection() {
           {SERVICES.map((service) => (
             <Link
               key={service.id}
-              href={service.href}
+              href={buildCityServiceHref(service.cityServiceSlug, currentCity.slug)}
               className="group bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_12px_rgba(13,36,88,0.06)] hover:shadow-[0_10px_26px_rgba(13,36,88,0.12)] hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#0052cc]/40"
             >
               {/* Top Banner Image with 16:10 Ratio */}
@@ -167,8 +177,8 @@ export default function IntegratedSolutionsSection() {
 
                 {/* View SLA Specifications CTA with Sliding Arrow */}
                 <div className="mt-auto pt-1">
-                  <span className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-[#0052cc] group-hover:text-[#0041a8] group-hover:gap-2 transition-all">
-                    <span>View SLA Specifications</span>
+                  <span suppressHydrationWarning className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold text-[#0052cc] group-hover:text-[#0041a8] group-hover:gap-2 transition-all">
+                    <span>View {currentCity.name} SLA Specs</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>

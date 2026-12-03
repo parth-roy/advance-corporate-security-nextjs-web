@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/config";
 import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd } from "@/lib/schema";
 import ClientMarquee from "@/components/common/ClientMarquee";
 import ComplianceTrustSection from "@/components/common/ComplianceTrustSection";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 export const metadata: Metadata = {
   title: "About Us — 25 Years of Trusted Security & Facility Management",
@@ -113,6 +114,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner />
 
       {/* Who We Are */}
       <section className="section-py bg-white" id="about" aria-labelledby="about-heading">

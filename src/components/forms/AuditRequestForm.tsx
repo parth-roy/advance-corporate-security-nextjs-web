@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ShieldCheck, CheckCircle2, AlertCircle, ArrowRight, Building, User, Mail, Phone, MapPin, Briefcase } from "lucide-react";
 import { siteConfig } from "@/lib/config";
+import { useCity } from "@/context/CityContext";
 
 interface AuditFormState {
   companyName: string;
@@ -41,6 +42,20 @@ export default function AuditRequestForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const { currentCity } = useCity();
+  const lastAutoCityRef = useRef<string>("");
+
+  useEffect(() => {
+    const cityLabel = `${currentCity.name}, ${currentCity.state}`;
+    setFormData((prev) => {
+      if (!prev.city || prev.city === lastAutoCityRef.current) {
+        return { ...prev, city: cityLabel };
+      }
+      return prev;
+    });
+    lastAutoCityRef.current = cityLabel;
+  }, [currentCity.name, currentCity.state]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -158,7 +173,7 @@ Audit Scope: ${formData.auditScope}`,
               required
               value={formData.city}
               onChange={handleChange}
-              placeholder="e.g. Kolkata / Howrah / Haldia / Dankuni"
+              placeholder={`e.g. ${currentCity.name}, ${currentCity.state}`}
               className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky/40 text-navy"
             />
           </div>

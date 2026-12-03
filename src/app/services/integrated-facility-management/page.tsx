@@ -11,6 +11,7 @@ import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 import { buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import { ShieldCheck, Sparkles, Wrench, Bug, Trees, Building2, CheckCircle2, ArrowRight, Layers, FileCheck, PhoneCall, Award } from "lucide-react";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 export const metadata: Metadata = {
   title: "Integrated Facility Management (IFM) Services India | ACS Enterprise Solutions",
@@ -187,6 +188,8 @@ export default function IntegratedFacilityManagementPage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner serviceSlug="facility-management" />
 
       {/* Why Consolidate: Comparison Table */}
       <section className="section-py bg-white">

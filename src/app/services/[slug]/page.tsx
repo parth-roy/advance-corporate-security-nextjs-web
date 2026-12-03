@@ -7,6 +7,7 @@ import { getEnterpriseServiceDetails } from "@/lib/serviceDetails";
 import { ACS_CITIES } from "@/lib/cities";
 import { buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import { notFound } from "next/navigation";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 // Fallback parent category definitions
 const categoryData: Record<string, { title: string; shortName: string; heroImage: string; description: string; longDescription: string; features: string[]; faqs: { question: string; answer: string }[] }> = {
@@ -356,6 +357,8 @@ export default async function ServicePage({
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner serviceSlug={slug} />
 
       {/* Overview & Features */}
       <section className="section-py bg-white">

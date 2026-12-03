@@ -11,6 +11,9 @@ import { ACS_SERVICES, getServiceBySlug } from '@/lib/services';
 import { ACS_CITIES } from '@/lib/cities';
 import { ACS_INDUSTRIES, getIndustryBySlug } from '@/lib/industries';
 import { getWBLocationProfile } from '@/lib/data/wb-zone-dictionary';
+import { getKALocationProfile } from '@/lib/data/ka-zone-dictionary';
+import { getMHLocationProfile } from '@/lib/data/mh-zone-dictionary';
+import { getRegionalExperience } from '@/lib/regionalExperience';
 import { getIndustryRiskProfile } from '@/lib/data/industry-painpoints';
 import { getServiceBlueprint } from '@/lib/data/service-blueprints';
 import { BuyerIntentType, generatePageMetadata } from '@/lib/data/buyer-intents';
@@ -222,6 +225,7 @@ export async function generateMetadata({
   const meta = generatePageMetadata({
     serviceName: service.name,
     cityName: cityObj.name,
+    stateName: cityObj.state,
     districtName,
     industryName: industry.name,
     wageZone,
@@ -283,34 +287,70 @@ export default async function ServiceCityIndustryPage({
     notFound();
   }
 
-  // West Bengal localized data resolution
-  const wbProfile = getWBLocationProfile(resolvedCity);
-  const districtName = wbProfile ? wbProfile.district : cityObj.state;
+  // Multi-state localized data resolution (WB, KA, MH, NCR & Pan-India)
+  const wbProfile = cityObj.state === 'West Bengal' ? getWBLocationProfile(resolvedCity) : null;
+  const kaProfile = cityObj.state === 'Karnataka' ? getKALocationProfile(resolvedCity) : null;
+  const mhProfile = cityObj.state === 'Maharashtra' ? getMHLocationProfile(resolvedCity) : null;
+  const regionExp = getRegionalExperience(cityObj);
+
+  const districtName = wbProfile
+    ? wbProfile.district
+    : kaProfile
+    ? kaProfile.district
+    : mhProfile
+    ? mhProfile.district
+    : cityObj.state;
   const wageZone = wbProfile ? wbProfile.wageZone : 'A';
   const nearestHQ = wbProfile
     ? wbProfile.nearestCommandHQ
-    : 'Barrackpore Corporate HQ (North 24 Parganas)';
-  const slaHours = wbProfile ? wbProfile.deploymentSlaHours : 4;
+    : kaProfile
+    ? kaProfile.nearestCommandHQ
+    : mhProfile
+    ? mhProfile.nearestCommandHQ
+    : regionExp.commandDeskTitle;
+  const slaHours = wbProfile
+    ? wbProfile.deploymentSlaHours
+    : kaProfile
+    ? kaProfile.deploymentSlaHours
+    : mhProfile
+    ? mhProfile.deploymentSlaHours
+    : 24;
   const policeJurisdiction = wbProfile
     ? wbProfile.policeJurisdiction
-    : 'District Police Administration';
+    : kaProfile
+    ? kaProfile.policeJurisdiction
+    : mhProfile
+    ? mhProfile.policeJurisdiction
+    : `${cityObj.state} State Police Administration`;
   const labourOffice = wbProfile
     ? wbProfile.labourDepartmentOffice
-    : 'Deputy Labour Commissioner Office';
+    : kaProfile
+    ? kaProfile.labourDepartmentOffice
+    : mhProfile
+    ? mhProfile.labourDepartmentOffice
+    : regionExp.regionalLabourOffice;
   const labourWelfareRule = wbProfile
     ? wbProfile.labourWelfareFundRule
-    : 'West Bengal Labour Welfare Fund (Employee ₹3 / Employer ₹30)';
+    : kaProfile
+    ? kaProfile.labourWelfareFundRule
+    : mhProfile
+    ? mhProfile.labourWelfareFundRule
+    : `${cityObj.state} Labour Welfare Fund / EPF & ESIC Statutory Compliance`;
 
   const industryProfile = getIndustryRiskProfile(resolvedIndustry);
   const serviceBlueprint = getServiceBlueprint(resolvedSlug);
 
-  const rawHubs = getWBHubsForCity(resolvedCity);
-  const nearbyHubs = rawHubs.map((h) => `${h.name} (${h.type})`);
+  const rawHubs = cityObj.state === 'West Bengal' ? getWBHubsForCity(resolvedCity) : [];
+  const nearbyHubs =
+    rawHubs.length > 0
+      ? rawHubs.map((h) => `${h.name} (${h.type})`)
+      : regionExp.corridors.slice(0, 4).map((c) => `${c.name} (${c.hub})`);
 
   const intentId: BuyerIntentType = 'transactional';
   const meta = generatePageMetadata({
     serviceName: service.name,
     cityName: cityObj.name,
+    stateName: cityObj.state,
     districtName,
     industryName: industry.name,
     wageZone,
@@ -396,6 +436,7 @@ export default async function ServiceCityIndustryPage({
       {/* Module 3: Statutory & Regulatory Compliance Engine */}
       <StatutoryComplianceEngine
         cityName={cityObj.name}
+        stateName={cityObj.state}
         districtName={districtName}
         wageZone={wageZone}
         labourOffice={labourOffice}

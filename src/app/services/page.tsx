@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/config";
 import { ACS_SERVICE_CATEGORIES } from "@/lib/services";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 export const metadata: Metadata = {
   title: "All Services — Security, Facility Management & Manpower",
@@ -50,6 +51,8 @@ export default function ServicesHubPage() {
           </p>
         </div>
       </section>
+
+      <RegionalContextBanner />
 
       <section className="section-py bg-white">
         <div className="container-acs">

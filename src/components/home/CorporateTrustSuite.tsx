@@ -16,8 +16,11 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight, ArrowRight, Phone } from "lucide-react";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import { useCity } from "@/context/CityContext";
 
 export default function CorporateTrustSuite() {
+  const { currentCity, regionConfig } = useCity();
+
   return (
     <div className="w-full select-none">
       {/* ════════════════════════════════════════════════════════
@@ -33,8 +36,8 @@ export default function CorporateTrustSuite() {
                 WHY CHOOSE ADVANCE CORPORATE SECURITY
               </span>
             </div>
-            <h2 id="why-choose-heading" className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0d2458] tracking-tight leading-snug font-roboto">
-              A Partner You Can Trust
+            <h2 id="why-choose-heading" suppressHydrationWarning className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0d2458] tracking-tight leading-snug font-roboto">
+              Why {currentCity.name} Enterprises Trust ACS
             </h2>
           </div>
 
@@ -49,11 +52,11 @@ export default function CorporateTrustSuite() {
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
-                  PSARA Licensed
+                <h3 suppressHydrationWarning className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
+                  {regionConfig.psaraStatusBadge}
                 </h3>
-                <p className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
-                  Authorised and compliant security service provider.
+                <p suppressHydrationWarning className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
+                  Authorised &amp; compliant security operations for {currentCity.name}, {currentCity.state}.
                 </p>
               </div>
             </div>
@@ -103,11 +106,11 @@ export default function CorporateTrustSuite() {
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
-                  Integrated Command &amp; Response Hub
+                <h3 suppressHydrationWarning className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
+                  {regionConfig.commandDeskTitle}
                 </h3>
-                <p className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
-                  Hyper-local Tier-1/2/3 cluster supervision, GPS QRT dispatch &amp; real-time shift accountability.
+                <p suppressHydrationWarning className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
+                  Hyper-local cluster supervision in {currentCity.name}, GPS QRT dispatch &amp; real-time shift accountability.
                 </p>
               </div>
             </div>
@@ -122,11 +125,11 @@ export default function CorporateTrustSuite() {
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
-                  Full Statutory Compliance
+                <h3 suppressHydrationWarning className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
+                  {currentCity.state} Statutory Compliance
                 </h3>
-                <p className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
-                  PF, ESI, labour laws and all regulatory requirements.
+                <p suppressHydrationWarning className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
+                  13% EPF, 3.25% ESIC, {currentCity.state} Minimum Wages &amp; LWF adherence.
                 </p>
               </div>
             </div>
@@ -140,11 +143,11 @@ export default function CorporateTrustSuite() {
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
-                  Rapid Deployment Pan-India Reach
+                <h3 suppressHydrationWarning className="text-[14px] sm:text-[15px] font-bold text-[#0d2458] mb-0.5 leading-snug group-hover:text-[#0052cc] transition-colors">
+                  Rapid Mobilization in {currentCity.name}
                 </h3>
-                <p className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
-                  Quick mobilisation across 500+ cities and locations.
+                <p suppressHydrationWarning className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
+                  {regionConfig.mobilizationSla} deployment in {currentCity.name} &amp; 850+ cities nationwide.
                 </p>
               </div>
             </div>
@@ -165,9 +168,16 @@ export default function CorporateTrustSuite() {
                 INDUSTRIES WE SERVE
               </span>
             </div>
-            <h2 id="industries-heading" className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0d2458] tracking-tight leading-snug font-roboto">
-              Diverse Sectors. Tailored Solutions.
+            <h2 id="industries-heading" suppressHydrationWarning className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0d2458] tracking-tight leading-snug font-roboto">
+              Diverse Sectors in {currentCity.name}. Tailored Solutions.
             </h2>
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {regionConfig.localSectorsHighlight.map((sec) => (
+                <span key={sec} suppressHydrationWarning className="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0d2458] border border-sky-200/80">
+                  {sec}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* 8 Sector Cards in 1 Row on Desktop */}
@@ -503,21 +513,21 @@ export default function CorporateTrustSuite() {
                   LET&apos;S BUILD A SAFER, CLEANER AND MORE PRODUCTIVE INDIA TOGETHER
                 </p>
               </div>
-              <h2 id="support-cta-heading" className="text-xl sm:text-2xl lg:text-[26px] font-black text-white tracking-tight leading-snug font-roboto mb-1.5">
-                Need Security, Manpower or Facility Support?
+              <h2 id="support-cta-heading" suppressHydrationWarning className="text-xl sm:text-2xl lg:text-[26px] font-black text-white tracking-tight leading-snug font-roboto mb-1.5">
+                Need Security, Manpower or Facility Support in {currentCity.name}?
               </h2>
-              <p className="text-xs sm:text-[13px] text-slate-300 font-medium leading-relaxed">
-                Get a customised solution from our Advance Corporate Security team today.
+              <p suppressHydrationWarning className="text-xs sm:text-[13px] text-slate-300 font-medium leading-relaxed">
+                Get a customised solution for {currentCity.name}, {currentCity.state} from our {regionConfig.commandDeskTitle} today.
               </p>
             </div>
 
             {/* Right Action Button & Direct Contacts */}
             <div className="flex flex-col items-start lg:items-end shrink-0">
               <Link
-                href="/quote"
+                href={`/quote?city=${currentCity.slug}`}
                 className="group inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#da1e25] font-roboto font-extrabold text-[13px] sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-lg transition-all duration-200 active:scale-95 cursor-pointer"
               >
-                <span>Request a Commercial Quotation</span>
+                <span suppressHydrationWarning>Get Quote for {currentCity.name}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
 

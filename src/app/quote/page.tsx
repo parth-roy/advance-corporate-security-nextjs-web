@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { EnterpriseQuotationForm, FreeSiteAuditForm } from "@/components/forms/QuotationForm";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 
@@ -148,6 +149,8 @@ export default function QuotePage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner compact />
 
       {/* ── Main Quote Section ── */}
       <section className="section-py bg-slate-50">

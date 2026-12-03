@@ -75,6 +75,7 @@ export function getBuyerIntent(id: string): BuyerIntentProfile {
 export function generatePageMetadata({
   serviceName,
   cityName,
+  stateName = 'West Bengal',
   districtName,
   industryName,
   wageZone,
@@ -82,6 +83,7 @@ export function generatePageMetadata({
 }: {
   serviceName: string;
   cityName: string;
+  stateName?: string;
   districtName: string;
   industryName: string;
   wageZone: 'A' | 'B';
@@ -99,8 +101,8 @@ export function generatePageMetadata({
 
   switch (intent) {
     case 'compliance':
-      title = `PSARA Licensed ${serviceName} in ${cityName} for ${industryName} | Zone ${wageZone} Compliant - ACS`;
-      description = `Hire 100% statutory compliant ${serviceName} in ${cityName}, ${districtName}. Full adherence to West Bengal Minimum Wages Act (Zone ${wageZone}), LWF, EPF, and ESIC. Protect your enterprise from principal employer liability.`;
+      title = `PSARA Licensed ${serviceName} in ${cityName} for ${industryName} | ${stateName === 'West Bengal' ? `Zone ${wageZone}` : stateName} Compliant - ACS`;
+      description = `Hire 100% statutory compliant ${serviceName} in ${cityName}, ${districtName}. Full adherence to ${stateName} Minimum Wages Act, LWF, EPF, and ESIC. Protect your enterprise from principal employer liability.`;
       break;
 
     case 'investigative':
@@ -110,20 +112,21 @@ export function generatePageMetadata({
 
     case 'operational':
       title = `${serviceName} with Guaranteed SLAs for ${industryName} in ${cityName} | ACS`;
-      description = `Managed ${serviceName} for ${industryName} in ${cityName}, West Bengal. Features 4-hour guard replacement SLA, GPS-tracked patrol rounds, and 24x7 mobile supervisor audits across ${districtName}.`;
+      description = `Managed ${serviceName} for ${industryName} in ${cityName}, ${stateName}. Features 4-hour guard replacement SLA, GPS-tracked patrol rounds, and 24x7 mobile supervisor audits across ${districtName}.`;
       break;
 
     case 'transactional':
     default:
-      title = `Hire ${serviceName} for ${industryName} in ${cityName}, West Bengal | ACS`;
-      description = `Professional ${serviceName} deployment for ${industryName} in ${cityName}. Fast mobilization, background-verified personnel, and competitive rates across ${districtName}. Request instant rate quotation.`;
+      title = `Hire ${serviceName} for ${industryName} in ${cityName}, ${stateName} | ACS`;
+      description = `Professional ${serviceName} deployment for ${industryName} in ${cityName}, ${stateName}. Fast mobilization, background-verified personnel, and competitive rates across ${districtName}. Request instant rate quotation.`;
       break;
   }
 
   const h1 = intentObj.heroHeadlineFormula
     .replace('{serviceName}', serviceName)
     .replace('{industryName}', industryName)
-    .replace('{cityName}', cityName);
+    .replace('{cityName}', cityName)
+    .replace('West Bengal', stateName);
 
   return {
     title,

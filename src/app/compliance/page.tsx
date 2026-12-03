@@ -11,6 +11,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { STATE_COMPLIANCE_DATA } from "@/lib/compliance";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 export const metadata: Metadata = {
   title: "Security Guard Statutory Compliance | PSARA Wages & Labour Law | ACS",
@@ -387,6 +388,8 @@ export default function StatutoryCompliancePage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner />
 
       {/* ── 1. STATE-WISE COMPLIANCE TABLE ───────────────────────────────── */}
       <section id="state-compliance-table" className="section-py bg-white">

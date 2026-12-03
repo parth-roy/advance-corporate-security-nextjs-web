@@ -7,6 +7,7 @@ import { ACS_INDUSTRIES, getIndustryBySlug } from "@/lib/industries";
 import { getServiceBySlug } from "@/lib/services";
 import { buildBreadcrumbSchema, serializeJsonLd } from "@/lib/schema";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 interface Params {
   slug: string;
@@ -142,6 +143,8 @@ export default async function SectorDetailPage({
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner industrySlug={slug} />
 
       {/* Main Content & Threat Challenges */}
       <section className="section-py bg-white">

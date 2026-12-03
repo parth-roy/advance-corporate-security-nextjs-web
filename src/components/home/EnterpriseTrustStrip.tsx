@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { useCity } from "@/context/CityContext";
 import Link from "next/link";
 
 const FEATURED_ENTERPRISE_CLIENTS = [
@@ -35,6 +38,8 @@ const FEATURED_ENTERPRISE_CLIENTS = [
 ] as const;
 
 export default function EnterpriseTrustStrip() {
+  const { currentCity, regionConfig } = useCity();
+
   return (
     <section
       aria-label="Trusted by Defence, PSU and Industrial Leaders"
@@ -46,12 +51,12 @@ export default function EnterpriseTrustStrip() {
           <div className="shrink-0 max-w-xs">
             <div className="flex items-center gap-2 mb-1">
               <span className="w-4 h-[2px] bg-[#da1e25] rounded-full" aria-hidden="true" />
-              <span className="text-[10px] font-black uppercase tracking-[0.16em] text-[#0d2458]">
-                GeM Empanelled • CPPP Bid-Ready
+              <span suppressHydrationWarning className="text-[10px] font-black uppercase tracking-[0.16em] text-[#0d2458]">
+                {regionConfig.trustStripLabel}
               </span>
             </div>
-            <p className="text-xs sm:text-[13px] font-bold text-[#0d2458] leading-snug">
-              Trusted by Defence Establishments, Central PSUs &amp; Industrial Parks
+            <p suppressHydrationWarning className="text-xs sm:text-[13px] font-bold text-[#0d2458] leading-snug">
+              Serving {currentCity.name}, {currentCity.state} Enterprises, PSUs &amp; Industrial Parks
             </p>
           </div>
 

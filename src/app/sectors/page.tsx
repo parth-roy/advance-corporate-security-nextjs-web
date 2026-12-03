@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/config";
 import { ACS_INDUSTRIES } from "@/lib/industries";
 import { buildBreadcrumbSchema, serializeJsonLd } from "@/lib/schema";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 export const metadata: Metadata = {
   title: "Industry Security Sectors & Specialized Guarding Solutions | ACS",
@@ -93,6 +94,8 @@ export default function SectorsPage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner />
 
       {/* ── 13 SPECIALIZED SECTORS GRID ── */}
       <section className="section-py bg-white">

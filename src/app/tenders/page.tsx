@@ -8,6 +8,7 @@ import {
   serializeJsonLd,
 } from "@/lib/schema";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Metadata
@@ -411,6 +412,8 @@ export default function TendersPage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner />
 
       {/* ═══════════════════════════════════════════════════════════════════
           2. ACTIVE TENDER CATEGORIES — bg-white

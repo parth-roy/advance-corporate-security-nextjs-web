@@ -17,6 +17,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import AnimatedStat from "@/components/common/AnimatedStat";
+import { useCity } from "@/context/CityContext";
 
 // ── STAT DATA ──────────────────────────────────────────────
 const STATS = [
@@ -115,6 +116,8 @@ const STATS = [
 ];
 
 export default function HeroSection() {
+  const { currentCity, regionConfig, setIsCityModalOpen } = useCity();
+
   return (
     <div>
       {/* ══════════════════════════════════════════════════════
@@ -165,12 +168,22 @@ export default function HeroSection() {
         >
           <div className="w-full lg:max-w-[50%] xl:max-w-[47%] py-10 lg:py-0">
 
-            {/* Tagline / Breadcrumb: Red dash + Royal Blue text */}
-            <div className="flex items-center gap-2 mb-4">
+            {/* Tagline / Breadcrumb: Red dash + Royal Blue text + Live City Indicator */}
+            <div className="flex flex-wrap items-center gap-2 mb-4">
               <span className="w-5 h-0.5 bg-[#da1e25] rounded-full shrink-0" aria-hidden="true" />
               <p className="text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#0052cc] leading-none">
                 People&nbsp;&nbsp;|&nbsp;&nbsp;Process&nbsp;&nbsp;|&nbsp;&nbsp;A Safer Tomorrow
               </p>
+              <button
+                type="button"
+                onClick={() => setIsCityModalOpen(true)}
+                suppressHydrationWarning
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#edf6fd] hover:bg-sky-100 border border-sky-200 text-[#0d2458] text-[10.5px] font-bold transition-colors cursor-pointer"
+                title="Switch active operational city"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>{currentCity.name}, {currentCity.state} • {regionConfig.mobilizationSla} SLA</span>
+              </button>
             </div>
 
             {/* H1 Heading: Mid dark navy blue + ACS Brand Red */}
@@ -178,31 +191,28 @@ export default function HeroSection() {
               id="hero-heading"
               className="font-extrabold leading-[1.15] mb-5 tracking-tight font-roboto"
               style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.75rem)" }}
+              suppressHydrationWarning
             >
               <span className="text-[#0d2458]">100% Statutory Compliant</span>
               <br />
               <span className="text-[#0d2458]">Security, Facility &amp; Industrial</span>
               <br />
-              <span className="text-[#da1e25]">Manpower for India.</span>
+              <span className="text-[#da1e25]">Manpower for {currentCity.name}.</span>
             </h1>
 
-            {/* Description: Dark navy blue with little bold font (font-medium) */}
-            <p className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-6 max-w-[515px]">
-              GeM-empanelled, multi-state
-              PSARA licensed &amp; ISO 9001:2015 certified — deploying 5,000+
-              trained guards, mechanized Soft IFM crews &amp; verified factory,
-              warehouse &amp; MEP blue-collar workers across 500+ industrial and
-              corporate estates.
+            {/* Description: Dynamically tailored to active city & region */}
+            <p suppressHydrationWarning className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-6 max-w-[515px]">
+              {regionConfig.heroLocationSummary} GeM-empanelled &amp; ISO 9001:2015 certified with 5,000+ trained personnel nationwide.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3.5 mb-7">
               {/* Primary Commercial Quotation Button in ACS Brand Red with Speech-Bubble Tail */}
               <Link
-                href="/quote"
+                href={`/quote?city=${currentCity.slug}`}
                 className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#da1e25] hover:bg-[#c4161d] text-white font-bold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer"
               >
-                <span>Request a Commercial Quotation</span>
+                <span suppressHydrationWarning>Get Quote in {currentCity.name}</span>
                 <span className="text-sm font-bold leading-none transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
 
                 {/* Speech Bubble / Comment Box Tail Pointer */}
@@ -279,7 +289,7 @@ export default function HeroSection() {
                 >
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
                 </svg>
-                <span>GeM Empanelled • Pan India</span>
+                <span suppressHydrationWarning>{regionConfig.psaraStatusBadge} • {currentCity.name}</span>
               </div>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd, buildWebPageSch
 import ProcurementChecklist from "@/components/procurement/ProcurementChecklist";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -158,13 +159,13 @@ const COMPARISON_PILLARS = [
   },
   {
     number: "04",
-    pillar: "Regional Deployment Speed in Eastern Corridors",
+    pillar: "Regional Deployment Speed Across Key Industrial Hubs",
     icon: MapPin,
-    summary: "Turnaround time to mobilize vetted, trained manpower across West Bengal, Odisha, Jharkhand, Bihar, and Assam.",
+    summary: "Turnaround time to mobilize vetted, trained manpower across West Bengal, Karnataka (Bengaluru), Delhi NCR, Maharashtra & Eastern India.",
     acs: {
-      rating: "24–48 Hour Mobilization",
+      rating: "12–48 Hour Mobilization",
       badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
-      description: "24–48 hour rapid mobilization across key eastern industrial belts (Haldia, Kharagpur, Durgapur, Asansol, Dankuni, Jamshedpur, Kalinganagar, Guwahati) backed by permanent regional barracks.",
+      description: "12–24 hr rapid mobilization in Bengaluru/Karnataka and 24–48 hr mobilization across West Bengal (Haldia, Kharagpur, Durgapur, Dankuni), Delhi NCR, Maharashtra, Odisha, Jharkhand & Assam backed by dual HQs and regional standby benches.",
       bulletPoints: [
         "Pre-verified standby manpower reserves in regional training hubs",
         "Deep local intelligence, dialect fluency, and union dynamics",
@@ -290,7 +291,7 @@ const COMPARISON_FAQS = [
   {
     question: "How fast can ACS mobilize security personnel for a new industrial plant or warehouse?",
     answer:
-      "ACS maintains active standby guard barracks and pre-verified candidate pools in key eastern logistics and industrial corridors including Kolkata, Howrah, Hooghly, Haldia, Kharagpur, Durgapur, Asansol, Jamshedpur, and Siliguri. For standard industrial plants and warehouses, full deployment is achieved within 24 to 48 hours of contract execution, including uniform issuance, site orientation, and biometric enrollment.",
+      "ACS maintains active standby guard barracks and pre-verified candidate pools across key hubs coordinated by our West Bengal Corporate HQ (Barrackpore, Kolkata, Dankuni, Haldia, Durgapur, Siliguri), Karnataka Regional Office (HSR Layout, Bengaluru, Peenya, Hoskote, Bidadi), and Delhi NCR / Maharashtra clusters. Standard deployment is achieved within 12–48 hours of contract execution.",
   },
 ];
 
@@ -377,7 +378,7 @@ export default function AgencyComparisonPage() {
             </div>
             <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300">
               <span className="text-sky-400 font-bold block mb-0.5">04. Mobilization</span>
-              24–48h Eastern Speed
+              12–48h Regional Speed
             </div>
             <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300">
               <span className="text-sky-400 font-bold block mb-0.5">05. Pricing</span>
@@ -390,6 +391,8 @@ export default function AgencyComparisonPage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner />
 
       {/* ── EXECUTIVE SUMMARY / THE PROCUREMENT DILEMMA ── */}
       <section className="py-12 bg-slate-50 border-b border-slate-200">

@@ -1,10 +1,15 @@
+"use client";
+
 // src/components/layout/Footer.tsx
-// Full city grid — all 828+ cities grouped by state
+// Full city grid — all 828+ cities grouped by state + real-time location-reactive footer
 import Link from "next/link";
 import Image from "next/image";
+import { useMemo } from "react";
 import { siteConfig } from "@/lib/config";
 import { ACS_CITIES, ACS_STATES } from "@/lib/cities";
 import { ACS_SERVICES, ACS_SERVICE_CATEGORIES } from "@/lib/services";
+import { useCity } from "@/context/CityContext";
+import { buildCityServiceHref } from "@/lib/regionalExperience";
 
 const footerLinks = [
   { label: "About Us", href: "/about" },
@@ -28,8 +33,39 @@ const footerLinks = [
 ];
 
 export default function Footer() {
-  // Top 50 tier-1 and tier-2 cities for compact footer preview
-  const topCities = ACS_CITIES.filter((c) => c.tier <= 2).slice(0, 50);
+  const { currentCity, regionConfig } = useCity();
+
+  // Prioritize active regional office first while always displaying both WB HQ & Bengaluru Regional Office
+  const orderedOffices = useMemo(() => {
+    const primary = siteConfig.offices.find((o) => o.id === regionConfig.primaryOfficeId);
+    const others = siteConfig.offices.filter((o) => o.id !== regionConfig.primaryOfficeId);
+    return primary ? [primary, ...others] : [...siteConfig.offices];
+  }, [regionConfig.primaryOfficeId]);
+
+  // Prioritize active state's cities first, followed by pan-India tier-1 & tier-2 hubs (max 50)
+  const topCities = useMemo(() => {
+    const activeStateCities = ACS_CITIES.filter(
+      (c) => c.stateSlug === currentCity.stateSlug && c.tier <= 2
+    );
+    const otherCities = ACS_CITIES.filter(
+      (c) => c.stateSlug !== currentCity.stateSlug && c.tier <= 2
+    );
+    const merged = [...activeStateCities, ...otherCities];
+    const seen = new Set<string>();
+    return merged
+      .filter((c) => {
+        if (seen.has(c.slug)) return false;
+        seen.add(c.slug);
+        return true;
+      })
+      .slice(0, 50);
+  }, [currentCity.stateSlug]);
+
+  const orderedStates = useMemo(() => {
+    const active = ACS_STATES.filter((s) => s === currentCity.state);
+    const rest = ACS_STATES.filter((s) => s !== currentCity.state);
+    return [...active, ...rest].slice(0, 12);
+  }, [currentCity.state]);
 
   return (
     <footer className="bg-[#f8f9fa] text-slate-800 border-t border-slate-200" role="contentinfo">
@@ -68,16 +104,27 @@ export default function Footer() {
               {siteConfig.email}
             </a>
             <div className="space-y-2 pt-1">
-              {siteConfig.offices.map((office) => (
+              {orderedOffices.map((office, idx) => (
                 <div
                   key={office.id}
-                  className="bg-white border border-slate-200 rounded-lg p-2.5 shadow-2xs"
+                  className={`rounded-lg p-2.5 shadow-2xs border ${
+                    idx === 0
+                      ? "bg-white border-sky-300 ring-1 ring-sky-100"
+                      : "bg-white border-slate-200"
+                  }`}
                 >
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <svg className="w-3.5 h-3.5 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-navy">
-                      {office.label}
-                    </span>
+                  <div className="flex items-center justify-between gap-1.5 mb-1">
+                    <div className="flex items-center gap-1.5">
+                      <svg className="w-3.5 h-3.5 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-navy">
+                        {office.label}
+                      </span>
+                    </div>
+                    {idx === 0 && (
+                      <span suppressHydrationWarning className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 shrink-0">
+                        Nearest
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
                     {office.fullAddress}
@@ -109,7 +156,9 @@ export default function Footer() {
               </li>
             ))}
             <li className="pt-2 border-t border-slate-200 mt-2">
-              <p className="text-xs text-slate-500 font-semibold mb-1 uppercase tracking-wide">Blue-Collar &amp; Core Trades</p>
+              <p suppressHydrationWarning className="text-xs text-slate-500 font-semibold mb-1 uppercase tracking-wide">
+                Blue-Collar &amp; Trades in {currentCity.name}
+              </p>
             </li>
             {ACS_SERVICES.filter((s) =>
               [
@@ -125,7 +174,7 @@ export default function Footer() {
               ].includes(s.slug)
             ).map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-slate-600 text-xs hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[28px] py-0.5 gap-1.5">
+                <Link href={buildCityServiceHref(s.slug, currentCity.slug)} className="text-slate-600 text-xs hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[28px] py-0.5 gap-1.5">
                   <span className="text-sky/80 text-xs">›</span>
                   {s.shortName}
                 </Link>
@@ -156,10 +205,19 @@ export default function Footer() {
               States We Serve
             </h4>
             <div className="flex flex-wrap gap-2">
-              {ACS_STATES.slice(0, 12).map((state) => {
+              {orderedStates.map((state) => {
                 const stateSlug = ACS_CITIES.find((c) => c.state === state)?.stateSlug ?? state.toLowerCase().replace(/\s+/g, "-");
+                const isActiveState = state === currentCity.state;
                 return (
-                  <Link key={state} href={`/location/state/${stateSlug}`} className="text-slate-700 text-xs hover:text-navy hover:border-sky/50 hover:bg-sky-50 transition-colors bg-white border border-slate-200 px-2.5 py-1.5 rounded shadow-xs min-h-[28px] inline-flex items-center">
+                  <Link
+                    key={state}
+                    href={`/location/state/${stateSlug}`}
+                    className={`text-xs transition-colors border px-2.5 py-1.5 rounded shadow-xs min-h-[28px] inline-flex items-center ${
+                      isActiveState
+                        ? "bg-sky-50 text-sky-800 border-sky-300 font-semibold"
+                        : "text-slate-700 hover:text-navy hover:border-sky/50 hover:bg-sky-50 bg-white border-slate-200"
+                    }`}
+                  >
                     {state}
                   </Link>
                 );
@@ -202,96 +260,84 @@ export default function Footer() {
           <div className="shrink-0">
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-gold"></span>
-              <h4 className="font-roboto font-bold text-navy uppercase tracking-wider text-xs">
-                Popular Enterprise Solutions &amp; Industry Searches
+              <h4 suppressHydrationWarning className="font-roboto font-bold text-navy uppercase tracking-wider text-xs">
+                Popular Enterprise Solutions in {currentCity.name} &amp; Industry Searches
               </h4>
             </div>
-            <p className="text-slate-600 text-xs">
-              Fast-track corporate procurement &amp; statutory facility operations for high-risk enterprises
+            <p suppressHydrationWarning className="text-slate-600 text-xs">
+              Fast-track corporate procurement &amp; statutory facility operations for {currentCity.name}, {currentCity.state}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              href="/services/security-guard"
+              href={buildCityServiceHref("security-guard", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Security Guards
             </Link>
             <Link
-              href="/services/facility-management"
+              href={buildCityServiceHref("facility-management", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Facilities Management
             </Link>
             <Link
-              href="/about"
+              href={`/location/${currentCity.slug}`}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
-              Security Guard Company
+              <span suppressHydrationWarning>Security Company in {currentCity.name}</span>
             </Link>
             <Link
-              href="/services/facility-management"
+              href={buildCityServiceHref("housekeeping", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Facility Management Services
             </Link>
             <Link
-              href="/services/facility-management"
+              href={buildCityServiceHref("mep-maintenance", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Building Maintenance Company
             </Link>
             <Link
-              href="/services/facility-management"
-              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
-            >
-              Facility Maintenance Company
-            </Link>
-            <Link
-              href="/services/security-safety"
+              href={buildCityServiceHref("industrial-security", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Corporate Security
             </Link>
             <Link
-              href="/about"
+              href={`/quote?city=${currentCity.slug}`}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
-              Facility Management Company
+              <span suppressHydrationWarning>Get {currentCity.name} Quote</span>
             </Link>
             <Link
-              href="/contact"
-              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
-            >
-              Business Security Companies
-            </Link>
-            <Link
-              href="/about#compliance"
+              href="/compliance"
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               ISO Facility Management
             </Link>
             <Link
-              href="/services/loading-unloading-labour"
+              href={buildCityServiceHref("loading-unloading-labour", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Warehouse Hamali &amp; Loaders
             </Link>
             <Link
-              href="/services/industrial-electrician-contractors"
+              href={buildCityServiceHref("industrial-electrician-contractors", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Industrial Electricians
             </Link>
             <Link
-              href="/services/hvac-ac-maintenance-staffing"
+              href={buildCityServiceHref("hvac-ac-maintenance-staffing", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               HVAC &amp; Chiller Techs
             </Link>
             <Link
-              href="/services/commercial-shifting-relocation-labour"
+              href={buildCityServiceHref("commercial-shifting-relocation-labour", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Machinery &amp; Office Shifting
@@ -299,119 +345,51 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Eastern Industrial Corridors & Logistics Hubs Bar */}
+        {/* Dynamic Regional Industrial Corridors & Logistics Hubs Bar */}
         <div className="mt-6 pt-6 border-t border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="shrink-0">
-            <h4 className="font-roboto font-bold text-navy uppercase tracking-wider text-xs">
-              West Bengal &amp; Eastern Industrial Corridors &amp; Logistics Parks
+            <h4 suppressHydrationWarning className="font-roboto font-bold text-navy uppercase tracking-wider text-xs">
+              {regionConfig.footerBarHeading}
             </h4>
-            <p className="text-slate-600 text-xs">
-              PSARA guarding, bulk loading &amp; MEP mobilization across all 23 WB districts &amp; Eastern India
+            <p suppressHydrationWarning className="text-slate-600 text-xs">
+              {regionConfig.footerBarSubtext}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
-              href="/location/state/west-bengal"
+              href={regionConfig.footerStateBadge.href}
               className="px-2.5 py-1 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-semibold transition-colors shadow-xs"
             >
-              West Bengal (23 Districts)
+              <span suppressHydrationWarning>{regionConfig.footerStateBadge.label}</span>
             </Link>
-            <Link
-              href="/corridors/dankuni-hooghly-industrial-belt"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Dankuni–Hooghly Belt
-            </Link>
-            <Link
-              href="/corridors/haldia-petrochemical-port-industrial-zone"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Haldia Petrochemical
-            </Link>
-            <Link
-              href="/corridors/durgapur-asansol-heavy-industrial-belt"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Durgapur–Asansol Belt
-            </Link>
-            <Link
-              href="/corridors/kolkata-it-data-center-corridor-sector-v-new-town"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Kolkata Sector V &amp; New Town
-            </Link>
-            <Link
-              href="/corridors/bhubaneswar"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Bhubaneswar–Kalinga Nagar
-            </Link>
-            <Link
-              href="/corridors/jamshedpur"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Jamshedpur–Adityapur
-            </Link>
-            <Link
-              href="/corridors/ranchi"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Ranchi–Ramgarh
-            </Link>
-            <Link
-              href="/corridors/guwahati"
-              className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
-            >
-              Guwahati–Amingaon ICD
-            </Link>
+            {regionConfig.footerLinks
+              .filter((l) => l.variant === "corridor")
+              .map((link) => (
+                <Link
+                  key={link.href + link.label}
+                  href={link.href}
+                  className="px-2.5 py-1 rounded bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-dark border border-slate-200 hover:border-sky-300 text-xs transition-colors shadow-xs"
+                >
+                  <span suppressHydrationWarning>{link.label}</span>
+                </Link>
+              ))}
             <span className="text-slate-300 hidden sm:inline">|</span>
+            {regionConfig.footerLinks
+              .filter((l) => l.variant === "park")
+              .map((link) => (
+                <Link
+                  key={link.href + link.label}
+                  href={link.href}
+                  className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
+                >
+                  <span suppressHydrationWarning>{link.label}</span>
+                </Link>
+              ))}
             <Link
-              href="/industrial-parks/esr-uluberia"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
+              href="/location"
+              className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-navy border border-slate-300 text-xs font-medium transition-colors"
             >
-              ESR Uluberia (Howrah)
-            </Link>
-            <Link
-              href="/industrial-parks/sfa-dankuni"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
-            >
-              SFA Dankuni (Hooghly)
-            </Link>
-            <Link
-              href="/industrial-parks/transindia-dankuni"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
-            >
-              Transindia Dankuni
-            </Link>
-            <Link
-              href="/industrial-parks/panagarh-industrial-park"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
-            >
-              Panagarh Industrial Park
-            </Link>
-            <Link
-              href="/industrial-parks/vidyasagar-industrial-park"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
-            >
-              Vidyasagar Park (Kharagpur)
-            </Link>
-            <Link
-              href="/industrial-parks/bantala-leather-complex"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
-            >
-              Bantala Leather Complex
-            </Link>
-            <Link
-              href="/industrial-parks/falta-sez"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
-            >
-              Falta SEZ
-            </Link>
-            <Link
-              href="/industrial-parks/barjora-industrial-park"
-              className="px-2.5 py-1 rounded bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-xs transition-colors shadow-xs"
-            >
-              Barjora Industrial Park
+              All India Hubs →
             </Link>
           </div>
         </div>

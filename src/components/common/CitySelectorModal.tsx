@@ -158,13 +158,24 @@ export default function CitySelectorModal({
     // Smart route adaptation
     if (pathname) {
       const segments = pathname.split("/").filter(Boolean);
+      const mapServiceSlug = (s: string) =>
+        s === "integrated-facility-management" ? "facility-management" : s;
+
+      // /services/[slug]/[city]/[industry] (4-tier matrix)
+      if (segments[0] === "services" && segments.length >= 4 && segments[3]) {
+        router.push(`/services/${mapServiceSlug(segments[1])}/${citySlug}/${segments[3]}`);
+      }
       // /services/[slug]/[city]
-      if (segments[0] === "services" && segments.length >= 3) {
-        router.push(`/services/${segments[1]}/${citySlug}`);
+      else if (segments[0] === "services" && segments.length === 3) {
+        router.push(`/services/${mapServiceSlug(segments[1])}/${citySlug}`);
       }
       // /services/[slug] (category or single service)
       else if (segments[0] === "services" && segments.length === 2) {
-        router.push(`/services/${segments[1]}/${citySlug}`);
+        router.push(`/services/${mapServiceSlug(segments[1])}/${citySlug}`);
+      }
+      // /location/state/[state]
+      else if (segments[0] === "location" && segments[1] === "state" && matched.stateSlug && matched.stateSlug !== "india") {
+        router.push(`/location/state/${matched.stateSlug}`);
       }
       // /location/[city]
       else if (segments[0] === "location" && segments[1] && segments[1] !== "state") {

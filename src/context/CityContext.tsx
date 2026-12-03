@@ -7,12 +7,18 @@ import React, {
   useEffect,
   useCallback,
   useRef,
+  useMemo,
 } from "react";
 import { usePathname } from "next/navigation";
 import { ACS_CITIES, type ACSCity } from "@/lib/cities";
+import {
+  getRegionalExperience,
+  type RegionalExperienceConfig,
+} from "@/lib/regionalExperience";
 
 export interface CityContextValue {
   currentCity: ACSCity;
+  regionConfig: RegionalExperienceConfig;
   isDetecting: boolean;
   hasDetected: boolean;
   setCity: (cityInput: string | ACSCity, isManual?: boolean) => void;
@@ -31,8 +37,11 @@ export const DEFAULT_CITY: ACSCity = {
   tier: 1,
 };
 
+const DEFAULT_REGION_CONFIG = getRegionalExperience(DEFAULT_CITY);
+
 const SESSION_CITY_KEY = "acs_session_city";
 const STORAGE_CITY_KEY = "acs_user_city";
+const COOKIE_CITY_KEY = "acs_city";
 
 // O(1) map for instantaneous lookup across all cities
 const CITY_SLUG_MAP = new Map<string, ACSCity>();
@@ -104,14 +113,22 @@ export function extractCityFromUrl(pathname: string | null): ACSCity | null {
     }
   }
 
-  // Pattern: /location/[city]
-  if (segments[0] === "location" && segments[1] && segments[1] !== "state") {
-    let candidate = segments[1].toLowerCase();
-    if (CITY_ALIASES[candidate]) {
-      candidate = CITY_ALIASES[candidate];
-    }
-    if (CITY_SLUG_MAP.has(candidate)) {
-      return CITY_SLUG_MAP.get(candidate)!;
+  // Pattern: /location/[city] or /location/state/[state]
+  if (segments[0] === "location" && segments[1]) {
+    if (segments[1] === "state" && segments[2]) {
+      const stateSlug = segments[2].toLowerCase();
+      const stateHubCity =
+        ACS_CITIES.find((c) => c.stateSlug === stateSlug && c.tier === 1) ||
+        ACS_CITIES.find((c) => c.stateSlug === stateSlug);
+      if (stateHubCity) return stateHubCity;
+    } else if (segments[1] !== "state") {
+      let candidate = segments[1].toLowerCase();
+      if (CITY_ALIASES[candidate]) {
+        candidate = CITY_ALIASES[candidate];
+      }
+      if (CITY_SLUG_MAP.has(candidate)) {
+        return CITY_SLUG_MAP.get(candidate)!;
+      }
     }
   }
 
@@ -216,6 +233,7 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
           sessionStorage.setItem(SESSION_CITY_KEY, JSON.stringify(cityObj));
           localStorage.setItem(STORAGE_CITY_KEY, JSON.stringify(cityObj));
         }
+        document.cookie = `${COOKIE_CITY_KEY}=${encodeURIComponent(cityObj.slug)}; path=/; max-age=2592000; SameSite=Lax`;
         window.dispatchEvent(
           new CustomEvent("acs:city_change", { detail: cityObj })
         );
@@ -302,18 +320,42 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
       };
 
       try {
-        // 1. Try browser GPS + Google Maps (resolves suburbs like Barrackpore, Howrah, Thane)
-        const geoCity = await detectViaBrowserGeo();
-        if (geoCity) {
-          setCity(geoCity, forceFresh);
-          return geoCity;
-        }
+        if (forceFresh) {
+          // Explicit user-triggered detection: prefer precise GPS first, IP fallback second
+          const geoCity = await detectViaBrowserGeo();
+          if (geoCity) {
+            setCity(geoCity, true);
+            return geoCity;
+          }
+          const ipCity = await detectViaServerIp();
+          if (ipCity) {
+            setCity(ipCity, true);
+            return ipCity;
+          }
+        } else {
+          // Automatic background detection on mount: fire fast IP detection immediately
+          // (no 6-second stall waiting on a geolocation permission prompt)
+          const ipCity = await detectViaServerIp();
+          if (ipCity) {
+            setCity(ipCity, false);
+          }
 
-        // 2. Fallback to Server IP detection
-        const ipCity = await detectViaServerIp();
-        if (ipCity) {
-          setCity(ipCity, forceFresh);
-          return ipCity;
+          // Silently refine locality with GPS only if permission is already granted
+          if (navigator.permissions?.query) {
+            try {
+              const perm = await navigator.permissions.query({ name: "geolocation" });
+              if (perm.state === "granted") {
+                const geoCity = await detectViaBrowserGeo();
+                if (geoCity) {
+                  setCity(geoCity, false);
+                  return geoCity;
+                }
+              }
+            } catch {
+              // Permissions API unsupported; keep fast IP city
+            }
+          }
+          if (ipCity) return ipCity;
         }
       } catch (err) {
         console.warn("Location auto-detection encountered an error:", err);
@@ -337,13 +379,25 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // 2. Check if user already manually selected a city in this session
+    // 2. Check if user already manually selected a city in this session or local storage
     try {
       const sessionRaw = sessionStorage.getItem(SESSION_CITY_KEY);
       if (sessionRaw) {
         const parsed = JSON.parse(sessionRaw);
         if (parsed?.name && parsed?.slug) {
           setCity(parsed, false);
+          setHasDetected(true);
+          return;
+        }
+      }
+      const cookieMatch = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith(`${COOKIE_CITY_KEY}=`));
+      if (cookieMatch) {
+        const cookieSlug = decodeURIComponent(cookieMatch.split("=")[1] || "");
+        const cookieCity = resolveCityConfig(cookieSlug);
+        if (cookieCity) {
+          setCity(cookieCity, false);
           setHasDetected(true);
           return;
         }
@@ -368,10 +422,16 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener("acs:city_change", handleCustomChange);
   }, [detectLocation, setCity]);
 
+  const regionConfig = useMemo(
+    () => getRegionalExperience(currentCity),
+    [currentCity]
+  );
+
   return (
     <CityContext.Provider
       value={{
         currentCity,
+        regionConfig,
         isDetecting,
         hasDetected,
         setCity,
@@ -390,6 +450,7 @@ export function useCity(): CityContextValue {
   if (!context) {
     return {
       currentCity: DEFAULT_CITY,
+      regionConfig: DEFAULT_REGION_CONFIG,
       isDetecting: false,
       hasDetected: true,
       setCity: () => {},

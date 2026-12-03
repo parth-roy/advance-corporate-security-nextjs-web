@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import AuditRequestForm from "@/components/forms/AuditRequestForm";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import { ShieldCheck, CheckCircle2, Clock, FileText, Lock, Building2, PhoneCall } from "lucide-react";
 
@@ -115,6 +116,8 @@ export default function RequestAuditPage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner compact />
 
       {/* Main Form Section */}
       <section className="section-py bg-slate-50">

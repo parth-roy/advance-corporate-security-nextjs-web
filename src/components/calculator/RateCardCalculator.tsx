@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { ShieldCheck, AlertTriangle, Calculator, Download, CheckCircle2, Building2, HelpCircle, ArrowRight } from "lucide-react";
+import { useCity } from "@/context/CityContext";
 import {
   WB_WAGES_ZONE_A,
   WB_WAGES_ZONE_B,
@@ -12,6 +13,9 @@ import {
   WB_ESIC_EMPLOYER_RATE,
   WB_BONUS_RATE,
 } from "@/lib/wb-wages";
+import { NCR_WAGES_DELHI, NCR_CURRENT_PERIOD } from "@/lib/ncr-wages";
+import { MH_WAGES_ZONE_I, MH_CURRENT_PERIOD } from "@/lib/mh-wages";
+import { KA_WAGES_ZONE_1, KA_CURRENT_PERIOD } from "@/lib/ka-wages";
 
 interface WageZoneConfig {
   stateName: string;
@@ -55,37 +59,37 @@ const WAGE_ZONES: Record<string, WageZoneConfig> = {
     stateName: "Delhi NCR",
     zoneName: "Delhi Capital Territory (All Industrial & Commercial Sectors)",
     rates: {
-      unskilled: 17494,
-      semiSkilled: 19279,
-      skilled: 21215,
-      highlySkilled: 23000,
+      unskilled: NCR_WAGES_DELHI.unskilled.monthly,
+      semiSkilled: NCR_WAGES_DELHI.semiSkilled.monthly,
+      skilled: NCR_WAGES_DELHI.skilled.monthly,
+      highlySkilled: NCR_WAGES_DELHI.highlySkilled.monthly,
     },
-    gazetteRef: "Office of Addl. Labour Commissioner Order F.No.12(142)/02/MW/VII/Partfile/5826",
-    effectivePeriod: "1 Oct 2025 – 31 Mar 2026 (Semi-Annual Cycle)",
+    gazetteRef: "Office of Addl. Labour Commissioner Order F.No.12(142)/02/MW/VII/Partfile",
+    effectivePeriod: NCR_CURRENT_PERIOD,
   },
   "maharashtra-zone-1": {
     stateName: "Maharashtra",
     zoneName: "Zone 1 (Mumbai MMR, Thane, Pune, Navi Mumbai)",
     rates: {
-      unskilled: 14845,
-      semiSkilled: 16120,
-      skilled: 17650,
-      highlySkilled: 19500,
+      unskilled: MH_WAGES_ZONE_I.unskilled.monthly,
+      semiSkilled: MH_WAGES_ZONE_I.semiSkilled.monthly,
+      skilled: MH_WAGES_ZONE_I.skilled.monthly,
+      highlySkilled: MH_WAGES_ZONE_I.highlySkilled.monthly,
     },
-    gazetteRef: "Maharashtra State Minimum Wages Board Circular No. MWA-2026/CR-14/Labour-7 (Zone 1)",
-    effectivePeriod: "1 Jan 2026 – 30 Jun 2026",
+    gazetteRef: "Maharashtra State Minimum Wages Board Circular (Zone I)",
+    effectivePeriod: MH_CURRENT_PERIOD,
   },
   "karnataka-zone-1": {
     stateName: "Karnataka",
-    zoneName: "Zone 1 (Bengaluru Urban, Electronic City, Whitefield)",
+    zoneName: "Zone 1 (Greater Bengaluru Authority / BBMP, Peenya, Whitefield, Electronic City)",
     rates: {
-      unskilled: 15480,
-      semiSkilled: 16890,
-      skilled: 18450,
-      highlySkilled: 20200,
+      unskilled: KA_WAGES_ZONE_1.unskilled.monthly,
+      semiSkilled: KA_WAGES_ZONE_1.semiSkilled.monthly,
+      skilled: KA_WAGES_ZONE_1.skilled.monthly,
+      highlySkilled: KA_WAGES_ZONE_1.highlySkilled.monthly,
     },
-    gazetteRef: "Karnataka Labour Department Gazette Notification No. KAE 28 LMW 2025 (Zone 1)",
-    effectivePeriod: "1 Apr 2025 – 31 Mar 2026 (FY 2025-26/26)",
+    gazetteRef: "Karnataka Labour Department Notification No. KAE 411 LWA 2023 (Zone 1)",
+    effectivePeriod: KA_CURRENT_PERIOD,
   },
   "central-sphere": {
     stateName: "Central Sphere (Pan-India)",
@@ -102,11 +106,19 @@ const WAGE_ZONES: Record<string, WageZoneConfig> = {
 };
 
 export default function RateCardCalculator() {
-  const [selectedZoneKey, setSelectedZoneKey] = useState<string>("wb-zone-a");
+  const { currentCity, regionConfig } = useCity();
+  const [selectedZoneKey, setSelectedZoneKey] = useState<string>(regionConfig.defaultCalculatorZone);
+  const [hasManualOverride, setHasManualOverride] = useState<boolean>(false);
   const [selectedSkill, setSelectedSkill] = useState<"unskilled" | "semiSkilled" | "skilled" | "highlySkilled">("unskilled");
   const [isContinuous247, setIsContinuous247] = useState<boolean>(true);
   const [serviceMarginPct, setServiceMarginPct] = useState<number>(10);
   const [headcount, setHeadcount] = useState<number>(15);
+
+  useEffect(() => {
+    if (!hasManualOverride && WAGE_ZONES[regionConfig.defaultCalculatorZone]) {
+      setSelectedZoneKey(regionConfig.defaultCalculatorZone);
+    }
+  }, [regionConfig.defaultCalculatorZone, hasManualOverride]);
 
   const zone = WAGE_ZONES[selectedZoneKey];
   const basicVda = zone.rates[selectedSkill];
@@ -220,12 +232,20 @@ export default function RateCardCalculator() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-6">
           {/* 1. State / Zone Selection */}
           <div>
-            <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-2">
-              1. Deployment State / Wage Zone
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <label className="block text-xs font-bold text-navy uppercase tracking-wider">
+                1. Deployment State / Wage Zone
+              </label>
+              <span suppressHydrationWarning className="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+                Hub: {currentCity.name}
+              </span>
+            </div>
             <select
               value={selectedZoneKey}
-              onChange={(e) => setSelectedZoneKey(e.target.value)}
+              onChange={(e) => {
+                setHasManualOverride(true);
+                setSelectedZoneKey(e.target.value);
+              }}
               className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-navy font-semibold focus:outline-none focus:ring-2 focus:ring-sky/40 focus:border-sky transition"
             >
               {Object.entries(WAGE_ZONES).map(([key, item]) => (

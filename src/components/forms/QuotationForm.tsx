@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { siteConfig } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
+import { useCity } from "@/context/CityContext";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -170,6 +171,20 @@ export function EnterpriseQuotationForm() {
   } | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
+
+  const { currentCity } = useCity();
+  const lastAutoLocationRef = useRef<string>("");
+
+  useEffect(() => {
+    const cityLabel = `${currentCity.name}, ${currentCity.state}`;
+    setFormData((prev) => {
+      if (!prev.pinCode || prev.pinCode === lastAutoLocationRef.current) {
+        return { ...prev, pinCode: cityLabel };
+      }
+      return prev;
+    });
+    lastAutoLocationRef.current = cityLabel;
+  }, [currentCity.name, currentCity.state]);
 
   // Field refs for auto-focusing the first error field
   const companyNameRef = useRef<HTMLInputElement>(null);
@@ -519,7 +534,7 @@ export function EnterpriseQuotationForm() {
                 onBlur={handleBlur}
                 disabled={isSubmitting}
                 autoComplete="postal-code"
-                placeholder="e.g. 700120 or Dankuni, West Bengal"
+                placeholder={`e.g. ${currentCity.name}, ${currentCity.state} or PIN code`}
                 className={inputCls(!!(errors.pinCode && touched.pinCode))}
               />
               {touched.pinCode && <FieldError id="pinCode-error" message={errors.pinCode} />}
@@ -1130,6 +1145,20 @@ export function FreeSiteAuditForm() {
   const phoneRef = useRef<HTMLInputElement>(null);
   const cityRef = useRef<HTMLInputElement>(null);
 
+  const { currentCity } = useCity();
+  const lastAutoCityRef = useRef<string>("");
+
+  useEffect(() => {
+    const cityLabel = `${currentCity.name}, ${currentCity.state}`;
+    setFormData((prev) => {
+      if (!prev.city || prev.city === lastAutoCityRef.current) {
+        return { ...prev, city: cityLabel };
+      }
+      return prev;
+    });
+    lastAutoCityRef.current = cityLabel;
+  }, [currentCity.name, currentCity.state]);
+
   const validateField = (name: keyof AuditFormErrors, value: string): string | undefined => {
     switch (name) {
       case "name":
@@ -1349,7 +1378,7 @@ export function FreeSiteAuditForm() {
               onChange={handleChange}
               onBlur={handleBlur}
               disabled={isSubmitting}
-              placeholder="e.g. Kolkata, Delhi, Ranchi"
+              placeholder={`e.g. ${currentCity.name}, ${currentCity.state}`}
               className={inputCls(!!(errors.city && touched.city))}
             />
             {touched.city && <FieldError id="audit-city-error" message={errors.city} />}

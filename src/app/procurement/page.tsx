@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/config";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ArrowRight, FileCheck2, ShieldCheck, Scale, FileSpreadsheet, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -227,6 +228,8 @@ export default function ProcurementCenterPage() {
           </div>
         </div>
       </section>
+
+      <RegionalContextBanner />
 
       {/* ── 1. SPECIALIZED GOVERNMENT & PSU VERTICALS ── */}
       <section className="section-py bg-white">

@@ -1,105 +1,56 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, FileCheck2, Scale, MapPin, ArrowRight, Radio, Building2, Wrench } from "lucide-react";
-
-const SHIELD_PILLARS = [
-  {
-    code: "CLRA Sec 21(4) + EPF 7A",
-    title: "100% Principal Employer Audit Shield",
-    detail:
-      "Line-item UAN ECR receipts, ESIC 3.25% medical cover, and NEFT salary UTR proofs submitted every month across PSARA guards, housekeeping crews, factory operators & Hamali gangs.",
-    href: "/compliance",
-  },
-  {
-    code: "Jan Vishwas Act 2026 Ready",
-    title: "Zero Regulatory Blind Spots",
-    detail:
-      "Procedural PSARA administrative fines are now civil penalties — yet Principal Employer strict wage & EPF recovery liability stays 100% active across all outsourced manpower contracts.",
-    href: "/insights/jan-vishwas-act-impact-on-psara",
-  },
-  {
-    code: "WB Jul–Dec 2026 Zone A / B",
-    title: "Statutory Wage Parity Across Trades",
-    detail:
-      "Transparent Zone A (₹10,558+ Unskilled / ₹12,777+ Skilled) & Zone B pass-through billing eliminating underpaid broker attrition and unexpected union or factory gate stoppages.",
-    href: "/rate-card-calculator",
-  },
-  {
-    code: "GeM & CPPP Empanelled",
-    title: "Audit-Verified Public & Private Scale",
-    detail:
-      "Pre-qualified under GeM SAC 998525, ISO 9001:2015, and multi-state PSARA licenses with full MSME/Udyam tender readiness and Integrated Command & Response Hub oversight.",
-    href: "/tenders",
-  },
-] as const;
-
-const COMPETITIVE_ADVANTAGES = [
-  {
-    competitor: "vs. Metro-Centric National Security Chains",
-    headline: "Deep Tier-1, Tier-2 & Industrial Belt Command",
-    detail:
-      "Zero NCR-only call-center lag: active cluster officers across Dankuni, Haldia, Uluberia, Durgapur, Siliguri, and Delhi NCR deliver < 4-hour on-site escalation.",
-  },
-  {
-    competitor: "vs. Fragmented FM & Unorganized Labour Brokers",
-    headline: "Single-Vendor Security + IFM + Blue-Collar Manpower",
-    detail:
-      "Combine armed/unarmed guarding, mechanized housekeeping, warehouse loaders, factory helpers, HT/LT electricians, plumbers, and HVAC techs under one compliant invoice.",
-  },
-  {
-    competitor: "vs. Legacy Conglomerates With Labor Code Friction",
-    headline: "Direct Command Accountability & Transparent Margins",
-    detail:
-      "No buried HQ layers blocking plant heads — direct SLA ownership through our 24x7 Integrated Command and Response Hub (+91 93399 88999).",
-  },
-] as const;
-
-const MOBILIZATION_CORRIDORS = [
-  {
-    name: "Dankuni – EDFC & NH-19 Belt",
-    hub: "SFA Dankuni & Hooghly Cluster",
-    sla: "24 Hours",
-    scope: "Gate Security, Weighbridge Controllers, Warehouse Pickers & Hamali Gangs",
-    href: "/corridors/dankuni-hooghly-industrial-belt",
-  },
-  {
-    name: "Uluberia – Dhulagarh NH-16 Axis",
-    hub: "ESR Uluberia & Sankrail Poly Park",
-    sla: "24–36 Hours",
-    scope: "3PL Dock Security, Loading/Unloading Crews, Cold-Chain HVAC & Electricians",
-    href: "/industrial-parks/esr-uluberia",
-  },
-  {
-    name: "Haldia Port & Petrochemical Zone",
-    hub: "Haldia Dock, Refinery & Kharagpur",
-    sla: "24–48 Hours",
-    scope: "ISPS Port Guarding, Hazchem Plant Workers, Pipe Fitters & Utility Plumbers",
-    href: "/corridors/haldia-petrochemical-port-industrial-zone",
-  },
-  {
-    name: "Kolkata Sector V, New Town & CBD",
-    hub: "NDITA Tech Parks & Hospitals",
-    sla: "Same-Day / 24 Hrs",
-    scope: "Concierge Guarding, Soft IFM Housekeeping ROI, Office Peons, Pantry & MEP",
-    href: "/corridors/kolkata-it-data-center-corridor-sector-v-new-town",
-  },
-  {
-    name: "Durgapur – Panagarh – Asansol",
-    hub: "WBIDC Panagarh & Steel Belt",
-    sla: "36–48 Hours",
-    scope: "Heavy Plant Guarding, Factory Line Manpower, Welding/Rigging & QRT Patrols",
-    href: "/corridors/durgapur-asansol-heavy-industrial-belt",
-  },
-  {
-    name: "Delhi NCR & Multi-State Command",
-    hub: "Noida, Gurugram, Manesar & East India",
-    sla: "48–72 Hours",
-    scope: "Multi-State PSARA Security, Corporate IFM & Outsourced Industrial Staffing",
-    href: "/tenders",
-  },
-] as const;
+import { useCity } from "@/context/CityContext";
 
 export default function ComplianceShieldAndCorridors() {
+  const { currentCity, regionConfig } = useCity();
+
+  const shieldPillars = [
+    {
+      code: "CLRA Sec 21(4) + EPF 7A",
+      title: "100% Principal Employer Audit Shield",
+      detail: `Line-item UAN ECR receipts, ESIC 3.25% medical cover, and NEFT salary UTR proofs submitted every month across ${currentCity.name} PSARA guards, housekeeping crews, factory operators & Hamali gangs.`,
+      href: "/compliance",
+    },
+    {
+      code: "Jan Vishwas Act 2026 Ready",
+      title: "Zero Regulatory Blind Spots",
+      detail: `Procedural PSARA administrative fines are now civil penalties — yet Principal Employer strict wage & EPF recovery liability stays 100% active across ${currentCity.state} outsourced manpower contracts.`,
+      href: "/insights/jan-vishwas-act-impact-on-psara",
+    },
+    regionConfig.wageShield,
+    {
+      code: "GeM & CPPP Empanelled",
+      title: "Audit-Verified Public & Private Scale",
+      detail: `Pre-qualified under GeM SAC 998525, ISO 9001:2015, and multi-state PSARA licenses with full MSME/Udyam tender readiness and ${regionConfig.commandDeskTitle} oversight.`,
+      href: "/tenders",
+    },
+  ];
+
+  const competitiveAdvantages = [
+    {
+      competitor: "vs. Metro-Centric National Security Chains",
+      headline: regionConfig.competitiveBeltHeadline,
+      detail: regionConfig.competitiveBeltDetail,
+    },
+    {
+      competitor: "vs. Fragmented FM & Unorganized Labour Brokers",
+      headline: "Single-Vendor Security + IFM + Blue-Collar Manpower",
+      detail:
+        "Combine armed/unarmed guarding, mechanized housekeeping, warehouse loaders, factory helpers, HT/LT electricians, plumbers, and HVAC techs under one compliant invoice.",
+    },
+    {
+      competitor: "vs. Legacy Conglomerates With Labor Code Friction",
+      headline: "Direct Command Accountability & Transparent Margins",
+      detail: `No buried HQ layers blocking ${currentCity.name} plant heads — direct SLA ownership through our 24×7 Integrated Command and Response Hub (+91 93399 88999).`,
+    },
+  ];
+
+  const [spoke0, spoke1, spoke2, spoke3, spoke4] = regionConfig.svgSpokes;
+
   return (
     <>
       {/* ═══════════════════════════════════════════════════════════════════
@@ -119,18 +70,19 @@ export default function ComplianceShieldAndCorridors() {
         <div className="container-acs relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky/15 border border-sky/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider mb-3">
+              <div suppressHydrationWarning className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky/15 border border-sky/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider mb-3">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                The ACS Compliance Shield — Why We Win Tenders
+                The ACS Compliance Shield — {currentCity.name} ({currentCity.state})
               </div>
               <h2
                 id="compliance-shield-heading"
+                suppressHydrationWarning
                 className="font-roboto font-extrabold text-2xl sm:text-3xl lg:text-[34px] text-white leading-tight"
               >
-                Zero Vicarious Liability Across Security, Soft IFM &amp; Blue-Collar Manpower
+                Zero Vicarious Liability Across Security, Soft IFM &amp; Blue-Collar Manpower in {currentCity.name}
               </h2>
-              <p className="text-slate-300 text-sm sm:text-[15px] mt-2.5 leading-relaxed">
-                Whether your tender covers 250 PSARA guards, factory production helpers, Hamali loading/unloading gangs, or licensed electricians and plumbers — our statutory architecture protects your balance sheet from CLRA Section 21(4), EPF 7A, and Labor Code friction.
+              <p suppressHydrationWarning className="text-slate-300 text-sm sm:text-[15px] mt-2.5 leading-relaxed">
+                {regionConfig.psaraNote}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -153,20 +105,20 @@ export default function ComplianceShieldAndCorridors() {
 
           {/* 4 Shield Pillars */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {SHIELD_PILLARS.map((pillar) => (
+            {shieldPillars.map((pillar) => (
               <Link
                 key={pillar.title}
                 href={pillar.href}
                 className="group bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 hover:border-sky-400/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block text-[10px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-400/25 px-2.5 py-0.5 rounded-md mb-3">
+                  <span suppressHydrationWarning className="inline-block text-[10px] font-black uppercase tracking-wider text-amber-300 bg-amber-400/10 border border-amber-400/25 px-2.5 py-0.5 rounded-md mb-3">
                     {pillar.code}
                   </span>
-                  <h3 className="text-white font-bold text-base mb-2 group-hover:text-sky-300 transition-colors">
+                  <h3 suppressHydrationWarning className="text-white font-bold text-base mb-2 group-hover:text-sky-300 transition-colors">
                     {pillar.title}
                   </h3>
-                  <p className="text-slate-300 text-xs leading-relaxed">
+                  <p suppressHydrationWarning className="text-slate-300 text-xs leading-relaxed">
                     {pillar.detail}
                   </p>
                 </div>
@@ -189,13 +141,13 @@ export default function ComplianceShieldAndCorridors() {
               </Link>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              {COMPETITIVE_ADVANTAGES.map((item) => (
+              {competitiveAdvantages.map((item) => (
                 <div key={item.competitor} className="bg-white/[0.04] border border-white/10 rounded-xl p-4">
                   <div className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wide mb-1">
                     {item.competitor}
                   </div>
-                  <div className="text-sm font-bold text-white mb-1.5">{item.headline}</div>
-                  <p className="text-xs text-slate-300 leading-relaxed">{item.detail}</p>
+                  <div suppressHydrationWarning className="text-sm font-bold text-white mb-1.5">{item.headline}</div>
+                  <p suppressHydrationWarning className="text-xs text-slate-300 leading-relaxed">{item.detail}</p>
                 </div>
               ))}
             </div>
@@ -204,7 +156,7 @@ export default function ComplianceShieldAndCorridors() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          SECTION 4: RAPID MOBILIZATION INFRASTRUCTURE (CORRIDOR MAP)
+          SECTION 4: RAPID MOBILIZATION INFRASTRUCTURE (DYNAMIC CORRIDOR MAP)
           ═══════════════════════════════════════════════════════════════════ */}
       <section
         aria-labelledby="mobilization-map-heading"
@@ -216,28 +168,29 @@ export default function ComplianceShieldAndCorridors() {
             <div className="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-4 h-[2px] bg-[#da1e25] rounded-full" aria-hidden="true" />
-                <span className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#0d2458]">
-                  Rapid Mobilization Infrastructure
+                <span suppressHydrationWarning className="text-[10.5px] font-black tracking-[0.16em] uppercase text-[#0d2458]">
+                  Rapid Mobilization Infrastructure • {currentCity.state}
                 </span>
               </div>
               <h2
                 id="mobilization-map-heading"
+                suppressHydrationWarning
                 className="text-2xl sm:text-[26px] font-extrabold text-[#0d2458] tracking-tight leading-snug font-roboto mb-3"
               >
-                Dankuni, Haldia &amp; Delhi NCR Command Corridors
+                {regionConfig.corridorHeading}
               </h2>
-              <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-5">
-                Backed by active staging benches powered by our <strong className="text-[#0d2458]">24×7 Integrated Command and Response Hub</strong> and West Bengal Investment Promotion Policy 2026 (WBIP 2026) corridor clusters, ACS mobilizes verified security, mechanized housekeeping, and factory/warehouse manpower within 24–48 hours.
+              <p suppressHydrationWarning className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-5">
+                {regionConfig.corridorDescription}
               </p>
 
-              {/* Corridor Schematic Diagram */}
+              {/* Corridor Schematic Diagram (Dynamic to Active Region) */}
               <div className="bg-[#0d2458] text-white rounded-xl p-4 sm:p-5 relative overflow-hidden">
                 <div className="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wider text-sky-300 mb-3">
                   <span className="inline-flex items-center gap-1.5">
                     <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-                    Integrated Command &amp; Response Hub
+                    <span suppressHydrationWarning>{regionConfig.commandDeskTitle}</span>
                   </span>
-                  <span className="font-mono text-white">+91 93399 88999</span>
+                  <span className="font-mono text-white shrink-0 ml-2">+91 93399 88999</span>
                 </div>
 
                 {/* Hub-and-Spoke Visual SVG */}
@@ -245,73 +198,74 @@ export default function ComplianceShieldAndCorridors() {
                   viewBox="0 0 380 185"
                   className="w-full h-auto"
                   role="img"
-                  aria-label="ACS Rapid Mobilization Corridor Network connecting Kolkata Command Hub to Dankuni, Uluberia, Haldia, Durgapur, and Delhi NCR"
+                  aria-label={`ACS Rapid Mobilization Corridor Network centered on ${regionConfig.svgCenterHub}`}
                 >
                   {/* Corridor Trunk Lines */}
                   <line x1="185" y1="95" x2="90" y2="52" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
-                  <line x1="185" y1="95" x2="95" y2="145" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
                   <line x1="185" y1="95" x2="35" y2="95" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
+                  <line x1="185" y1="95" x2="95" y2="145" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
                   <line x1="185" y1="95" x2="310" y2="55" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 3" />
                   <line x1="185" y1="95" x2="295" y2="140" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
 
                   {/* Central Hub Node */}
-                  <circle cx="185" cy="95" r="24" fill="#da1e25" stroke="#ffffff" strokeWidth="2.5" />
-                  <text x="185" y="92" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">
-                    KOLKATA
+                  <circle cx="185" cy="95" r="26" fill="#da1e25" stroke="#ffffff" strokeWidth="2.5" />
+                  <text x="185" y="92" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="bold">
+                    {regionConfig.svgCenterHub}
                   </text>
-                  <text x="185" y="103" textAnchor="middle" fill="#fee2e2" fontSize="7" fontWeight="bold">
-                    HQ COMMAND
+                  <text x="185" y="103" textAnchor="middle" fill="#fee2e2" fontSize="6.5" fontWeight="bold">
+                    {regionConfig.svgCenterSub}
                   </text>
 
-                  {/* Spoke: Dankuni NH-19 */}
+                  {/* Spoke 0: Top-Left */}
                   <circle cx="90" cy="52" r="14" fill="#1e3a8a" stroke="#38bdf8" strokeWidth="1.5" />
-                  <text x="90" y="30" textAnchor="middle" fill="#e0f2fe" fontSize="8.5" fontWeight="bold">
-                    DANKUNI (EDFC)
+                  <text x="90" y="30" textAnchor="middle" fill="#e0f2fe" fontSize="8" fontWeight="bold">
+                    {spoke0.label}
                   </text>
-                  <text x="90" y="55" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontWeight="bold">
-                    24h
+                  <text x="90" y="55" textAnchor="middle" fill="#ffffff" fontSize="7" fontWeight="bold">
+                    {spoke0.sla}
                   </text>
 
-                  {/* Spoke: Uluberia NH-16 */}
+                  {/* Spoke 1: Mid-Left */}
                   <circle cx="35" cy="95" r="13" fill="#1e3a8a" stroke="#38bdf8" strokeWidth="1.5" />
-                  <text x="35" y="121" textAnchor="middle" fill="#e0f2fe" fontSize="8" fontWeight="bold">
-                    ULUBERIA
+                  <text x="42" y="121" textAnchor="middle" fill="#e0f2fe" fontSize="7.5" fontWeight="bold">
+                    {spoke1.label}
                   </text>
-                  <text x="35" y="98" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontWeight="bold">
-                    24h
+                  <text x="35" y="98" textAnchor="middle" fill="#ffffff" fontSize="7" fontWeight="bold">
+                    {spoke1.sla}
                   </text>
 
-                  {/* Spoke: Haldia Port */}
+                  {/* Spoke 2: Bottom-Left */}
                   <circle cx="95" cy="145" r="14" fill="#1e3a8a" stroke="#38bdf8" strokeWidth="1.5" />
-                  <text x="95" y="172" textAnchor="middle" fill="#e0f2fe" fontSize="8.5" fontWeight="bold">
-                    HALDIA PORT
+                  <text x="95" y="172" textAnchor="middle" fill="#e0f2fe" fontSize="8" fontWeight="bold">
+                    {spoke2.label}
                   </text>
-                  <text x="95" y="148" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontWeight="bold">
-                    24-48h
-                  </text>
-
-                  {/* Spoke: Durgapur / Panagarh */}
-                  <circle cx="295" cy="140" r="14" fill="#1e3a8a" stroke="#38bdf8" strokeWidth="1.5" />
-                  <text x="295" y="167" textAnchor="middle" fill="#e0f2fe" fontSize="8.5" fontWeight="bold">
-                    DURGAPUR-PANAGARH
-                  </text>
-                  <text x="295" y="143" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontWeight="bold">
-                    36-48h
+                  <text x="95" y="148" textAnchor="middle" fill="#ffffff" fontSize="7" fontWeight="bold">
+                    {spoke2.sla}
                   </text>
 
-                  {/* Spoke: Delhi NCR */}
+                  {/* Spoke 3: Top-Right */}
                   <circle cx="310" cy="55" r="16" fill="#0f172a" stroke="#f59e0b" strokeWidth="1.8" />
-                  <text x="310" y="31" textAnchor="middle" fill="#fde68a" fontSize="8.5" fontWeight="bold">
-                    DELHI NCR HUB
+                  <text x="305" y="31" textAnchor="middle" fill="#fde68a" fontSize="8" fontWeight="bold">
+                    {spoke3.label}
                   </text>
-                  <text x="310" y="58" textAnchor="middle" fill="#ffffff" fontSize="7.5" fontWeight="bold">
-                    48-72h
+                  <text x="310" y="58" textAnchor="middle" fill="#ffffff" fontSize="7" fontWeight="bold">
+                    {spoke3.sla}
+                  </text>
+
+                  {/* Spoke 4: Bottom-Right */}
+                  <circle cx="295" cy="140" r="14" fill="#1e3a8a" stroke="#38bdf8" strokeWidth="1.5" />
+                  <text x="295" y="167" textAnchor="middle" fill="#e0f2fe" fontSize="8" fontWeight="bold">
+                    {spoke4.label}
+                  </text>
+                  <text x="295" y="143" textAnchor="middle" fill="#ffffff" fontSize="7" fontWeight="bold">
+                    {spoke4.sla}
                   </text>
                 </svg>
 
                 <div className="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-200">
                   <span className="inline-flex items-center gap-1.5">
-                    <Building2 className="w-3.5 h-3.5 text-sky-300" /> 500+ Active Estates
+                    <Building2 className="w-3.5 h-3.5 text-sky-300" />
+                    <span suppressHydrationWarning>Serving {currentCity.name} &amp; 850+ Cities</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Wrench className="w-3.5 h-3.5 text-amber-300" /> Security + Blue-Collar Bench
@@ -322,7 +276,7 @@ export default function ComplianceShieldAndCorridors() {
 
             {/* Right Column: 6 Live Regional Corridor Cards */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {MOBILIZATION_CORRIDORS.map((c) => (
+              {regionConfig.corridors.map((c) => (
                 <Link
                   key={c.name}
                   href={c.href}
@@ -330,18 +284,18 @@ export default function ComplianceShieldAndCorridors() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#0052cc] uppercase tracking-wide">
+                      <span suppressHydrationWarning className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#0052cc] uppercase tracking-wide">
                         <MapPin className="w-3 h-3" />
                         {c.hub}
                       </span>
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+                      <span suppressHydrationWarning className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
                         SLA: {c.sla}
                       </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-[#0d2458] group-hover:text-[#0052cc] transition-colors mb-1.5">
+                    <h3 suppressHydrationWarning className="text-sm sm:text-base font-bold text-[#0d2458] group-hover:text-[#0052cc] transition-colors mb-1.5">
                       {c.name}
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">{c.scope}</p>
+                    <p suppressHydrationWarning className="text-xs text-slate-600 leading-relaxed">{c.scope}</p>
                   </div>
                   <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-bold text-[#0052cc] group-hover:gap-2 transition-all">
                     <span>Explore Corridor SLA &amp; Trades</span>

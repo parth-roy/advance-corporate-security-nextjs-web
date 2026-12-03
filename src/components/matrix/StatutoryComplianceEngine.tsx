@@ -8,9 +8,13 @@ import {
   WB_CURRENT_PERIOD,
   computeWBEmployerCost,
 } from '@/lib/wb-wages';
+import { KA_WAGES_ZONE_1, KA_CURRENT_PERIOD, KA_LWF } from '@/lib/ka-wages';
+import { MH_WAGES_ZONE_I, MH_CURRENT_PERIOD, MH_LWF } from '@/lib/mh-wages';
+import { NCR_WAGES_DELHI, NCR_CURRENT_PERIOD } from '@/lib/ncr-wages';
 
 interface StatutoryComplianceEngineProps {
   cityName: string;
+  stateName?: string;
   districtName: string;
   wageZone: 'A' | 'B';
   labourOffice: string;
@@ -19,17 +23,49 @@ interface StatutoryComplianceEngineProps {
 
 export default function StatutoryComplianceEngine({
   cityName,
+  stateName = 'West Bengal',
   districtName,
   wageZone,
   labourOffice,
   labourWelfareRule,
 }: StatutoryComplianceEngineProps) {
-  const breakdown = computeWBEmployerCost(wageZone, 'unskilled');
-  const minWageBase = `₹${breakdown.basicWage.toLocaleString('en-IN')}`;
-  const epfEmployer = `₹${breakdown.epf.toLocaleString('en-IN')} (${(WB_EPF_EMPLOYER_RATE * 100).toFixed(0)}%)`;
-  const esicEmployer = `₹${breakdown.esic.toLocaleString('en-IN')} (${(WB_ESIC_EMPLOYER_RATE * 100).toFixed(2)}%)`;
-  const bonus = `₹${breakdown.bonus.toLocaleString('en-IN')} (${(WB_BONUS_RATE * 100).toFixed(2)}%)`;
-  const lwfEmployer = `₹30 / worker (Biannual — ${WB_CURRENT_PERIOD})`;
+  const normState = stateName.toLowerCase();
+  const isKA = normState.includes('karnataka');
+  const isMH = normState.includes('maharashtra');
+  const isNCR = normState.includes('delhi') || normState.includes('haryana');
+  const isWB = normState.includes('west bengal');
+
+  const wbBreakdown = computeWBEmployerCost(wageZone, 'unskilled');
+  const activeBase = isKA
+    ? KA_WAGES_ZONE_1.unskilled.monthly
+    : isMH
+    ? MH_WAGES_ZONE_I.unskilled.monthly
+    : isNCR
+    ? NCR_WAGES_DELHI.unskilled.monthly
+    : wbBreakdown.basicWage;
+
+  const minWageBase = `₹${activeBase.toLocaleString('en-IN')}`;
+  const epfEmployer = `₹${Math.round(Math.min(activeBase, 15000) * WB_EPF_EMPLOYER_RATE).toLocaleString('en-IN')} (${(WB_EPF_EMPLOYER_RATE * 100).toFixed(0)}%)`;
+  const esicEmployer =
+    activeBase <= 21000
+      ? `₹${Math.round(activeBase * WB_ESIC_EMPLOYER_RATE).toLocaleString('en-IN')} (${(WB_ESIC_EMPLOYER_RATE * 100).toFixed(2)}%)`
+      : `WC & GPA Cover (2.00% above ₹21k ceiling)`;
+  const bonus = `₹${Math.round(activeBase * WB_BONUS_RATE).toLocaleString('en-IN')} (${(WB_BONUS_RATE * 100).toFixed(2)}%)`;
+  const lwfEmployer = isKA
+    ? `₹${KA_LWF.employer} / worker (Annual — KLWF)`
+    : isMH
+    ? `₹${MH_LWF.employer} / worker (Biannual — MLWF)`
+    : isNCR
+    ? `₹2.25–₹50 / worker (State LWF)`
+    : `₹30 / worker (Biannual — ${WB_CURRENT_PERIOD})`;
+  const scheduleLabel = isKA
+    ? `Karnataka Notification No. KAE 411 LWA 2023 (${KA_CURRENT_PERIOD})`
+    : isMH
+    ? `Maharashtra Minimum Wages Gazette (${MH_CURRENT_PERIOD})`
+    : isNCR
+    ? `Delhi NCT / Haryana Minimum Wages Schedule (${NCR_CURRENT_PERIOD})`
+    : `Government of West Bengal Labour Department Gazette Notification Schedule`;
+  const zoneBadge = isWB ? `Zone ${wageZone} Tariff` : `${stateName} Schedule`;
 
   return (
     <section className="py-16 bg-slate-50 border-b border-slate-200">
@@ -40,10 +76,10 @@ export default function StatutoryComplianceEngine({
             ⚖️ 100% Legal & Statutory Protection for Principal Employers
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4">
-            West Bengal Minimum Wages & Statutory Compliance Matrix: {cityName} (Zone {wageZone})
+            {stateName} Minimum Wages &amp; Statutory Compliance Matrix: {cityName} ({isWB ? `Zone ${wageZone}` : stateName})
           </h2>
           <p className="text-base text-slate-600 leading-relaxed">
-            In West Bengal, under Section 21 of the Contract Labour (Regulation & Abolition) Act, 1970, if a security vendor defaults on wages, EPF, or ESIC, the <span className="font-semibold text-slate-900">Principal Employer becomes directly liable for all arrears and court damages</span>. ACS eliminates 100% of this corporate risk.
+            In {stateName}, under Section 21 of the Contract Labour (Regulation &amp; Abolition) Act, 1970, if a security vendor defaults on wages, EPF, or ESIC, the <span className="font-semibold text-slate-900">Principal Employer becomes directly liable for all arrears and court damages</span>. ACS eliminates 100% of this corporate risk.
           </p>
         </div>
 
@@ -54,14 +90,14 @@ export default function StatutoryComplianceEngine({
             <div className="p-6 bg-gradient-to-r from-[#0b1f3f] to-[#1a3660] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="font-bold text-lg text-white">
-                  Statutory Cost Structure — Zone {wageZone} ({cityName})
+                  Statutory Cost Structure — {isWB ? `Zone ${wageZone}` : stateName} ({cityName})
                 </h3>
                 <p className="text-xs text-sky-200">
-                  Government of West Bengal Labour Department Gazette Notification Schedule
+                  {scheduleLabel}
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-900 text-xs font-bold shrink-0">
-                Zone {wageZone} Tariff
+                {zoneBadge}
               </span>
             </div>
 
@@ -88,21 +124,21 @@ export default function StatutoryComplianceEngine({
                   <tr className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-3.5 px-4 sm:px-6 font-semibold text-slate-900">Employees State Insurance (ESIC)</td>
                     <td className="py-3.5 px-4 sm:px-6 font-mono text-slate-900">{esicEmployer}</td>
-                    <td className="py-3.5 px-4 sm:px-6 text-xs text-emerald-700 font-medium">IP Number issued on Day 1; cashless medical cover across WB hospitals</td>
+                    <td className="py-3.5 px-4 sm:px-6 text-xs text-emerald-700 font-medium">IP Number issued on Day 1; cashless medical cover across {stateName}</td>
                   </tr>
                   <tr className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-3.5 px-4 sm:px-6 font-semibold text-slate-900">Statutory Annual Bonus</td>
                     <td className="py-3.5 px-4 sm:px-6 font-mono text-slate-900">{bonus}</td>
-                    <td className="py-3.5 px-4 sm:px-6 text-xs text-emerald-700 font-medium">Payment of Bonus Act, 1965 adherence (disbursed before Durga Puja)</td>
+                    <td className="py-3.5 px-4 sm:px-6 text-xs text-emerald-700 font-medium">Payment of Bonus Act, 1965 adherence (annual statutory disbursement)</td>
                   </tr>
                   <tr className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 sm:px-6 font-semibold text-slate-900">Labour Welfare Fund (WB LWF)</td>
+                    <td className="py-3.5 px-4 sm:px-6 font-semibold text-slate-900">Labour Welfare Fund ({stateName} LWF)</td>
                     <td className="py-3.5 px-4 sm:px-6 font-mono text-slate-900">{lwfEmployer}</td>
-                    <td className="py-3.5 px-4 sm:px-6 text-xs text-emerald-700 font-medium">Remitted to West Bengal Labour Welfare Board twice annually</td>
+                    <td className="py-3.5 px-4 sm:px-6 text-xs text-emerald-700 font-medium">Remitted to {stateName} Labour Welfare Board on statutory cycle</td>
                   </tr>
                   <tr className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 sm:px-6 font-semibold text-slate-900">National & Festival Holidays</td>
-                    <td className="py-3.5 px-4 sm:px-6 text-slate-700">As per WB Gazette</td>
+                    <td className="py-3.5 px-4 sm:px-6 font-semibold text-slate-900">National &amp; Festival Holidays</td>
+                    <td className="py-3.5 px-4 sm:px-6 text-slate-700">As per {stateName} Gazette</td>
                     <td className="py-3.5 px-4 sm:px-6 text-xs text-emerald-700 font-medium">Paid off-duty or double-wage duty strictly regulated with relief buffers</td>
                   </tr>
                 </tbody>
@@ -143,7 +179,7 @@ export default function StatutoryComplianceEngine({
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 font-bold">✓</span>
-                  <span>West Bengal Professional Tax (PT) Form VIII filing proof</span>
+                  <span>{stateName} Professional Tax &amp; LWF statutory filing proof</span>
                 </li>
               </ul>
             </div>
