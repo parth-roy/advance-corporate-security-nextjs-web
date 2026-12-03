@@ -17,6 +17,8 @@ import { getAllCorridors } from "../src/lib/corridors.ts";
 import { getAllIndustrialParks } from "../src/lib/industrialParks.ts";
 import { getAllCaseStudies } from "../src/lib/caseStudies.ts";
 import { getAllInsights } from "../src/lib/insights.ts";
+import { ITI_CATEGORIES, ITI_TRADES } from "../src/lib/data/iti-trades.ts";
+import { getItiStatesSummary } from "../src/lib/data/iti-locations.ts";
 import {
   WB_WAGES_ZONE_A,
   WB_WAGES_ZONE_B,
@@ -210,6 +212,25 @@ function generateLlmsIndex(): string {
     "",
     `## Complete ${ACS_SERVICES.length}-Vertical Service Directory (7 B2B Pillars)`,
   ];
+
+  lines.push(
+    "",
+    `## Enterprise ITI Technical & PM-SETU Workforce Outsourcing (${ITI_TRADES.length} Verified Trades)`,
+    `- **National Pillar Hub:** [ITI Technical Manpower India](${BASE_URL}/iti-technical-manpower) — NCVT, SCVT, PM-SETU & NAPS aligned B2B contract staffing (100% EPF/ESIC/CLRA).`,
+    `- **2026–27 Authority Data-Bait Index:** [India ITI Technical Manpower Wage & Compliance Index](${BASE_URL}/insights/india-iti-technical-manpower-wage-compliance-index-2026-27)`,
+    ...ITI_CATEGORIES.map((c) => {
+      const catTrades = ITI_TRADES.filter((t) => t.categorySlug === c.slug)
+        .slice(0, 4)
+        .map((t) => `[${t.name}](${BASE_URL}/services/${t.urlSlug})`)
+        .join(", ");
+      return `- **${c.name}:** ${catTrades}`;
+    }),
+    `- **State ITI Manpower Hubs (${getItiStatesSummary().length} States):** ${getItiStatesSummary()
+      .slice(0, 8)
+      .map((s) => `[${s.state}](${BASE_URL}/locations/${s.stateSlug}/iti-manpower)`)
+      .join(" | ")}`,
+    ""
+  );
 
   for (const svc of ACS_SERVICES) {
     const extra = CORE_BLUE_COLLAR_PILLAR_META[svc.slug];

@@ -5,6 +5,10 @@ import { NextResponse } from "next/server";
 import { submitToIndexNow } from "@/lib/indexnow";
 
 const DEFAULT_PRIORITY_SITEMAPS = [
+  "sitemap-iti-pillars.xml",
+  "sitemap-iti-wb.xml",
+  "sitemap-iti-ka.xml",
+  "sitemap-iti-mh.xml",
   "sitemap-corridors.xml",
   "sitemap-industrial-parks.xml",
   "sitemap-manpower-combos.xml",

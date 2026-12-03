@@ -41,6 +41,8 @@ import { INDUSTRIAL_PARKS, getAllIndustrialParks } from "@/lib/industrialParks";
 import { CASE_STUDIES, getAllCaseStudies } from "@/lib/caseStudies";
 import { INSIGHTS, getAllInsights } from "@/lib/insights";
 import { buildBreadcrumbSchema, serializeJsonLd } from "@/lib/schema";
+import { ITI_TRADES } from "@/lib/data/iti-trades";
+import { getItiStatesSummary, getItiZoneHubs } from "@/lib/data/iti-locations";
 import SitemapDirectoryClient, { StateGroup } from "./SitemapDirectoryClient";
 
 export const metadata: Metadata = {
@@ -847,6 +849,73 @@ export default function HtmlSitemapPage() {
                     <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-700 font-mono">
                       <span className="truncate">/sectors/{industry.slug}</span>
                     </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* ITI Technical & PM-SETU Workforce Directory */}
+            <div className="mt-10 pt-8 border-t border-slate-200 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900">
+                    ITI Technical &amp; PM-SETU Skilled Workforce Hubs ({ITI_TRADES.length} Trades × {getItiStatesSummary().length} States)
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    NCVT/SCVT certified contract staffing pillars, state hubs, and dedicated industrial zone pages
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    href="/iti-technical-manpower"
+                    className="text-xs font-bold px-3 py-1.5 rounded-lg bg-navy text-white hover:bg-navy-light transition"
+                  >
+                    National Pillar Hub →
+                  </Link>
+                  <Link
+                    href="/insights/india-iti-technical-manpower-wage-compliance-index-2026-27"
+                    className="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition"
+                  >
+                    2026–27 ITI Wage Index →
+                  </Link>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {ITI_TRADES.map((t) => (
+                  <Link
+                    key={t.slug}
+                    href={`/services/${t.urlSlug}`}
+                    className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-sky-400 text-xs font-semibold text-slate-800 flex items-center justify-between"
+                  >
+                    <span className="truncate">{t.name}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                  </Link>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {getItiStatesSummary().map((st) => (
+                  <Link
+                    key={st.stateSlug}
+                    href={`/locations/${st.stateSlug}/iti-manpower`}
+                    className="p-2.5 rounded-lg border border-sky-200 bg-sky-50/40 hover:bg-sky-50 text-xs font-bold text-navy flex items-center justify-between"
+                  >
+                    <span>{st.state} ITI Hub</span>
+                    <span className="text-[10px] text-sky-700">{st.hubs.length} Hubs →</span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {getItiZoneHubs().map((z) => (
+                  <Link
+                    key={z.slug}
+                    href={`/industrial-zones/${z.zoneHubSlug}-manpower`}
+                    className="p-2.5 rounded-lg border border-slate-200 bg-white hover:border-amber-400 text-xs font-medium text-slate-700 flex items-center justify-between"
+                  >
+                    <span className="truncate">{z.name}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                   </Link>
                 ))}
               </div>

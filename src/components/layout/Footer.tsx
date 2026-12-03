@@ -157,6 +157,47 @@ export default function Footer() {
             ))}
             <li className="pt-2 border-t border-slate-200 mt-2">
               <p suppressHydrationWarning className="text-xs text-slate-500 font-semibold mb-1 uppercase tracking-wide">
+                ITI &amp; PM-SETU Trades in {currentCity.name}
+              </p>
+            </li>
+            <li>
+              <Link href="/iti-technical-manpower" className="text-sky-700 font-semibold text-sm hover:text-navy transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                ITI Technical Manpower India
+              </Link>
+            </li>
+            <li>
+              <Link href="/services/iti-electrician-manpower" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                ITI Electrician &amp; HT/LT Staff
+              </Link>
+            </li>
+            <li>
+              <Link href="/services/iti-cnc-operator-manpower" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                CNC / VMC &amp; Fitter Manpower
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/karnataka/iti-manpower" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                Karnataka &amp; Bengaluru ITI Hub
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/maharashtra/iti-manpower" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                Maharashtra MIDC ITI Hub
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/west-bengal/iti-manpower" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                West Bengal ITI Manpower Hub
+              </Link>
+            </li>
+            <li className="pt-2 border-t border-slate-200 mt-2">
+              <p suppressHydrationWarning className="text-xs text-slate-500 font-semibold mb-1 uppercase tracking-wide">
                 Blue-Collar &amp; Trades in {currentCity.name}
               </p>
             </li>
@@ -341,6 +382,18 @@ export default function Footer() {
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
               Machinery &amp; Office Shifting
+            </Link>
+            <Link
+              href="/iti-technical-manpower"
+              className="px-3 py-1.5 rounded-md bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 shadow-xs transition-all font-semibold"
+            >
+              ITI &amp; PM-SETU Technical Staffing
+            </Link>
+            <Link
+              href="/insights/india-iti-technical-manpower-wage-compliance-index-2026-27"
+              className="px-3 py-1.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 shadow-xs transition-all font-semibold"
+            >
+              2026 ITI Wage &amp; Compliance Index
             </Link>
           </div>
         </div>

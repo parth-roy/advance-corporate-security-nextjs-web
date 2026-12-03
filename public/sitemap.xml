@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-pillars.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-wb.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-ka.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-mh.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-pan-india-north.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-pan-india-west.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-pan-india-south.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://advancecorporatesecurity.com/sitemap-iti-pan-india-east.xml</loc>
+    <lastmod>2026-12-03</lastmod>
+  </sitemap>
+  <sitemap>
     <loc>https://advancecorporatesecurity.com/sitemap-west-bengal.xml</loc>
     <lastmod>2026-12-03</lastmod>
   </sitemap>

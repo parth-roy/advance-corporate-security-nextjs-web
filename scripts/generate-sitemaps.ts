@@ -20,6 +20,12 @@ import {
   isKACityIndexable,
   isKAIndustryComboIndexable,
 } from "../src/lib/ka-content-quality.ts";
+import { ITI_TRADES } from "../src/lib/data/iti-trades.ts";
+import {
+  ITI_LOCATIONS,
+  getItiStatesSummary,
+  getItiZoneHubs,
+} from "../src/lib/data/iti-locations.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, "../public");
@@ -467,8 +473,116 @@ async function main() {
   );
   console.log(`✅ sitemap-wb-matrix-manpower.xml generated (${wbMatrixManUrls.length} URLs)`);
 
-  // 15. Master Index (sitemap.xml)
+  // 15. Track A ITI Technical Manpower Sharded Sitemaps (Wave-Gated, capped <= 5,000 URLs each)
+  const itiFullMatrix = process.env.ITI_FULL_MATRIX === "true";
+  const itiWave1And2Trades = itiFullMatrix
+    ? ITI_TRADES
+    : ITI_TRADES.filter((t) => t.isWave1Priority || t.isWave2Priority);
+  const itiCoreTrades = itiFullMatrix
+    ? ITI_TRADES
+    : ITI_TRADES.filter((t) => t.isWave1Priority);
+
+  const itiStates = getItiStatesSummary();
+  const itiZoneHubs = getItiZoneHubs();
+
+  const itiPillarUrls = [
+    { loc: `${BASE_URL}/iti-technical-manpower`, priority: "0.95", changefreq: "weekly" },
+    {
+      loc: `${BASE_URL}/insights/india-iti-technical-manpower-wage-compliance-index-2026-27`,
+      priority: "0.90",
+      changefreq: "monthly",
+    },
+    ...ITI_TRADES.map((t) => ({
+      loc: `${BASE_URL}/services/${t.urlSlug}`,
+      priority: "0.90",
+      changefreq: "weekly",
+    })),
+    ...itiStates.map((st) => ({
+      loc: `${BASE_URL}/locations/${st.stateSlug}/iti-manpower`,
+      priority: "0.90",
+      changefreq: "weekly",
+    })),
+    ...itiZoneHubs.map((z) => ({
+      loc: `${BASE_URL}/industrial-zones/${z.zoneHubSlug}-manpower`,
+      priority: "0.85",
+      changefreq: "weekly",
+    })),
+  ];
+  await fs.writeFile(
+    path.join(PUBLIC_DIR, "sitemap-iti-pillars.xml"),
+    generateUrlXml(itiPillarUrls),
+    "utf8"
+  );
+  console.log(`✅ sitemap-iti-pillars.xml generated (${itiPillarUrls.length} URLs)`);
+
+  const buildItiStateMatrix = (stateSlug: string, tradesPool: typeof ITI_TRADES) => {
+    const hubs = ITI_LOCATIONS.filter((l) => l.stateSlug === stateSlug);
+    const urls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+    for (const loc of hubs) {
+      for (const trade of tradesPool) {
+        urls.push({
+          loc: `${BASE_URL}/${loc.slug}/${trade.urlSlug}`,
+          priority: loc.wave === 1 ? "0.90" : "0.80",
+          changefreq: "monthly",
+        });
+      }
+    }
+    return urls;
+  };
+
+  const itiWbUrls = buildItiStateMatrix("west-bengal", itiWave1And2Trades);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-iti-wb.xml"), generateUrlXml(itiWbUrls), "utf8");
+  console.log(`✅ sitemap-iti-wb.xml generated (${itiWbUrls.length} URLs)`);
+
+  const itiKaUrls = buildItiStateMatrix("karnataka", itiWave1And2Trades);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-iti-ka.xml"), generateUrlXml(itiKaUrls), "utf8");
+  console.log(`✅ sitemap-iti-ka.xml generated (${itiKaUrls.length} URLs)`);
+
+  const itiMhUrls = buildItiStateMatrix("maharashtra", itiWave1And2Trades);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-iti-mh.xml"), generateUrlXml(itiMhUrls), "utf8");
+  console.log(`✅ sitemap-iti-mh.xml generated (${itiMhUrls.length} URLs)`);
+
+  const buildPanIndiaItiRegion = (macroRegion: "north" | "west" | "south" | "east") => {
+    const excluded = new Set(["west-bengal", "karnataka", "maharashtra"]);
+    const hubs = ITI_LOCATIONS.filter(
+      (l) => l.macroRegion === macroRegion && !excluded.has(l.stateSlug)
+    );
+    const urls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+    for (const loc of hubs) {
+      for (const trade of itiCoreTrades) {
+        urls.push({
+          loc: `${BASE_URL}/${loc.slug}/${trade.urlSlug}`,
+          priority: loc.wave <= 3 ? "0.80" : "0.75",
+          changefreq: "monthly",
+        });
+      }
+    }
+    return urls;
+  };
+
+  const itiNorthUrls = buildPanIndiaItiRegion("north");
+  const itiWestUrls = buildPanIndiaItiRegion("west");
+  const itiSouthUrls = buildPanIndiaItiRegion("south");
+  const itiEastUrls = buildPanIndiaItiRegion("east");
+
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-iti-pan-india-north.xml"), generateUrlXml(itiNorthUrls), "utf8");
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-iti-pan-india-west.xml"), generateUrlXml(itiWestUrls), "utf8");
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-iti-pan-india-south.xml"), generateUrlXml(itiSouthUrls), "utf8");
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-iti-pan-india-east.xml"), generateUrlXml(itiEastUrls), "utf8");
+  console.log(
+    `✅ Pan-India ITI sitemaps generated (N:${itiNorthUrls.length}, W:${itiWestUrls.length}, S:${itiSouthUrls.length}, E:${itiEastUrls.length})`
+  );
+
+  // 16. Master Index (sitemap.xml)
   const sitemapFiles = [
+    "sitemap-iti-pillars.xml",
+    "sitemap-iti-wb.xml",
+    "sitemap-iti-ka.xml",
+    "sitemap-iti-mh.xml",
+    "sitemap-iti-pan-india-north.xml",
+    "sitemap-iti-pan-india-west.xml",
+    "sitemap-iti-pan-india-south.xml",
+    "sitemap-iti-pan-india-east.xml",
     "sitemap-west-bengal.xml",
     "sitemap-maharashtra.xml",
     "sitemap-karnataka.xml",
@@ -509,7 +623,15 @@ async function main() {
     kaUrls.length +
     wbMatrixSecUrls.length +
     wbMatrixFacUrls.length +
-    wbMatrixManUrls.length;
+    wbMatrixManUrls.length +
+    itiPillarUrls.length +
+    itiWbUrls.length +
+    itiKaUrls.length +
+    itiMhUrls.length +
+    itiNorthUrls.length +
+    itiWestUrls.length +
+    itiSouthUrls.length +
+    itiEastUrls.length;
 
   console.log(`\n🎉 Total Sitemaps Generated: ${sitemapFiles.length} segmented + 1 master index`);
   console.log(`🎉 Total Indexable URLs across segmented category sitemaps: ${totalUnique}`);

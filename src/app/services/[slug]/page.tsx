@@ -8,6 +8,9 @@ import { ACS_CITIES } from "@/lib/cities";
 import { buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import { notFound } from "next/navigation";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
+import { ITI_TRADES, getItiTradeByUrlSlug } from "@/lib/data/iti-trades";
+import { buildTradeHubContent } from "@/lib/data/iti-content-engine";
+import ItiTradeHubView from "@/components/iti/ItiTradeHubView";
 
 // Fallback parent category definitions
 const categoryData: Record<string, { title: string; shortName: string; heroImage: string; description: string; longDescription: string; features: string[]; faqs: { question: string; answer: string }[] }> = {
@@ -102,7 +105,8 @@ const categoryData: Record<string, { title: string; shortName: string; heroImage
 export async function generateStaticParams() {
   const categorySlugs = Object.keys(categoryData);
   const subServiceSlugs = ACS_SERVICES.map(s => s.slug);
-  const allSlugs = Array.from(new Set([...categorySlugs, ...subServiceSlugs]));
+  const itiSlugs = ITI_TRADES.map(t => t.urlSlug);
+  const allSlugs = Array.from(new Set([...categorySlugs, ...subServiceSlugs, ...itiSlugs]));
   return allSlugs.map(slug => ({ slug }));
 }
 
@@ -114,6 +118,30 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const itiTrade = getItiTradeByUrlSlug(slug);
+  if (itiTrade) {
+    const { metaTitle, metaDescription } = buildTradeHubContent(itiTrade);
+    const url = `${siteConfig.url}/services/${itiTrade.urlSlug}`;
+    return {
+      title: metaTitle,
+      description: metaDescription,
+      keywords: [
+        `${itiTrade.name} manpower agency India`,
+        `contract ${itiTrade.name} outsourcing`,
+        `NCVT verified ${itiTrade.shortName} staffing`,
+        `PM-SETU aligned technical workforce`,
+        ...itiTrade.targetIndustries.map((ind) => `${itiTrade.shortName} staffing ${ind}`),
+      ],
+      alternates: { canonical: url },
+      openGraph: {
+        title: metaTitle,
+        description: metaDescription,
+        url,
+        images: [{ url: "/images/placement-servicesw.jpg", width: 1200, height: 630 }],
+      },
+    };
+  }
+
   const subService = getServiceBySlug(slug);
   const category = categoryData[slug];
 
@@ -146,6 +174,11 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const itiTrade = getItiTradeByUrlSlug(slug);
+  if (itiTrade) {
+    return <ItiTradeHubView trade={itiTrade} />;
+  }
+
   const subService = getServiceBySlug(slug);
   const category = categoryData[slug];
 

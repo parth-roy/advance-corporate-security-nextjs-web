@@ -93,6 +93,10 @@ export function assignLeadOwner(params: {
     cityLower.includes("gurugram") ||
     cityLower.includes("faridabad") ||
     cityLower.includes("ghaziabad") ||
+    cityLower.includes("manesar") ||
+    cityLower.includes("bhiwadi") ||
+    cityLower.includes("sonipat") ||
+    cityLower.includes("panipat") ||
     cityLower.includes("haryana")
   ) {
     return {
@@ -104,7 +108,101 @@ export function assignLeadOwner(params: {
     };
   }
 
-  // 4. Default: West Bengal & Eastern Industrial Corridors (Kolkata, Dankuni, Uluberia, etc.)
+  // 4. Karnataka / Bengaluru HSR Regional Office (KIADB, Peenya, EV & Data Center Desk)
+  if (
+    cityLower.includes("bengaluru") ||
+    cityLower.includes("bangalore") ||
+    cityLower.includes("peenya") ||
+    cityLower.includes("whitefield") ||
+    cityLower.includes("electronic city") ||
+    cityLower.includes("bommasandra") ||
+    cityLower.includes("jigani") ||
+    cityLower.includes("bidadi") ||
+    cityLower.includes("devanahalli") ||
+    cityLower.includes("hoskote") ||
+    cityLower.includes("narasapura") ||
+    cityLower.includes("tumakuru") ||
+    cityLower.includes("mysuru") ||
+    cityLower.includes("mysore") ||
+    cityLower.includes("mangaluru") ||
+    cityLower.includes("hubballi") ||
+    cityLower.includes("belagavi") ||
+    cityLower.includes("ballari") ||
+    cityLower.includes("karnataka")
+  ) {
+    return {
+      name: "Raghavendra Kulkarni",
+      title: "Regional Operations & Industrial Staffing Lead (Karnataka)",
+      email: "karnataka.desk@advancecorporatesecurity.com",
+      phone: "+91 93399 88999",
+      desk: "Karnataka & KIADB Industrial Desk (HSR Layout Bengaluru Office)",
+    };
+  }
+
+  // 5. Maharashtra / MMR & Pune Industrial Corridor (MIDC & Data Center Desk)
+  if (
+    cityLower.includes("mumbai") ||
+    cityLower.includes("navi mumbai") ||
+    cityLower.includes("thane") ||
+    cityLower.includes("bhiwandi") ||
+    cityLower.includes("taloja") ||
+    cityLower.includes("panvel") ||
+    cityLower.includes("tarapur") ||
+    cityLower.includes("pune") ||
+    cityLower.includes("pimpri") ||
+    cityLower.includes("chinchwad") ||
+    cityLower.includes("chakan") ||
+    cityLower.includes("ranjangaon") ||
+    cityLower.includes("talegaon") ||
+    cityLower.includes("bhosari") ||
+    cityLower.includes("hinjewadi") ||
+    cityLower.includes("nashik") ||
+    cityLower.includes("aurangabad") ||
+    cityLower.includes("sambhajinagar") ||
+    cityLower.includes("nagpur") ||
+    cityLower.includes("kolhapur") ||
+    cityLower.includes("maharashtra")
+  ) {
+    return {
+      name: "Prashant Deshmukh",
+      title: "Regional MIDC & Technical Manpower Lead (Maharashtra)",
+      email: "maharashtra.desk@advancecorporatesecurity.com",
+      phone: "+91 94770 06681",
+      desk: "Maharashtra MIDC & Data Center Operations Desk (MMR / Pune)",
+    };
+  }
+
+  // 6. ITI Technical, PM-SETU & Specialized Plant Trades Desk
+  if (
+    serviceLower.includes("iti") ||
+    serviceLower.includes("cnc") ||
+    serviceLower.includes("vmc") ||
+    serviceLower.includes("hvac") ||
+    serviceLower.includes("chiller") ||
+    serviceLower.includes("bms") ||
+    serviceLower.includes("plc") ||
+    serviceLower.includes("scada") ||
+    serviceLower.includes("mechatronics") ||
+    serviceLower.includes("semiconductor") ||
+    serviceLower.includes("ev ") ||
+    serviceLower.includes("solar") ||
+    serviceLower.includes("boiler") ||
+    serviceLower.includes("substation") ||
+    serviceLower.includes("welder") ||
+    serviceLower.includes("fitter") ||
+    serviceLower.includes("wireman") ||
+    (params.formType || "").toLowerCase().includes("iti")
+  ) {
+    return {
+      name: "Subhajit Chatterjee",
+      title: "Head of ITI Technical Workforce & PM-SETU Deployments",
+      email: "iti.technical@advancecorporatesecurity.com",
+      phone: "+91 94770 06681",
+      desk: "ITI & PM-SETU Technical Staffing Desk (Pan-India)",
+    };
+  }
+
+  // 7. Default: West Bengal & Eastern Industrial Corridors (Kolkata, Dankuni, Uluberia, Haldia)
   return {
     name: "Debabrata Sen",
     title: "Senior Lead – Enterprise Accounts & Regional Procurement",
@@ -224,7 +322,15 @@ export async function POST(req: NextRequest) {
     const followUpDeadline = new Date(Date.now() + (isImmediate ? 4 : 24) * 60 * 60 * 1000).toISOString();
 
     // ─── 4. Sync to Google Sheets (Contact Leads or Service Inquiries) ─
+    const formTypeLower = String(body.formType || "").toLowerCase();
+    const isItiFunnel =
+      formTypeLower.startsWith("iti_") ||
+      formTypeLower === "vendor_empanelment_dossier" ||
+      formTypeLower === "wage_index_download" ||
+      Boolean(body.itiTrade);
+
     const isServiceInquiry =
+      isItiFunnel ||
       Boolean(body.manpowerCount) ||
       Boolean(body.numberOfPosts) ||
       Boolean(body.siteType) ||
@@ -233,22 +339,56 @@ export async function POST(req: NextRequest) {
       Boolean(body.duration) ||
       (body.service && body.service !== "General Enquiry" && body.service !== "General Contact");
 
+    const resolvedSource =
+      typeof body.source === "string" && body.source.trim()
+        ? body.source.trim()
+        : isServiceInquiry
+          ? "Enterprise Quotation / Procurement Funnel"
+          : "Website Contact Form";
+
+    const cleanOrg = organization?.trim() || "";
+    const cleanCity = city?.trim() || "";
+    const cleanZone = typeof body.industrialZone === "string" ? body.industrialZone.trim() : "";
+    const cleanTrade = typeof body.itiTrade === "string" ? body.itiTrade.trim() : "";
+    const locationWithZone =
+      cleanZone && cleanCity && !cleanCity.toLowerCase().includes(cleanZone.toLowerCase())
+        ? `${cleanCity} (${cleanZone})`
+        : cleanCity || cleanZone;
+
+    const sheetLeadName =
+      cleanOrg && !name.toLowerCase().includes(cleanOrg.toLowerCase())
+        ? `${name.trim()} (${cleanOrg})`
+        : name.trim();
+
+    const sheetMessage = isItiFunnel
+      ? `[${cleanOrg || "Enterprise B2B"}${cleanTrade ? ` | ${cleanTrade}` : ""}${cleanZone ? ` | Zone: ${cleanZone}` : ""}] ${message.trim()}${
+          landingUrl || landing_url ? ` | Page: ${landingUrl || landing_url}` : ""
+        }`
+      : message.trim();
+
     const sheetLeadPayload = {
       type: isServiceInquiry ? "inquiry" : "contact",
+      funnelCategory: isItiFunnel ? "iti_technical" : "standard",
+      formType: body.formType || "",
+      itiTrade: cleanTrade,
+      industrialZone: cleanZone,
+      state: typeof body.state === "string" ? body.state.trim() : "",
+      leadMagnet: typeof body.leadMagnet === "string" ? body.leadMagnet.trim() : "",
       id: leadId,
       leadId,
       opportunityId,
       clientId,
       branchId,
       stage: "lead",
-      name: name.trim(),
+      name: sheetLeadName,
+      contactName: name.trim(),
       designation: designation?.trim() || "",
       email: email.trim().toLowerCase(),
       phone: phone.trim(),
-      organization: organization?.trim() || "",
+      organization: cleanOrg,
       gstin: gstin?.trim().toUpperCase() || "",
       service: service?.trim() || (isServiceInquiry ? "Enterprise Service Quotation" : "General Enquiry"),
-      city: city?.trim() || "",
+      city: locationWithZone,
       siteType: siteType,
       numberOfPosts: numberOfPosts,
       shiftCoverage: shiftCoverage,
@@ -256,8 +396,8 @@ export async function POST(req: NextRequest) {
       manpowerCount: body.manpowerCount || "",
       startDate: startDate,
       statutoryResponsibility,
-      duration: body.contractDuration || body.duration || "",
-      message: message.trim(),
+      duration: body.contractDuration || body.duration || (isItiFunnel ? "Annual / B2B Contract" : ""),
+      message: sheetMessage,
       assignedOwner: assignedOwner.name,
       assignedOwnerTitle: assignedOwner.title,
       assignedOwnerDesk: assignedOwner.desk,
@@ -266,7 +406,7 @@ export async function POST(req: NextRequest) {
       slaTarget: slaTarget,
       followUpDeadline,
       leadStatus: "qualified_intake",
-      source: isServiceInquiry ? "Enterprise Quotation / Procurement Funnel" : "Website Contact Form",
+      source: resolvedSource,
       utmSource: utm_source || body.utmSource || "",
       utmMedium: utm_medium || body.utmMedium || "",
       utmCampaign: utm_campaign || body.utmCampaign || "",

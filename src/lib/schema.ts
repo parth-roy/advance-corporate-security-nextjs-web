@@ -1168,3 +1168,81 @@ export function buildKarnatakaStateHubGraphSchema() {
     ],
   };
 }
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function buildItiTechnicalPageSchema(params: {
+  pageUrl: string;
+  serviceName: string;
+  cityName?: string;
+  stateName?: string;
+  industrialZones?: string[];
+  description: string;
+  breadcrumbs: BreadcrumbItem[];
+  faqs: Array<{ question: string; answer: string }>;
+}) {
+  const areaServed: Array<{ '@type': string; name: string }> = [];
+  if (params.cityName) {
+    areaServed.push({ '@type': 'City', name: params.cityName });
+  }
+  if (params.stateName) {
+    areaServed.push({ '@type': 'AdministrativeArea', name: params.stateName });
+  }
+  if (areaServed.length === 0) {
+    areaServed.push({ '@type': 'Country', name: 'India' });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${params.pageUrl}#service`,
+        name: params.serviceName,
+        serviceType: 'Industrial & Technical Manpower Outsourcing',
+        provider: {
+          '@type': 'Organization',
+          name: 'Advance Corporate Security (ACS)',
+          url: siteConfig.url,
+          telephone: siteConfig.phone,
+        },
+        areaServed,
+        description: params.description,
+        offers: {
+          '@type': 'Offer',
+          availability: 'https://schema.org/InStock',
+          areaServed: params.cityName && params.stateName
+            ? `${params.cityName}, ${params.stateName}, India`
+            : params.stateName
+              ? `${params.stateName}, India`
+              : 'Pan-India Industrial Hubs',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${params.pageUrl}#breadcrumb`,
+        itemListElement: params.breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.name,
+          ...(idx < params.breadcrumbs.length - 1 ? { item: b.url } : {}),
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${params.pageUrl}#faq`,
+        mainEntity: params.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
