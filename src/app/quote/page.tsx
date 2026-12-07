@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { EnterpriseQuotationForm, FreeSiteAuditForm } from "@/components/forms/QuotationForm";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 
@@ -193,18 +194,12 @@ export default function QuotePage() {
                 </svg>
                 <p className="text-xs text-gray-600 leading-relaxed">
                   Prefer to speak directly?{" "}
-                  <a href="tel:+919339988999" className="text-navy font-bold hover:text-gold transition-colors">
-                    +91 93399 88999
-                  </a>{" "}
+                  <RegionalPhoneLink className="text-navy font-bold hover:text-gold transition-colors" />{" "}
                   or{" "}
-                  <a
-                    href={`https://wa.me/919339988999?text=${encodeURIComponent("Hello ACS, I need a security guard quotation for my organisation. Please assist.")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <RegionalPhoneLink
+                    variant="whatsapp"
                     className="text-emerald-700 font-bold hover:text-emerald-900 transition-colors"
-                  >
-                    WhatsApp us instantly
-                  </a>
+                  />
                   . Our ops team is available 24×7.
                 </p>
               </div>
@@ -322,21 +317,10 @@ export default function QuotePage() {
               </div>
 
               {/* Emergency CTA */}
-              <a
-                href="tel:+919339988999"
+              <RegionalPhoneLink
+                variant="card"
                 className="flex items-center justify-between p-5 bg-gradient-to-r from-gold to-gold-light rounded-2xl shadow-lg shadow-gold/20 hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-0.5 group"
-              >
-                <div>
-                  <p className="font-roboto font-black text-navy-dark text-base">Need Urgent Security?</p>
-                  <p className="text-navy-dark/70 text-xs mt-0.5">Call our 24×7 operations hotline</p>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="font-roboto font-black text-navy-dark text-sm">+91 93399 88999</span>
-                  <svg className="w-5 h-5 text-navy-dark group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </div>
-              </a>
+              />
             </div>
           </div>
         </div>
@@ -461,9 +445,7 @@ export default function QuotePage() {
             <div className="mt-8 text-center">
               <p className="text-gray-500 text-sm mb-3">Have more questions?</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="tel:+919339988999" className="btn-primary">
-                  📞 Call +91 93399 88999
-                </a>
+                <RegionalPhoneLink prefix="📞 Call " className="btn-primary" />
                 <Link href="/contact" className="btn-secondary text-navy border-navy hover:bg-navy hover:text-white">
                   Contact Us
                 </Link>

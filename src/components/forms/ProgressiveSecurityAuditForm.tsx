@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { siteConfig } from "@/lib/config";
+import { useCity } from "@/context/CityContext";
 
 interface FormData {
   name: string;
@@ -22,6 +23,10 @@ interface FormErrors {
 }
 
 export default function ContactForm() {
+  const { regionConfig } = useCity();
+  const waDigits = regionConfig.primaryPhone.replace(/\D/g, "");
+  const assistPhone = regionConfig.regionId === "karnataka" ? regionConfig.primaryPhone : "+91 94770 06681";
+  const assistTel = assistPhone.replace(/[^+\d]/g, "");
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -606,7 +611,7 @@ export default function ContactForm() {
             {/* Direct Escalation Action Buttons */}
             <div className="space-y-2.5">
               <a
-                href={`https://wa.me/919339988999?text=${encodeURIComponent(
+                href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
                   `Hello ACS Team, I just submitted an enquiry for ${submittedLead.service} on your website. My phone is ${submittedLead.phone}. Please connect with me.`
                 )}`}
                 target="_blank"
@@ -617,10 +622,10 @@ export default function ContactForm() {
               </a>
 
               <a
-                href="tel:+919477006681"
+                href={`tel:${assistTel}`}
                 className="w-full py-3 px-4 rounded-xl bg-navy hover:bg-navy-dark text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
               >
-                <span>📞 Immediate Assistance: +91 94770 06681</span>
+                <span>📞 Immediate Assistance: {assistPhone}</span>
               </a>
 
               <button

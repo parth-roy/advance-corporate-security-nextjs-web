@@ -5,7 +5,7 @@
 // B2B Schema types: SecurityService, B2BBusiness, GovernmentPermit
 // ============================================================
 
-import { siteConfig } from "./config";
+import { siteConfig, getRegionalPhone, getRegionalPhones } from "./config";
 import { getWBMonthlyWage } from "./wb-wages";
 import { getMHMonthlyWage, type MHWageZone } from "./mh-wages";
 import { getKAMonthlyWage, type KAWageZone } from "./ka-wages";
@@ -124,6 +124,13 @@ export function buildOrganizationSchema() {
           },
         ],
         contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: "+91 93314 88999",
+            contactType: "regional operations & sales (Karnataka)",
+            areaServed: ["Karnataka", "Bengaluru", "IN"],
+            availableLanguage: ["en", "kn", "hi"],
+          },
           {
             "@type": "ContactPoint",
             telephone: "+91 93399 88999",
@@ -303,7 +310,7 @@ export function buildOrganizationSchema() {
         name: `${siteConfig.name} — Karnataka & Bengaluru Regional Office`,
         parentOrganization: { "@id": siteConfig.entityId },
         image: `${siteConfig.url}/images/acs-official-logo.avif`,
-        telephone: siteConfig.phones,
+        telephone: getRegionalPhones("karnataka"),
         email: siteConfig.email,
         url: `${siteConfig.url}/location/state/karnataka`,
         priceRange: "₹₹",
@@ -508,7 +515,7 @@ export function buildCityLocalBusinessSchema({
       : `Advance Corporate Security - ${cityName} Hub`,
     image: `${siteConfig.url}/images/acs-official-logo.avif`,
     url: pageUrl,
-    telephone: siteConfig.phone,
+    telephone: getRegionalPhone(stateName),
     email: siteConfig.email,
     priceRange: "₹₹",
     currenciesAccepted: "INR",
@@ -600,7 +607,7 @@ export function buildWBServiceAreaSchema({
       ? `Advance Corporate Security — ${serviceName} in ${cityName}`
       : `Advance Corporate Security — ${cityName} Service Hub`,
     url: pageUrl,
-    telephone: siteConfig.phone,
+    telephone: getRegionalPhone(stateName),
     email: siteConfig.email,
     priceRange: '₹₹',
     // No physical address — we use ServiceArea instead (SAB model)
@@ -722,7 +729,7 @@ export function buildMHServiceAreaSchema({
       ? `Advance Corporate Security — ${serviceName} in ${cityName}`
       : `Advance Corporate Security — ${cityName} Service Hub`,
     url: pageUrl,
-    telephone: siteConfig.phone,
+    telephone: getRegionalPhone(stateName),
     email: siteConfig.email,
     priceRange: '₹₹',
     areaServed: {
@@ -841,7 +848,7 @@ export function buildKAServiceAreaSchema({
       ? `Advance Corporate Security — ${serviceName} in ${cityName}`
       : `Advance Corporate Security — ${cityName} Service Hub`,
     url: pageUrl,
-    telephone: siteConfig.phone,
+    telephone: getRegionalPhone(stateName),
     email: siteConfig.email,
     priceRange: '₹₹',
     areaServed: {
@@ -1034,6 +1041,7 @@ export function buildKarnatakaStateHubGraphSchema() {
         ],
         url: siteConfig.url,
         foundingDate: '2000',
+        telephone: getRegionalPhones('karnataka'),
         slogan: '25+ Years of B2B Blue-Collar Manpower, Industrial Staffing & Integrated Facility Management',
         description:
           'Founded over 25 years ago in West Bengal with a Regional Office in HSR Layout, Bengaluru, Advance Corporate Security is a pan-regional B2B blue-collar manpower contractor, registered labour supplier, and integrated facility management (IFM) provider serving all 31 districts of Karnataka. We supply 5 to 500+ verified loading-unloading workers, industrial electricians, commercial plumbers, HVAC technicians, carpenters, factory helpers, machine operators, mechanized housekeeping teams, office movers, and PSARA-licensed security guards.',
@@ -1207,7 +1215,7 @@ export function buildItiTechnicalPageSchema(params: {
           '@type': 'Organization',
           name: 'Advance Corporate Security (ACS)',
           url: siteConfig.url,
-          telephone: siteConfig.phone,
+          telephone: getRegionalPhone(params.stateName || params.cityName),
         },
         areaServed,
         description: params.description,

@@ -6,7 +6,7 @@
 
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { siteConfig } from '@/lib/config';
+import { siteConfig, getRegionalPhone } from '@/lib/config';
 import { ACS_SERVICES, getServiceBySlug } from '@/lib/services';
 import { ACS_CITIES } from '@/lib/cities';
 import { ACS_INDUSTRIES, getIndustryBySlug } from '@/lib/industries';
@@ -410,6 +410,8 @@ export default async function ServiceCityIndustryPage({
         cityName={cityObj.name}
         citySlug={citySlug}
         districtName={districtName}
+        stateName={cityObj.state}
+        primaryPhone={getRegionalPhone(cityObj.stateSlug)}
         industryName={industry.name}
         industrySlug={industrySlug}
         wageZone={wageZone}
@@ -463,6 +465,7 @@ export default async function ServiceCityIndustryPage({
         nearestHQ={nearestHQ}
         deploymentSlaHours={slaHours}
         policeJurisdiction={policeJurisdiction}
+        phone={getRegionalPhone(cityObj.stateSlug)}
       />
 
       {/* Module 6: Local Case Evidence & KPIs */}

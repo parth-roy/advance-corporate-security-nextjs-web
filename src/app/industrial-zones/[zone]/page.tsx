@@ -51,7 +51,10 @@ export async function generateMetadata({
   if (!loc) return {};
 
   const title = `ITI Technical Manpower in ${loc.name} | ACS`.slice(0, 60);
-  const description = `Deploy NCVT/SCVT certified ITI electricians, CNC machinists, HVAC & MHE technicians in ${loc.name}, ${loc.state}. 100% EPF/ESIC/CLRA compliance.`;
+  const description =
+    loc.stateSlug === "karnataka"
+      ? `Deploy NCVT/SCVT certified ITI electricians, CNC machinists, HVAC & MHE technicians in ${loc.name}, Karnataka. Call +91 93314 88999.`
+      : `Deploy NCVT/SCVT certified ITI electricians, CNC machinists, HVAC & MHE technicians in ${loc.name}, ${loc.state}. 100% EPF/ESIC/CLRA compliance.`;
 
   return {
     title,

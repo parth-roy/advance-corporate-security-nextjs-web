@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, getRegionalPhone, getRegionalPhones } from "@/lib/config";
 import { ACS_SERVICES, getServiceBySlug } from "@/lib/services";
 import { ACS_CITIES, getCityBySlug } from "@/lib/cities";
 import { ACS_INDUSTRIES } from "@/lib/industries";
@@ -183,7 +183,7 @@ export async function generateMetadata({
   } else if (isKarnataka && kaWageZone) {
     description = service.metaDescTemplate
       ? service.metaDescTemplate.replace(/\[City\]/g, cityName)
-      : `Hire ${service.name.toLowerCase()} in ${cityName}, ${kaProfile?.district || "Karnataka"} — 100% KA Zone ${kaWageZone} (₹${kaUnskilledWage ?? "16,774"}+/mo), EPF 13%, ESIC 3.25%, KLWF & KIADB compliant. ${kaProfile?.deploymentSlaHours ?? 24}-hr mobilization from ${kaProfile?.nearestCommandHQ || "Bengaluru HQ"}. Get a B2B quote.`;
+      : `Hire ${service.name.toLowerCase()} in ${cityName}, ${kaProfile?.district || "Karnataka"} — 100% KA Zone ${kaWageZone} (₹${kaUnskilledWage ?? "16,774"}+/mo), EPF 13%, ESIC 3.25%, KLWF & KIADB compliant. ${kaProfile?.deploymentSlaHours ?? 24}-hr mobilization from ${kaProfile?.nearestCommandHQ || "Bengaluru HQ"}. Call ${getRegionalPhone("karnataka")}.`;
   } else {
     description = service.metaDescTemplate
       ? service.metaDescTemplate.replace(/\[City\]/g, cityName)
@@ -458,8 +458,8 @@ export default async function ServiceCityPage({
               Get Quotation in {cityName}
               <svg className="w-4 h-4 ml-1 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
             </Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary text-xs sm:text-sm px-5 py-3 text-center">
-              📞 {siteConfig.phone}
+            <a href={`tel:${getRegionalPhone(cityObj.stateSlug).replace(/[^+\d]/g, "")}`} className="btn-secondary text-xs sm:text-sm px-5 py-3 text-center">
+              📞 {getRegionalPhone(cityObj.stateSlug)}
             </a>
           </div>
 
@@ -742,7 +742,7 @@ export default async function ServiceCityPage({
                 <div className="mt-4 pt-4 border-t border-white/10 text-center">
                   <span className="text-xs text-gray-400">Direct Procurement Desk (24×7):</span>
                   <div className="mt-1 space-y-1">
-                    {siteConfig.phones.map((p) => (
+                    {getRegionalPhones(cityObj.stateSlug).map((p) => (
                       <a
                         key={p}
                         href={`tel:${p.replace(/[^+\d]/g, "")}`}
@@ -974,8 +974,8 @@ export default async function ServiceCityPage({
             <Link href="/quote" className="btn-primary text-base px-8 py-3.5 text-center">
               Get Instant Quotation
             </Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary text-base px-8 py-3.5 text-center">
-              Call Support: {siteConfig.phone}
+            <a href={`tel:${getRegionalPhone(cityObj.stateSlug).replace(/[^+\d]/g, "")}`} className="btn-secondary text-base px-8 py-3.5 text-center">
+              Call Support: {getRegionalPhone(cityObj.stateSlug)}
             </a>
           </div>
         </div>

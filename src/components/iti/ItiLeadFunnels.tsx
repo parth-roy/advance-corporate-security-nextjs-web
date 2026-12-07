@@ -22,7 +22,7 @@ import {
   MessageSquare,
   Building2,
 } from "lucide-react";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, getRegionalPhone, getRegionalPhones, isKarnatakaRegion } from "@/lib/config";
 import { useCity } from "@/context/CityContext";
 import { getItiLocationBySlug, getItiLocationsByState } from "@/lib/data/iti-locations";
 import { getItiStateWageBenchmark } from "@/lib/data/iti-state-wages";
@@ -83,6 +83,17 @@ function triggerTextDownload(filename: string, content: string) {
 }
 
 function buildComplianceDossierText(ctx: ItiLeadContextProps, refId: string): string {
+  const isKA = isKarnatakaRegion(ctx.stateName);
+  const regionalPhones = getRegionalPhones(ctx.stateName).join(" / ");
+  const offices = isKA
+    ? [
+        `- Karnataka Regional Office (Primary): ${siteConfig.bengaluruAddress.streetAddress}, ${siteConfig.bengaluruAddress.addressLocality}, ${siteConfig.bengaluruAddress.addressRegion} - ${siteConfig.bengaluruAddress.postalCode}`,
+        `- West Bengal Corporate HQ: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} - ${siteConfig.address.postalCode}`,
+      ]
+    : [
+        `- West Bengal Corporate HQ: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} - ${siteConfig.address.postalCode}`,
+        `- Karnataka Regional Office: ${siteConfig.bengaluruAddress.streetAddress}, ${siteConfig.bengaluruAddress.addressLocality}, ${siteConfig.bengaluruAddress.addressRegion} - ${siteConfig.bengaluruAddress.postalCode}`,
+      ];
   return [
     "ADVANCE CORPORATE SECURITY (ACS) — VENDOR EMPANELMENT & COMPLIANCE BRIEF",
     "========================================================================",
@@ -97,9 +108,8 @@ function buildComplianceDossierText(ctx: ItiLeadContextProps, refId: string): st
     "- CLRA Principal Contractor Compliance (EPF, ESIC, Bonus, Gratuity, State LWF)",
     "",
     "2. REGISTERED OFFICES",
-    `- West Bengal Corporate HQ: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} - ${siteConfig.address.postalCode}`,
-    `- Karnataka Regional Office: ${siteConfig.bengaluruAddress.streetAddress}, ${siteConfig.bengaluruAddress.addressLocality}, ${siteConfig.bengaluruAddress.addressRegion} - ${siteConfig.bengaluruAddress.postalCode}`,
-    `- 24x7 Operations Desk: ${siteConfig.phones.join(" / ")} | ${siteConfig.email}`,
+    ...offices,
+    `- 24x7 Operations Desk: ${regionalPhones} | ${siteConfig.email}`,
     "",
     "3. INDICATIVE STATE WAGE BENCHMARK (" + ctx.effectivePeriod + ")",
     `- Authority: ${ctx.authorityName}`,
@@ -124,13 +134,14 @@ function buildWageIndexCsvText(ctx: ItiLeadContextProps, refId: string): string 
     "Category,State,Authority,Period,Base+VDA (INR),Employer EPF 13% (INR),ESIC 3.25% or WC 2% (INR),Bonus 8.33% (INR),Gratuity 4.81% (INR),Indicative Statutory Floor (INR)",
     `Skilled (${ctx.tradeName}),"${ctx.stateName}","${ctx.authorityName}","${ctx.effectivePeriod}",${ctx.skilledMonthly},${epfSkilled},${esicSkilled},${bonusSkilled},${gratSkilled},${ctx.skilledMonthly + epfSkilled + esicSkilled + bonusSkilled + gratSkilled}`,
     `Highly Skilled (${ctx.tradeName}),"${ctx.stateName}","${ctx.authorityName}","${ctx.effectivePeriod}",${ctx.highlySkilledMonthly},${epfHigh},${esicHigh},${bonusHigh},${gratHigh},${ctx.highlySkilledMonthly + epfHigh + esicHigh + bonusHigh + gratHigh}`,
-    `Ref ID,${refId},"Prepared for ${ctx.cityName} (${ctx.industrialZone})","Contact: ${siteConfig.phone}"`,
+    `Ref ID,${refId},"Prepared for ${ctx.cityName} (${ctx.industrialZone})","Contact: ${getRegionalPhone(ctx.stateName)}"`,
   ].join("\n");
 }
 
 // ─── 1. Inline 4-Field Instant Pre-Filled Quote Form ──────────────────────────
 export function ItiQuickQuoteForm(rawProps: ItiLeadContextProps) {
   const props = useResolvedItiContext(rawProps);
+  const opsPhone = getRegionalPhone(props.stateName);
   const [companyName, setCompanyName] = useState("");
   const [headcount, setHeadcount] = useState("20–50 Technicians");
   const [phone, setPhone] = useState("");
@@ -182,7 +193,7 @@ export function ItiQuickQuoteForm(rawProps: ItiLeadContextProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.message || "Submission failed. Please call +91 93399 88999.");
+        setError(data.message || `Submission failed. Please call ${opsPhone}.`);
         return;
       }
       setSubmittedRef({
@@ -190,7 +201,7 @@ export function ItiQuickQuoteForm(rawProps: ItiLeadContextProps) {
         owner: data?.data?.assignedOwner || "ACS Regional Operations Desk",
       });
     } catch {
-      setError("Network error while submitting quote. Please call +91 93399 88999.");
+      setError(`Network error while submitting quote. Please call ${opsPhone}.`);
     } finally {
       setSubmitting(false);
     }
@@ -349,6 +360,7 @@ type ModalKind = null | "dossier" | "wage_index";
 
 export function ItiFunnelActionSuite(rawProps: ItiLeadContextProps) {
   const props = useResolvedItiContext(rawProps);
+  const opsPhone = getRegionalPhone(props.stateName);
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
   const [exitTriggered, setExitTriggered] = useState(false);
 
@@ -423,7 +435,7 @@ export function ItiFunnelActionSuite(rawProps: ItiLeadContextProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.message || "Request failed. Please call +91 93399 88999.");
+        setError(data.message || `Request failed. Please call ${opsPhone}.`);
         return;
       }
       const leadId = data?.data?.leadId || "ACS-DOC-2026";
@@ -440,14 +452,14 @@ export function ItiFunnelActionSuite(rawProps: ItiLeadContextProps) {
         );
       }
     } catch {
-      setError("Network error. Please call +91 93399 88999.");
+      setError(`Network error. Please call ${opsPhone}.`);
     } finally {
       setSubmitting(false);
     }
   };
 
   const whatsappText = `Hi ACS team, we need ITI ${props.tradeName} manpower in ${props.cityName} (${props.industrialZone}) for 24x7 shifts. Please share compliance details & commercial quote.`;
-  const whatsappUrl = `https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappText)}`;
+  const whatsappUrl = `https://wa.me/${opsPhone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappText)}`;
 
   const logWhatsAppClick = () => {
     try {
@@ -513,11 +525,11 @@ export function ItiFunnelActionSuite(rawProps: ItiLeadContextProps) {
             </a>
 
             <a
-              href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+              href={`tel:${opsPhone.replace(/[^+\d]/g, "")}`}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/15 transition"
             >
               <PhoneCall className="w-3.5 h-3.5 text-gold" />
-              <span className="hidden sm:inline">{siteConfig.phone}</span>
+              <span className="hidden sm:inline">{opsPhone}</span>
               <span className="sm:hidden">Call Ops</span>
             </a>
 

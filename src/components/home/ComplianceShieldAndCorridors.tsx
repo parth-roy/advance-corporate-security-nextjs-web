@@ -45,7 +45,7 @@ export default function ComplianceShieldAndCorridors() {
     {
       competitor: "vs. Legacy Conglomerates With Labor Code Friction",
       headline: "Direct Command Accountability & Transparent Margins",
-      detail: `No buried HQ layers blocking ${currentCity.name} plant heads — direct SLA ownership through our 24×7 Integrated Command and Response Hub (+91 93399 88999).`,
+      detail: `No buried HQ layers blocking ${currentCity.name} plant heads — direct SLA ownership through our 24×7 Integrated Command and Response Hub (${regionConfig.primaryPhone}).`,
     },
   ];
 
@@ -190,7 +190,7 @@ export default function ComplianceShieldAndCorridors() {
                     <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
                     <span suppressHydrationWarning>{regionConfig.commandDeskTitle}</span>
                   </span>
-                  <span className="font-mono text-white shrink-0 ml-2">+91 93399 88999</span>
+                  <span suppressHydrationWarning className="font-mono text-white shrink-0 ml-2">{regionConfig.primaryPhone}</span>
                 </div>
 
                 {/* Hub-and-Spoke Visual SVG */}

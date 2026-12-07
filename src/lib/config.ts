@@ -63,6 +63,7 @@ export const siteConfig = {
       mapsUrl:
         "https://maps.google.com/?q=1st+Floor+Port+Plaza+Port+Blair+Lane+Shanti+Bazar+Lane+Barrackpore+West+Bengal+700120",
       serviceCoverage: "Eastern & Northern Hub: West Bengal, Delhi NCR, Jharkhand",
+      phone: "+91 93399 88999",
       geo: { lat: 22.7591, lng: 88.3655 },
     },
     {
@@ -81,16 +82,19 @@ export const siteConfig = {
       mapsUrl:
         "https://maps.google.com/?q=No+2+3rd+Floor+Khata+No+41+2+Outer+Ring+Road+6th+Sector+HSR+Layout+Bengaluru+Karnataka+560102",
       serviceCoverage: "Southern Industrial Hub: Bengaluru, KIADB & All 31 Karnataka Districts",
+      phone: "+91 93314 88999",
       geo: { lat: 12.9141, lng: 77.6387 },
     },
   ] as const,
   phone: "+91 93399 88999",
+  karnatakaPhone: "+91 93314 88999",
   phones: [
     "+91 93399 88999",
     "+91 79801 47044",
     "+91 94770 06681",
   ],
   phoneDisplay: "+91 93399 88999 / +91 79801 47044 / +91 94770 06681",
+  karnatakaPhoneDisplay: "+91 93314 88999 / +91 93399 88999 / +91 79801 47044 / +91 94770 06681",
   email: "advancedcorporatesecurityj@gmail.com",
   adminEmail: "advancedcorporatesecurityj@gmail.com",
 
@@ -134,3 +138,26 @@ export const siteConfig = {
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+export function isKarnatakaRegion(stateOrCity?: string | null): boolean {
+  if (!stateOrCity) return false;
+  const s = stateOrCity.toLowerCase().trim();
+  return s === "karnataka" || s.includes("karnataka") || s === "bengaluru" || s === "bangalore";
+}
+
+export function getRegionalPhone(stateOrCity?: string | null): string {
+  return isKarnatakaRegion(stateOrCity) ? siteConfig.karnatakaPhone : siteConfig.phone;
+}
+
+export function getRegionalPhones(stateOrCity?: string | null): readonly string[] {
+  if (isKarnatakaRegion(stateOrCity)) {
+    return [siteConfig.karnatakaPhone, ...siteConfig.phones];
+  }
+  return siteConfig.phones;
+}
+
+export function getRegionalPhoneDisplay(stateOrCity?: string | null): string {
+  return isKarnatakaRegion(stateOrCity)
+    ? siteConfig.karnatakaPhoneDisplay
+    : siteConfig.phoneDisplay;
+}

@@ -134,7 +134,7 @@ export function assignLeadOwner(params: {
       name: "Raghavendra Kulkarni",
       title: "Regional Operations & Industrial Staffing Lead (Karnataka)",
       email: "karnataka.desk@advancecorporatesecurity.com",
-      phone: "+91 93399 88999",
+      phone: "+91 93314 88999",
       desk: "Karnataka & KIADB Industrial Desk (HSR Layout Bengaluru Office)",
     };
   }

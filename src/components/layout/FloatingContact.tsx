@@ -14,8 +14,12 @@ import { Phone, Mail, FileText } from "lucide-react";
 import WhatsAppIntentModal from "@/components/common/WhatsAppIntentModal";
 import { trackEvent } from "@/lib/analytics";
 import { siteConfig } from "@/lib/config";
+import { useCity } from "@/context/CityContext";
 
 export default function FloatingContact() {
+  const { regionConfig } = useCity();
+  const primaryPhone = regionConfig.primaryPhone;
+  const primaryTel = primaryPhone.replace(/[^+\d]/g, "");
   const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = useState(false);
   const [whatsAppIntent, setWhatsAppIntent] = useState<
     "SECURITY" | "FACILITY" | "MANPOWER" | "SUPPORT"
@@ -43,10 +47,10 @@ export default function FloatingContact() {
       {/* Mobile Sticky Bottom Bar (MetroMitra / GoMyTruck Architecture) */}
       <div className="fixed inset-x-0 bottom-0 z-[70] grid grid-cols-3 gap-1.5 border-t border-slate-200 bg-white p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(11,31,63,0.14)] md:hidden">
         <a
-          href="tel:+917980147044"
-          onClick={() => trackEvent("phone_click", { source: "floating_mobile", phone: "+917980147044" })}
+          href={`tel:${primaryTel}`}
+          onClick={() => trackEvent("phone_click", { source: "floating_mobile", phone: primaryTel })}
           className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border-2 border-[#0052cc] bg-[#0052cc]/5 px-2 py-2 text-xs font-extrabold text-[#0052cc] active:scale-95 transition-transform"
-          aria-label="Call ACS Central Desk"
+          aria-label={`Call ACS Desk: ${primaryPhone}`}
         >
           <Phone className="w-3.5 h-3.5 text-[#0052cc] shrink-0" />
           <span className="truncate">Call</span>
@@ -117,14 +121,14 @@ export default function FloatingContact() {
 
         {/* Call Badge */}
         <div className="relative group flex items-center">
-          <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-slate-900/90 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100 group-hover:-translate-x-1">
-            Call: +91 79801 47044
+          <span suppressHydrationWarning className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-slate-900/90 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100 group-hover:-translate-x-1">
+            Call: {primaryPhone}
           </span>
           <a
-            href="tel:+917980147044"
-            onClick={() => trackEvent("phone_click", { source: "floating_desktop", phone: "+917980147044" })}
+            href={`tel:${primaryTel}`}
+            onClick={() => trackEvent("phone_click", { source: "floating_desktop", phone: primaryTel })}
             className="w-13 h-13 sm:w-14 sm:h-14 bg-[#0052cc] hover:bg-[#0041a8] text-white rounded-full flex items-center justify-center shadow-[0_8px_25px_rgba(0,82,204,0.45)] hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,82,204,0.65)] border border-white/20 transition-all duration-200 cursor-pointer"
-            aria-label="Call ACS: +91 79801 47044"
+            aria-label={`Call ACS: ${primaryPhone}`}
           >
             <Phone className="w-6 h-6 text-white" />
           </a>

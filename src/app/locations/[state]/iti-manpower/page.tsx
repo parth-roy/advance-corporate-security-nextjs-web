@@ -51,7 +51,10 @@ export async function generateMetadata({
   const stateName = hubs[0].state;
   const topCities = hubs.slice(0, 3).map((h) => h.cityDisplay).join(", ");
   const title = `ITI Technical Manpower Supply in ${stateName} | ACS`.slice(0, 60);
-  const description = `Hire NCVT/SCVT certified ITI electricians, HVAC chiller operators, CNC machinists, welders & EV staff across ${topCities} (${stateName}). 100% EPF/ESIC/CLRA compliant.`;
+  const description =
+    stateSlug === "karnataka"
+      ? `Hire NCVT/SCVT certified ITI electricians, HVAC chiller operators, CNC machinists & EV staff across ${topCities} (Karnataka). Call +91 93314 88999.`
+      : `Hire NCVT/SCVT certified ITI electricians, HVAC chiller operators, CNC machinists, welders & EV staff across ${topCities} (${stateName}). 100% EPF/ESIC/CLRA compliant.`;
 
   return {
     title,

@@ -211,6 +211,14 @@ export default function AboutPage() {
                     </span>
                     <h4 className="font-roboto font-bold text-navy text-sm mb-1">{office.label}</h4>
                     <p className="text-xs text-slate-700 leading-relaxed">{office.fullAddress}</p>
+                    {office.phone && (
+                      <p className="mt-1.5 text-xs font-bold text-navy">
+                        Direct Desk:{" "}
+                        <a href={`tel:${office.phone.replace(/[^+\d]/g, "")}`} className="text-sky-700 hover:underline">
+                          {office.phone}
+                        </a>
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>

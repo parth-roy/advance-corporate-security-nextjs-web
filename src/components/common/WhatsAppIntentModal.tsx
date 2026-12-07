@@ -101,7 +101,7 @@ export default function WhatsAppIntentModal({
   onClose,
   initialIntent = "SECURITY",
 }: WhatsAppIntentModalProps) {
-  const { currentCity } = useCity();
+  const { currentCity, regionConfig } = useCity();
   const [selectedIntent, setSelectedIntent] = useState<
     "SECURITY" | "FACILITY" | "MANPOWER" | "SUPPORT"
   >(initialIntent);
@@ -297,8 +297,8 @@ Kindly attend to this request promptly. Thank you!`;
     } catch {}
 
     const text = getWhatsAppMessage();
-    // ACS WhatsApp contact number: +91 93399 88999
-    const url = `https://wa.me/919339988999?text=${encodeURIComponent(text)}`;
+    const whatsappDigits = regionConfig.primaryPhone.replace(/\D/g, "");
+    const url = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`;
     if (typeof window !== "undefined") {
       window.open(url, "_blank", "noopener,noreferrer");
     }
@@ -731,8 +731,8 @@ Kindly attend to this request promptly. Thank you!`;
         {/* Modal Footer CTA */}
         <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <div className="text-center sm:text-left">
-            <span className="text-xs font-bold text-slate-800 block">
-              Official Desk: +91 93399 88999
+            <span suppressHydrationWarning className="text-xs font-bold text-slate-800 block">
+              Official Desk: {regionConfig.primaryPhone}
             </span>
             <span className="text-[11px] text-slate-500">
               Average WhatsApp response time: &lt; 5 minutes

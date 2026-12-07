@@ -1,3 +1,5 @@
+"use client";
+
 // src/components/common/ComplianceTrustSection.tsx
 // ============================================================
 // ACS — Enterprise Statutory Compliance & Trust Architecture
@@ -8,7 +10,8 @@
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, FileCheck, CheckCircle2, Lock, Scale, Building, Award } from "lucide-react";
-import { siteConfig } from "@/lib/config";
+import { useCity } from "@/context/CityContext";
+import { getRegionalExperience } from "@/lib/regionalExperience";
 
 interface ComplianceTrustSectionProps {
   className?: string;
@@ -16,6 +19,16 @@ interface ComplianceTrustSectionProps {
 }
 
 export default function ComplianceTrustSection({ className = "", cityName }: ComplianceTrustSectionProps) {
+  const { regionConfig } = useCity();
+  const legalPhone = cityName
+    ? getRegionalExperience({
+        name: cityName,
+        slug: cityName.toLowerCase().replace(/\s+/g, "-"),
+        state: "",
+        stateSlug: "",
+        tier: 2,
+      }).primaryPhone
+    : regionConfig.primaryPhone;
   const compliancePoints = [
     {
       icon: ShieldCheck,
@@ -135,10 +148,11 @@ export default function ComplianceTrustSection({ className = "", cityName }: Com
               Request Compliance Dossier
             </Link>
             <a
-              href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+              href={`tel:${legalPhone.replace(/[^+\d]/g, "")}`}
+              suppressHydrationWarning
               className="btn-secondary text-xs sm:text-sm px-5 py-3 font-bold"
             >
-              Call Legal Desk: {siteConfig.phone}
+              Call Legal Desk: {legalPhone}
             </a>
           </div>
         </div>

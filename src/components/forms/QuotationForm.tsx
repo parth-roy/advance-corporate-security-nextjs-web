@@ -172,7 +172,10 @@ export function EnterpriseQuotationForm() {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-  const { currentCity } = useCity();
+  const { currentCity, regionConfig } = useCity();
+  const primaryPhone = regionConfig.primaryPhone;
+  const waDigits = primaryPhone.replace(/\D/g, "");
+  const telHref = `tel:${primaryPhone.replace(/[^+\d]/g, "")}`;
   const lastAutoLocationRef = useRef<string>("");
 
   useEffect(() => {
@@ -459,8 +462,8 @@ export function EnterpriseQuotationForm() {
       setToast({
         type: "error",
         message: isTimeout
-          ? "Request timed out. Please check your connection or call +91 93399 88999."
-          : "Network error. Please call us directly at +91 93399 88999.",
+          ? `Request timed out. Please check your connection or call ${primaryPhone}.`
+          : `Network error. Please call us directly at ${primaryPhone}.`,
       });
     } finally {
       setIsSubmitting(false);
@@ -1091,7 +1094,7 @@ export function EnterpriseQuotationForm() {
             {/* CTAs */}
             <div className="space-y-2.5">
               <a
-                href={`https://wa.me/919339988999?text=${encodeURIComponent(
+                href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
                   `Hello ACS Team, I just submitted a quotation request for ${submittedLead.serviceType} on your website (Company: ${submittedLead.companyName}). Please connect with me at ${submittedLead.phone}.`
                 )}`}
                 target="_blank"
@@ -1102,10 +1105,10 @@ export function EnterpriseQuotationForm() {
               </a>
 
               <a
-                href="tel:+919339988999"
+                href={telHref}
                 className="w-full py-3 px-4 rounded-xl bg-navy hover:bg-navy-dark text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
               >
-                📞 Call Now: +91 93399 88999
+                📞 Call Now: {primaryPhone}
               </a>
 
               <button
@@ -1145,7 +1148,9 @@ export function FreeSiteAuditForm() {
   const phoneRef = useRef<HTMLInputElement>(null);
   const cityRef = useRef<HTMLInputElement>(null);
 
-  const { currentCity } = useCity();
+  const { currentCity, regionConfig } = useCity();
+  const auditPrimaryPhone = regionConfig.primaryPhone;
+  const auditWaDigits = auditPrimaryPhone.replace(/\D/g, "");
   const lastAutoCityRef = useRef<string>("");
 
   useEffect(() => {
@@ -1263,7 +1268,7 @@ export function FreeSiteAuditForm() {
       } else {
         setToast({
           type: "error",
-          message: data.message || "Could not submit your request. Please call +91 93399 88999.",
+          message: data.message || `Could not submit your request. Please call ${auditPrimaryPhone}.`,
         });
       }
     } catch (err: unknown) {
@@ -1271,8 +1276,8 @@ export function FreeSiteAuditForm() {
       setToast({
         type: "error",
         message: isTimeout
-          ? "Request timed out. Please call +91 93399 88999."
-          : "Network error. Please call us directly at +91 93399 88999.",
+          ? `Request timed out. Please call ${auditPrimaryPhone}.`
+          : `Network error. Please call us directly at ${auditPrimaryPhone}.`,
       });
     } finally {
       setIsSubmitting(false);
@@ -1292,7 +1297,7 @@ export function FreeSiteAuditForm() {
           Our security consultant will reach out within 24 hours to confirm your free on-site audit.
         </p>
         <a
-          href={`https://wa.me/919339988999?text=${encodeURIComponent("Hello ACS, I just requested a free security site audit from your website. Please confirm my appointment.")}`}
+          href={`https://wa.me/${auditWaDigits}?text=${encodeURIComponent("Hello ACS, I just requested a free security site audit from your website. Please confirm my appointment.")}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 py-2.5 px-5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors"

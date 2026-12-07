@@ -278,7 +278,9 @@ const MEGA_MENUS: Record<string, MegaMenuData> = {
 };
 
 export default function Header() {
-  const { currentCity, setIsCityModalOpen } = useCity();
+  const { currentCity, regionConfig, setIsCityModalOpen } = useCity();
+  const primaryPhone = regionConfig.primaryPhone;
+  const headerPhones = regionConfig.phones;
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpandedSection, setMobileExpandedSection] = useState<string | null>(null);
@@ -351,17 +353,39 @@ export default function Header() {
               <svg className="w-3.5 h-3.5 text-white/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <a href="tel:+919339988999" className="hover:text-sky-300 transition-colors font-medium hidden 2xl:inline">
-                +91 93399 88999
-              </a>
-              <span className="text-white/30 font-light hidden 2xl:inline">|</span>
-              <a href="tel:+917980147044" className="hover:text-sky-300 transition-colors font-medium hidden xl:inline">
-                +91 79801 47044
-              </a>
-              <span className="text-white/30 font-light hidden xl:inline">|</span>
-              <a href="tel:+919477006681" className="hover:text-sky-300 transition-colors font-medium">
-                +91 94770 06681
-              </a>
+              {headerPhones[0] && (
+                <a
+                  href={`tel:${headerPhones[0].replace(/[^+\d]/g, "")}`}
+                  suppressHydrationWarning
+                  className="hover:text-sky-300 transition-colors font-medium"
+                >
+                  {headerPhones[0]}
+                </a>
+              )}
+              {headerPhones[1] && (
+                <>
+                  <span className="text-white/30 font-light hidden xl:inline">|</span>
+                  <a
+                    href={`tel:${headerPhones[1].replace(/[^+\d]/g, "")}`}
+                    suppressHydrationWarning
+                    className="hover:text-sky-300 transition-colors font-medium hidden xl:inline"
+                  >
+                    {headerPhones[1]}
+                  </a>
+                </>
+              )}
+              {headerPhones[2] && (
+                <>
+                  <span className="text-white/30 font-light hidden 2xl:inline">|</span>
+                  <a
+                    href={`tel:${headerPhones[2].replace(/[^+\d]/g, "")}`}
+                    suppressHydrationWarning
+                    className="hover:text-sky-300 transition-colors font-medium hidden 2xl:inline"
+                  >
+                    {headerPhones[2]}
+                  </a>
+                </>
+              )}
             </div>
 
             <span className="text-white/30 font-light">|</span>
@@ -394,8 +418,8 @@ export default function Header() {
           {/* Right item: Command Hub, GeM Empanelment & Multi-State PSARA */}
           <div className="flex items-center shrink-0 ml-3 sm:ml-4">
             <span className="text-white/95 font-medium text-[11px] sm:text-xs">
-              <span className="hidden xl:inline">24x7 Command Center: +91 93399 88999 | GeM Empanelled | </span>
-              <span className="xl:hidden">Command Hub: +91 93399 88999 | </span>
+              <span suppressHydrationWarning className="hidden xl:inline">24x7 Command Center: {primaryPhone} | GeM Empanelled | </span>
+              <span suppressHydrationWarning className="xl:hidden">Command Hub: {primaryPhone} | </span>
               <span>Multi-State PSARA Licensed</span>
             </span>
           </div>
@@ -880,7 +904,7 @@ export default function Header() {
                 <span className="truncate">{siteConfig.email}</span>
               </a>
               <div className="space-y-1.5 pt-1">
-                {siteConfig.phones.map((p) => (
+                {headerPhones.map((p) => (
                   <a
                     key={p}
                     href={`tel:${p.replace(/[^+\d]/g, "")}`}

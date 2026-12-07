@@ -7,7 +7,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, getRegionalPhone } from "@/lib/config";
 import { ACS_SERVICES } from "@/lib/services";
 import { ACS_CITIES, getCityBySlug } from "@/lib/cities";
 import {
@@ -42,11 +42,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!cityData) return {};
   const { name: cityName, state: stateName } = cityData;
   const isDirectPsaraState = ["West Bengal", "Delhi", "Jharkhand"].includes(stateName);
+  const isKarnataka = cityData.stateSlug === "karnataka";
+  const localPhone = getRegionalPhone(cityData.stateSlug);
   const title = isDirectPsaraState
     ? `PSARA Form-V Licensed Security & Facility Management in ${cityName} | ACS`
     : `Enterprise Security & Facility Management Services in ${cityName} | ACS`;
   const description = isDirectPsaraState
     ? `Advance Corporate Security in ${cityName}, ${stateName} — Direct PSARA Form-V licensed security guards, corporate housekeeping, facility management & manpower. ISO 9001:2015 certified.`
+    : isKarnataka
+    ? `Advance Corporate Security in ${cityName}, ${stateName} — ISO 9001:2015 certified facility management, corporate housekeeping, KIADB manpower & compliant security deployment across ${cityName}. Direct Karnataka Helpline: ${localPhone}.`
     : `Advance Corporate Security in ${cityName}, ${stateName} — ISO 9001:2015 certified facility management, corporate housekeeping, and compliant partner-network security deployment across ${cityName}.`;
   const canonical = `${siteConfig.url}/location/${citySlug}`;
 
@@ -82,6 +86,7 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
   if (!cityData) notFound();
   const { name: cityName, state: stateName, stateSlug, tier = 2 } = cityData;
   const isDirectPsaraState = ["West Bengal", "Delhi", "Jharkhand"].includes(stateName);
+  const localPhone = getRegionalPhone(stateSlug);
 
   const faqs = generateCityHubFaqs(cityName, stateName);
   const wageFramework = getStateWageFramework(stateName);
@@ -144,8 +149,8 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
             <Link href={`/quote?city=${citySlug}`} className="btn-primary text-center">
               Request Procurement Quote in {cityName} →
             </Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary text-center">
-              📞 Speak to Local Team: {siteConfig.phone}
+            <a href={`tel:${localPhone.replace(/[^+\d]/g, "")}`} className="btn-secondary text-center">
+              📞 Speak to Local Team: {localPhone}
             </a>
           </div>
         </div>
@@ -455,13 +460,14 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
           <p className="text-gray-300 mb-6 max-w-lg mx-auto text-sm">Free site assessment. Customised proposal in 24–48 hours. 25+ years of trusted service.</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href={`/quote?city=${citySlug}`} className="btn-primary">Request Procurement Quote</Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary">📞 Speak to Local Team</a>
+            <a href={`tel:${localPhone.replace(/[^+\d]/g, "")}`} className="btn-secondary">📞 Speak to Local Team ({localPhone})</a>
             <Link href={`/location/state/${stateSlug}`} className="btn-secondary">More cities in {stateName}</Link>
           </div>
           <div className="mt-6 pt-5 border-t border-white/10 text-[11px] text-gray-300 flex flex-col sm:flex-row justify-center gap-2 sm:gap-6">
             {siteConfig.offices.map((office) => (
               <span key={office.id}>
                 <strong className="text-white">{office.shortLabel}:</strong> {office.fullAddress}
+                {office.phone ? ` (${office.phone})` : ""}
               </span>
             ))}
           </div>

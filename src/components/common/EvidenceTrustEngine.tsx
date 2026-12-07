@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { siteConfig } from "@/lib/config";
+import { useCity } from "@/context/CityContext";
+import { getRegionalExperience } from "@/lib/regionalExperience";
 
 interface EvidenceTrustEngineProps {
   cityName?: string;
@@ -18,6 +19,18 @@ export default function EvidenceTrustEngine({
   showTitle = true,
 }: EvidenceTrustEngineProps) {
   const [activeTab, setActiveTab] = useState<"authority" | "deployment" | "experience" | "compliance">("authority");
+  const { regionConfig } = useCity();
+  const locationExperience =
+    cityName || stateName
+      ? getRegionalExperience({
+          name: cityName || stateName || "",
+          state: stateName || "",
+          slug: (cityName || "").toLowerCase().replace(/\s+/g, "-"),
+          stateSlug: (stateName || "").toLowerCase().replace(/\s+/g, "-"),
+          tier: 2,
+        })
+      : null;
+  const resolvedPhone = locationExperience ? locationExperience.primaryPhone : regionConfig.primaryPhone;
 
   const locationContext = cityName && stateName ? `${cityName}, ${stateName}` : cityName || stateName || "Pan-India";
   const stateContext = stateName || "State Government";
@@ -505,8 +518,8 @@ export default function EvidenceTrustEngine({
             <Link href="/contact" className="btn-primary text-xs py-2.5 px-4">
               Request Audit Dossier
             </Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary text-xs py-2.5 px-4">
-              Call Compliance Desk
+            <a href={`tel:${resolvedPhone.replace(/[^+\d]/g, "")}`} suppressHydrationWarning className="btn-secondary text-xs py-2.5 px-4">
+              Call Compliance Desk: {resolvedPhone}
             </a>
           </div>
         </div>

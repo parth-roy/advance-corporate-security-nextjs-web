@@ -51,6 +51,8 @@ export interface RegionalExperienceConfig {
   regionLabel: string;
   commandDeskTitle: string;
   primaryOfficeId: "west-bengal-hq" | "karnataka-bengaluru";
+  primaryPhone: string;
+  phones: string[];
   psaraStatusBadge: string;
   psaraNote: string;
   mobilizationSla: string;
@@ -141,7 +143,22 @@ export function resolveRegionId(city: Pick<ACSCity, "slug" | "stateSlug">): Regi
   const slug = (city.slug || "").toLowerCase();
   const stateSlug = (city.stateSlug || "").toLowerCase();
 
-  if (stateSlug === "karnataka" || ["bengaluru", "peenya", "hoskote", "bidadi", "bommasandra", "whitefield", "mysuru", "mangaluru", "hubli", "hubballi", "belgaum", "belagavi", "ballari", "tumakuru"].includes(slug)) {
+  if (
+    stateSlug === "karnataka" ||
+    [
+      "bengaluru", "bangalore", "peenya", "hoskote", "bidadi", "bommasandra", "whitefield",
+      "electronic-city", "jigani", "devanahalli", "dobbaspet", "yelahanka", "narasapura",
+      "vemgal", "malur", "harohalli", "nelamangala", "doddaballapur", "vasanthanarasapura",
+      "mysuru", "mysore", "nanjangud", "hebbal-mysore", "mangaluru", "mangalore", "baikampady",
+      "hubli", "hubballi", "hubli-and-dharwad", "dharwad", "belgaum", "belagavi", "ballari",
+      "bellary", "tumakuru", "tumkur", "udupi", "kolar", "mandya", "hassan", "raichur",
+      "bidar", "chitradurga", "davangere", "shivamogga", "shimoga", "hospet", "bijapur",
+      "kalaburagi", "gulbarga", "koppal", "yadgir", "karwar", "chamarajanagar",
+      "chikkaballapur", "kodagu", "bagalkot", "gangawati", "ranibennur", "bhadravati",
+      "robertson-pet", "gadag-and-betigeri", "kgf", "koramangala", "indiranagar",
+      "jayanagar", "hsr-layout", "marathahalli", "bellandur",
+    ].includes(slug)
+  ) {
     return "karnataka";
   }
   if (
@@ -164,7 +181,9 @@ export function resolveRegionId(city: Pick<ACSCity, "slug" | "stateSlug">): Regi
   return "pan-india";
 }
 
-export function getRegionalExperience(city: ACSCity): RegionalExperienceConfig {
+type RegionalExperienceBase = Omit<RegionalExperienceConfig, "primaryPhone" | "phones">;
+
+function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
   const regionId = resolveRegionId(city);
   const cityName = city.name || "Kolkata";
   const citySlug = city.slug || "kolkata";
@@ -779,6 +798,18 @@ export function getRegionalExperience(city: ACSCity): RegionalExperienceConfig {
         regionalLabourOffice: `${stateName} Labour Commissionerate & Central Sphere (CLC) Desk`,
       };
   }
+}
+
+export function getRegionalExperience(city: ACSCity): RegionalExperienceConfig {
+  const base = getRegionalExperienceBase(city);
+  const isKA = base.regionId === "karnataka";
+  return {
+    ...base,
+    primaryPhone: isKA ? "+91 93314 88999" : "+91 93399 88999",
+    phones: isKA
+      ? ["+91 93314 88999", "+91 93399 88999", "+91 79801 47044", "+91 94770 06681"]
+      : ["+91 93399 88999", "+91 79801 47044", "+91 94770 06681"],
+  };
 }
 
 /** Build a valid service×city URL when city is active, falling back safely */

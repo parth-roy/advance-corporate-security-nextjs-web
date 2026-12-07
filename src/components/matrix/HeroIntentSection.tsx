@@ -10,6 +10,8 @@ interface HeroIntentSectionProps {
   cityName: string;
   citySlug: string;
   districtName: string;
+  stateName?: string;
+  primaryPhone?: string;
   industryName: string;
   industrySlug: string;
   wageZone: 'A' | 'B';
@@ -26,6 +28,8 @@ export default function HeroIntentSection({
   cityName,
   citySlug,
   districtName,
+  stateName = 'West Bengal',
+  primaryPhone = '+91 93399 88999',
   industryName,
   industrySlug,
   wageZone,
@@ -106,10 +110,10 @@ export default function HeroIntentSection({
             {intent.primaryCtaText} &rarr;
           </Link>
           <a
-            href="tel:+919339988999"
+            href={`tel:${primaryPhone.replace(/[^+\d]/g, '')}`}
             className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-sm sm:text-base font-medium text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-600 transition-all duration-200"
           >
-            📞 +91 93399 88999 (24×7 Rapid Response)
+            📞 {primaryPhone} (24×7 Rapid Response)
           </a>
         </div>
 
@@ -119,7 +123,7 @@ export default function HeroIntentSection({
             <span className="text-amber-400 text-lg">✓</span>
             <div>
               <p className="font-semibold text-white">PSARA Licensed</p>
-              <p className="text-slate-400 text-xs">West Bengal Controlling Authority</p>
+              <p className="text-slate-400 text-xs">{stateName} Controlling Authority</p>
             </div>
           </div>
           <div className="flex items-center gap-2">

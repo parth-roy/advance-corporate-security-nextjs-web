@@ -43,7 +43,8 @@ export default function AuditRequestForm() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const { currentCity } = useCity();
+  const { currentCity, regionConfig } = useCity();
+  const primaryPhone = regionConfig.primaryPhone;
   const lastAutoCityRef = useRef<string>("");
 
   useEffect(() => {
@@ -95,7 +96,7 @@ Audit Scope: ${formData.auditScope}`,
 
       setIsSuccess(true);
     } catch (err: any) {
-      setErrorMessage(err.message || "Failed to submit request. Please try calling +91 93399 88999.");
+      setErrorMessage(err.message || `Failed to submit request. Please try calling ${primaryPhone}.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -115,7 +116,7 @@ Audit Scope: ${formData.auditScope}`,
         </p>
         <div className="bg-white p-4 rounded-xl border border-emerald-200 text-xs text-left space-y-2 mb-6">
           <p className="font-bold text-navy">Next Steps:</p>
-          <p className="text-slate-600">1. Verification call from our Corporate HQ (+91 93399 88999).</p>
+          <p className="text-slate-600">1. Verification call from our Desk ({primaryPhone}).</p>
           <p className="text-slate-600">2. Deployment of Area Manager for physical site survey &amp; gate access inspection.</p>
           <p className="text-slate-600">3. Delivery of confidential Statutory Risk &amp; Security Scorecard within 48 hours.</p>
         </div>

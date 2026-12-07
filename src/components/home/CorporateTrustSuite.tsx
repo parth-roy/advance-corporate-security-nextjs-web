@@ -534,13 +534,17 @@ export default function CorporateTrustSuite() {
               {/* Direct Phone Numbers */}
               <div className="flex items-center gap-2 text-xs font-semibold text-white/90 mt-2.5">
                 <Phone className="w-3.5 h-3.5 text-white/80 shrink-0" />
-                <a href="tel:+919339988999" className="hover:text-sky-300 transition-colors">
-                  +91 93399 88999
+                <a href={`tel:${regionConfig.primaryPhone.replace(/[^+\d]/g, "")}`} suppressHydrationWarning className="hover:text-sky-300 transition-colors">
+                  {regionConfig.primaryPhone}
                 </a>
-                <span className="text-white/40">|</span>
-                <a href="tel:+917980147044" className="hover:text-sky-300 transition-colors">
-                  +91 79801 47044
-                </a>
+                {regionConfig.phones[1] && (
+                  <>
+                    <span className="text-white/40">|</span>
+                    <a href={`tel:${regionConfig.phones[1].replace(/[^+\d]/g, "")}`} suppressHydrationWarning className="hover:text-sky-300 transition-colors">
+                      {regionConfig.phones[1]}
+                    </a>
+                  </>
+                )}
               </div>
             </div>
           </div>

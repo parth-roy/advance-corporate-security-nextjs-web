@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { siteConfig } from "@/lib/config";
+import { useCity } from "@/context/CityContext";
 
 const DEPARTMENTS = [
   "Security Guard (Unarmed)",
@@ -17,6 +18,8 @@ const DEPARTMENTS = [
 ];
 
 export default function CareersForm() {
+  const { regionConfig } = useCity();
+  const waDigits = regionConfig.primaryPhone.replace(/\D/g, "");
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -83,7 +86,7 @@ export default function CareersForm() {
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href={`https://wa.me/919339988999?text=${whatsappMessage}`}
+              href={`https://wa.me/${waDigits}?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-colors flex items-center gap-2"
@@ -243,7 +246,7 @@ export default function CareersForm() {
             <span className="text-xs text-gray-400">or</span>
 
             <a
-              href={`https://wa.me/919339988999?text=${whatsappMessage}`}
+              href={`https://wa.me/${waDigits}?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-xl transition-colors shadow-xs"

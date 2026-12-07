@@ -20,7 +20,7 @@ import {
   Navigation,
   Compass,
 } from "lucide-react";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, getRegionalPhone, getRegionalPhoneDisplay } from "@/lib/config";
 import {
   getAllIndustrialParks,
   getIndustrialParkBySlug,
@@ -89,6 +89,9 @@ export default async function IndustrialParkDetailPage({ params }: PageProps) {
     { name: park.name, url: `${siteConfig.url}/industrial-parks/${slug}` },
   ];
 
+  const parkPhone = getRegionalPhone(park.location);
+  const parkPhoneDisplay = getRegionalPhoneDisplay(park.location);
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "SecurityService",
@@ -98,7 +101,7 @@ export default async function IndustrialParkDetailPage({ params }: PageProps) {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      telephone: siteConfig.phone,
+      telephone: parkPhone,
     },
     areaServed: {
       "@type": "Place",
@@ -482,7 +485,9 @@ export default async function IndustrialParkDetailPage({ params }: PageProps) {
                 <div className="space-y-4 mb-6 text-xs">
                   <div className="flex items-center gap-3 text-slate-300">
                     <Phone className="w-4 h-4 text-sky shrink-0" />
-                    <span>{siteConfig.phoneDisplay}</span>
+                    <a href={`tel:${parkPhone.replace(/[^+\d]/g, "")}`} className="hover:text-sky transition-colors">
+                      {parkPhoneDisplay}
+                    </a>
                   </div>
                   <div className="flex items-center gap-3 text-slate-300">
                     <Clock className="w-4 h-4 text-amber-300 shrink-0" />

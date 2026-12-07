@@ -5,6 +5,7 @@ import { buildBreadcrumbSchema, serializeJsonLd } from "@/lib/schema";
 import CityMap from "@/components/common/CityMap";
 import ContactForm from "@/components/contact/ContactForm";
 import BrochureDownloadButton from "@/components/contact/BrochureDownloadButton";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 
 export const metadata: Metadata = {
   title: "Contact Us — Get a Free Quote for Security & Facility Management",
@@ -117,6 +118,14 @@ export default function ContactPage() {
                         </a>
                         <span className="text-gray-300">•</span>
                         <span className="text-gray-500 font-medium">{office.serviceCoverage}</span>
+                        {office.phone && (
+                          <>
+                            <span className="text-gray-300">•</span>
+                            <a href={`tel:${office.phone.replace(/[^+\d]/g, "")}`} className="text-sky-700 font-bold hover:text-navy transition-colors">
+                              Direct Desk: {office.phone}
+                            </a>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -130,19 +139,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-roboto font-bold text-navy text-sm mb-1.5">Phone Numbers</h3>
-                    <div className="space-y-1">
-                      {siteConfig.phones.map((p) => (
-                        <div key={p}>
-                          <a
-                            href={`tel:${p.replace(/[^+\d]/g, "")}`}
-                            className="text-gray-600 text-sm hover:text-gold transition-colors font-medium"
-                            aria-label={`Call ${p}`}
-                          >
-                            {p}
-                          </a>
-                        </div>
-                      ))}
-                    </div>
+                    <RegionalPhoneLink
+                      variant="list"
+                      className="text-gray-600 text-sm hover:text-gold transition-colors font-medium"
+                    />
                     <p className="text-gray-500 text-xs mt-2">Available 24×7 for Security & Facility Support</p>
                   </div>
                 </div>

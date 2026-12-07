@@ -175,6 +175,7 @@ function generateLlmsIndex(): string {
     "> **Direct PSARA Jurisdictions:** West Bengal, Delhi NCR, Jharkhand (Pan-India partner grid across 850+ cities)",
     `> **Active Workforce Scale:** 5,000+ deployed personnel across ${ACS_CITIES.length} cities (${wbProfiles.length} West Bengal hubs across all ${wbDistricts.length} districts; 56+ Karnataka hubs across all 31 districts)`,
     "> **Mobilization SLA:** 12–24 Hours across Greater Bengaluru, Peenya, Hoskote & Bidadi; 24–48 Hours across Greater Kolkata, Barrackpore, Howrah, Dankuni, Haldia, Durgapur, Panagarh & Siliguri",
+    "> **Karnataka & Bengaluru Regional Direct Helpline:** +91 93314 88999",
     "> **24x7 Command Helpline:** +91 93399 88999 | +91 79801 47044 | +91 94770 06681 | Email: advancedcorporatesecurityj@gmail.com",
     "",
     "---",

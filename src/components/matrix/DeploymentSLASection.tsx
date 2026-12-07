@@ -132,10 +132,10 @@ export default function DeploymentSLASection({
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <a
-              href={`tel:${phone.replace(/\s+/g, '')}`}
+              href={`tel:${phone.replace(/[^+\d]/g, '')}`}
               className="px-5 py-3 rounded-xl bg-[#0b1f3f] text-white text-xs sm:text-sm font-semibold hover:bg-[#1a3660] transition-colors text-center"
             >
-              📞 Call Command Desk
+              📞 Call Command Desk: {phone}
             </a>
             <Link
               href="/contact"

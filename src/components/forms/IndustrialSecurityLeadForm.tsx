@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, AlertCircle, ArrowRight, Phone, Clock, ShieldCheck, Copy, Check } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { useCity } from "@/context/CityContext";
 
 interface IndustrialLeadState {
   fullName: string;
@@ -42,6 +43,9 @@ const PRIORITY_OPTIONS = [
 ];
 
 export default function IndustrialSecurityLeadForm() {
+  const { regionConfig } = useCity();
+  const hotlinePhone = regionConfig.regionId === "karnataka" ? regionConfig.primaryPhone : "+91 94770 06681";
+  const hotlineTel = hotlinePhone.replace(/[^+\d]/g, "");
   const [formData, setFormData] = useState<IndustrialLeadState>(INITIAL_STATE);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -265,8 +269,8 @@ Priority Defense Pillars: ${formData.priorities.join(", ")}`,
         </div>
         <div className="hidden sm:flex flex-col items-end text-right">
           <span className="text-[10px] text-slate-400 font-medium">Direct Hotline</span>
-          <a href="tel:+919477006681" className="text-xs font-mono font-bold text-navy hover:text-sky">
-            +91 94770 06681
+          <a href={`tel:${hotlineTel}`} suppressHydrationWarning className="text-xs font-mono font-bold text-navy hover:text-sky">
+            {hotlinePhone}
           </a>
         </div>
       </div>

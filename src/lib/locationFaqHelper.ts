@@ -202,7 +202,11 @@ export function generateCityHubFaqs(cityName: string, stateName: string): FAQ[] 
     },
     {
       question: `How can commercial enterprises and procurement committees in ${cityName} request an on-site survey and quotation?`,
-      answer: `Enterprise procurement officers in ${cityName} can request a comprehensive on-site survey and transparent B2B cost matrix by calling our 24×7 helpdesk at +91 93399 88999 / +91 79801 47044 or emailing advancedcorporatesecurityj@gmail.com. ACS delivers itemized commercial proposals within 24–48 hours, complete with state minimum wage reconciliations, statutory compliance dossiers, and client reference letters.`
+      answer: `Enterprise procurement officers in ${cityName} can request a comprehensive on-site survey and transparent B2B cost matrix by calling our ${
+        stateName.toLowerCase().includes("karnataka")
+          ? "Karnataka & Bengaluru direct operations helpline at +91 93314 88999 (or National Command Desk +91 93399 88999)"
+          : "24×7 helpdesk at +91 93399 88999 / +91 79801 47044"
+      } or emailing advancedcorporatesecurityj@gmail.com. ACS delivers itemized commercial proposals within 24–48 hours, complete with state minimum wage reconciliations, statutory compliance dossiers, and client reference letters.`
     },
   ];
 }
@@ -391,7 +395,9 @@ export function getCityRiskAssessment(cityName: string, stateName: string, tier:
     mobilizationSla: "24–48 Hours for full guard detachment mobilization",
     supervisoryResponseTime,
     relieverPoolBuffer: "10–15% Dedicated Reliever Reserve ensuring zero post vacancy",
-    controlRoomSupport: "24×7 Pan-India Control Room (+91 93399 88999 / +91 79801 47044)"
+    controlRoomSupport: stateName.toLowerCase().includes("karnataka")
+      ? "Karnataka Regional Operations Desk (+91 93314 88999) & 24×7 Control Room (+91 93399 88999)"
+      : "24×7 Pan-India Control Room (+91 93399 88999 / +91 79801 47044)"
   };
 }
 

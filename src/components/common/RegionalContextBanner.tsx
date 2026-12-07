@@ -112,6 +112,12 @@ export default function RegionalContextBanner({
               <span suppressHydrationWarning>{primaryCtaLabel}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
+            <a
+              href={`tel:${regionConfig.primaryPhone.replace(/[^+\d]/g, "")}`}
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-navy border border-slate-300 font-bold text-xs transition-colors"
+            >
+              <span suppressHydrationWarning>{regionConfig.primaryPhone}</span>
+            </a>
             <Link
               href={`/location/${currentCity.slug}`}
               className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-navy border border-slate-300 font-semibold text-xs transition-colors"

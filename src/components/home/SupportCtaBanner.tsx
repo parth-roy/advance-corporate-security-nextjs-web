@@ -11,8 +11,12 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import { useCity } from "@/context/CityContext";
 
 export default function SupportCtaBanner() {
+  const { regionConfig } = useCity();
+  const primaryPhone = regionConfig.primaryPhone;
+  const secondaryPhone = regionConfig.phones[1] || "+91 79801 47044";
   return (
     <section
       className="relative bg-[#012154] text-white py-12 sm:py-16 overflow-hidden"
@@ -68,17 +72,19 @@ export default function SupportCtaBanner() {
             <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold text-white/90 mt-3.5">
               <Phone className="w-3.5 h-3.5 text-white/80 shrink-0" />
               <a
-                href="tel:+919339988999"
+                href={`tel:${primaryPhone.replace(/[^+\d]/g, "")}`}
+                suppressHydrationWarning
                 className="hover:text-sky-300 transition-colors"
               >
-                +91 93399 88999
+                {primaryPhone}
               </a>
               <span className="text-white/40">|</span>
               <a
-                href="tel:+917980147044"
+                href={`tel:${secondaryPhone.replace(/[^+\d]/g, "")}`}
+                suppressHydrationWarning
                 className="hover:text-sky-300 transition-colors"
               >
-                +91 79801 47044
+                {secondaryPhone}
               </a>
             </div>
           </div>

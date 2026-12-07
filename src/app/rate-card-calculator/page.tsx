@@ -11,6 +11,7 @@ import { siteConfig } from "@/lib/config";
 import RateCardCalculator from "@/components/calculator/RateCardCalculator";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import { ShieldCheck, FileCheck, CheckCircle2, Phone, Mail, Award } from "lucide-react";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 
 export const metadata: Metadata = {
   title: "B2B Security Guard & Facility Rate Card Calculator (2026) | ACS Statutory Pricing",
@@ -222,12 +223,11 @@ export default function RateCardCalculatorPage() {
               >
                 Request Free Compliance &amp; Site Audit
               </Link>
-              <Link
-                href="/contact"
+              <RegionalPhoneLink
+                prefix="Speak with Tender Desk ("
+                suffix=")"
                 className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition"
-              >
-                Speak with Tender Desk (+91 93399 88999)
-              </Link>
+              />
             </div>
           </div>
         </div>

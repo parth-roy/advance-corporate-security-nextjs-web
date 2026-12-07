@@ -110,6 +110,11 @@ function formatShortTitle(trade: ItiTrade, cityLabel: string): string {
 
 function formatMetaDescription(trade: ItiTrade, loc: ItiLocationNode): string {
   const primaryZone = loc.industrialZones[0] || loc.state;
+  if (loc.stateSlug === "karnataka") {
+    const kaRaw = `Hire NCVT/SCVT certified ${trade.shortName} manpower in ${loc.cityDisplay} (${primaryZone}). 100% EPF/CLRA compliant. Call +91 93314 88999.`;
+    if (kaRaw.length <= 160) return kaRaw;
+    return `Hire ${trade.shortName} ITI manpower in ${loc.cityDisplay}, Karnataka. EPF/CLRA compliant B2B staffing. Call +91 93314 88999.`;
+  }
   const raw = `Hire NCVT/SCVT certified ${trade.name} technicians in ${loc.cityDisplay} & ${primaryZone}. 100% EPF/ESIC/CLRA compliant contract staffing by ACS. Get quote.`;
   if (raw.length <= 160) return raw;
   return `Hire NCVT/SCVT ${trade.shortName} manpower in ${loc.cityDisplay} (${primaryZone}). 100% EPF/ESIC/CLRA compliant B2B staffing by ACS. Request quote.`;

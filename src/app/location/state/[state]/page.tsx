@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, getRegionalPhone } from "@/lib/config";
 import { ACS_CITIES } from "@/lib/cities";
 import { ACS_SERVICES } from "@/lib/services";
 import { getAllCorridors } from "@/lib/corridors";
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (stateSlug === "karnataka") {
     return {
       title: "B2B Blue-Collar Manpower & Industrial Staffing Agency in Karnataka | Advance Corporate Security",
-      description: "Hire 5 to 500+ verified factory helpers, warehouse hamali labour, HT/LT electricians, machine operators, and PSARA security across all 31 Karnataka districts. 100% CLRA, EPF, ESIC & KAE 411 compliant.",
+      description: "Hire 5 to 500+ verified factory helpers, warehouse hamali labour, HT/LT electricians, machine operators, and PSARA security across all 31 Karnataka districts. 100% CLRA, EPF, ESIC & KAE 411 compliant. Direct Karnataka Helpline: +91 93314 88999.",
       keywords: [
         "manpower supply Karnataka",
         "labour contractor Bengaluru",
@@ -356,6 +356,14 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
                       <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
                         {office.fullAddress}
                       </p>
+                      {office.phone && (
+                        <p className="mt-1.5 text-xs font-bold text-navy">
+                          Direct Desk:{" "}
+                          <a href={`tel:${office.phone.replace(/[^+\d]/g, "")}`} className="text-sky-700 hover:underline">
+                            {office.phone}
+                          </a>
+                        </p>
+                      )}
                       <a
                         href={office.mapsUrl}
                         target="_blank"
@@ -493,7 +501,7 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
           <p className="text-gray-300 mb-6 text-sm max-w-lg mx-auto">PSARA licensed · ISO 9001:2015 · 25+ years · Full statutory compliance · 24-72 hour deployment</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/contact" className="btn-primary">Get Free Consultation</Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary">📞 {siteConfig.phone}</a>
+            <a href={`tel:${getRegionalPhone(stateSlug).replace(/[^+\d]/g, "")}`} className="btn-secondary">📞 {getRegionalPhone(stateSlug)}</a>
           </div>
         </div>
       </section>

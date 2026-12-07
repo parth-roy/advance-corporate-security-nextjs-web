@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Karnataka Minimum Wage Calculator 2026 | ACS Procurement",
   description:
-    "Official Karnataka Consolidated Notification No. KAE 411 LWA 2023 minimum wage guidelines for security, aerospace, IT parks, and KIADB industrial workforce. Calculate EPF, ESIC, and KLWF statutory burdens.",
+    "Official Karnataka Consolidated Notification No. KAE 411 LWA 2023 minimum wage guidelines for security, aerospace, IT parks, and KIADB industrial workforce. Calculate EPF, ESIC, and KLWF statutory burdens. Direct Karnataka Procurement Helpline: +91 93314 88999.",
   alternates: {
     canonical: `${siteConfig.url}/procurement/security-minimum-wages-karnataka`,
   },
@@ -174,9 +174,9 @@ export default function KarnatakaMinimumWagePage() {
               <Link href="/quote" className="btn-primary text-base px-8 py-3.5">
                 Generate Instant Commercial Quote
               </Link>
-              <Link href="/contact" className="btn-secondary text-base px-8 py-3.5">
-                Speak to Karnataka Procurement Specialist
-              </Link>
+              <a href="tel:+919331488999" className="btn-secondary text-base px-8 py-3.5">
+                📞 Call Karnataka Desk: +91 93314 88999
+              </a>
             </div>
           </div>
         </div>
