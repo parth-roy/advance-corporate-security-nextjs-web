@@ -38,6 +38,8 @@ export default function robots(): MetadataRoute.Robots {
       `${siteConfig.url}/sitemap-manpower-combos.xml`,
       `${siteConfig.url}/sitemap-manpower-combos-mh.xml`,
       `${siteConfig.url}/sitemap-manpower-combos-ka.xml`,
+      `${siteConfig.url}/sitemap-ka-matrix.xml`,
+      `${siteConfig.url}/sitemap-mh-matrix.xml`,
       `${siteConfig.url}/sitemap-corridors.xml`,
       `${siteConfig.url}/sitemap-industrial-parks.xml`,
       `${siteConfig.url}/sitemap-wb-matrix-security.xml`,

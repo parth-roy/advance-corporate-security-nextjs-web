@@ -30,6 +30,7 @@ import { isKACityIndexable } from "@/lib/ka-content-quality";
 import CityMap from "@/components/common/CityMap";
 import ClientMarquee from "@/components/common/ClientMarquee";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
+import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 
 interface Params {
   slug: string;
@@ -40,8 +41,9 @@ const HIGH_PRIORITY_HUBS = [
   "kolkata", "dankuni", "howrah", "barrackpore", "durgapur",
   "asansol", "haldia", "siliguri", "delhi", "noida",
   "gurgaon", "ranchi", "jamshedpur", "bhubaneswar", "guwahati",
-  "patna", "mumbai", "bengaluru", "hyderabad", "chennai",
-  "pune", "ahmedabad", "jaipur", "lucknow", "chandigarh",
+  "patna", "mumbai", "pune", "chakan", "bhiwandi", "taloja", "navi-mumbai", "thane", "nagpur", "nashik",
+  "bengaluru", "peenya", "bidadi", "hoskote", "whitefield", "electronic-city", "bommasandra", "tumkur", "mysore",
+  "hyderabad", "chennai", "ahmedabad", "jaipur", "lucknow", "chandigarh",
 ];
 
 export async function generateStaticParams(): Promise<Params[]> {
@@ -265,7 +267,9 @@ export default async function ServiceCityPage({
 
   const h1 = service.h1Template
     ? service.h1Template.replace(/\[City\]/g, cityName)
-    : `Top PSARA-Licensed ${service.name} in ${cityName}`;
+    : service.category === "security"
+      ? `PSARA-Licensed ${service.name} in ${cityName}`
+      : `CLRA & EPF-Compliant ${service.name} in ${cityName}`;
 
   const h2 = service.h2Template
     ? service.h2Template.replace(/\[City\]/g, cityName)
@@ -379,6 +383,15 @@ export default async function ServiceCityPage({
       ? "semiSkilled"
       : "unskilled";
 
+  const indicativeFloor =
+    isKarnataka && kaWageZone
+      ? `KA Zone ${kaWageZone} Statutory Floor: ₹${getKAMonthlyWage(kaWageZone, skillTierForService).toLocaleString("en-IN")}/mo+`
+      : isMaharashtra && mhWageZone
+      ? `MH Zone ${mhWageZone} Statutory Floor: ₹${getMHMonthlyWage(mhWageZone, skillTierForService, "shopsAndCommercial").toLocaleString("en-IN")}/mo+`
+      : isWestBengal && wbWageZone
+      ? `WB Zone ${wbWageZone} Statutory Floor: ₹${getWBMonthlyWage(wbWageZone, skillTierForService).toLocaleString("en-IN")}/mo+`
+      : `100% ${state} Gazette Minimum Wage Compliant`;
+
   const blueCollarSchema = isBlueCollarTrade
     ? buildBlueCollarServiceSchema({
         serviceName: service.name,
@@ -453,7 +466,7 @@ export default async function ServiceCityPage({
             {h2}
           </h2>
 
-          <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-8">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-6">
             <Link href={`/quote?service=${slug}&city=${citySlug}`} className="btn-primary text-xs sm:text-sm px-6 py-3 text-center justify-center">
               Get Quotation in {cityName}
               <svg className="w-4 h-4 ml-1 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
@@ -462,6 +475,15 @@ export default async function ServiceCityPage({
               📞 {getRegionalPhone(cityObj.stateSlug)}
             </a>
           </div>
+
+          <QuickCallbackStrip
+            defaultService={service.name}
+            defaultCity={cityName}
+            defaultState={state}
+            rateFloorBadge={indicativeFloor}
+            variant="dark"
+            className="mb-8"
+          />
 
           {/* Local Service Visual Showcase (Responsive aspect ratio, zero clipping) */}
           <div className="my-8 relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-slate-900 group">
@@ -521,12 +543,19 @@ export default async function ServiceCityPage({
             </div>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
               {[
-                { label: "PSARA License", value: "Verified Govt. Permit" },
+                service.category === "security"
+                  ? {
+                      label: "PSARA Compliance",
+                      value: ["West Bengal", "Delhi", "Jharkhand"].includes(state)
+                        ? "Direct Form-V Permit"
+                        : "State-Compliant Framework",
+                    }
+                  : { label: "Contract Model", value: "Direct ACS Payroll & CLRA" },
                 { label: "Quality Standards", value: "ISO 9001:2015" },
                 { label: "Mobilization Time", value: "24–72 Hours" },
                 { label: "Statutory Law", value: "100% PF & ESIC Compliant" },
                 { label: "Operations Support", value: "24×7 Control Room" },
-                { label: "Industry Track", value: "25+ Years Experience" },
+                { label: "Base Rate Benchmark", value: indicativeFloor.split(":")[1]?.trim() || "Gazette Compliant" },
               ].map((f) => (
                 <div key={f.label} className="bg-white rounded-lg p-3 border border-sky-100 shadow-xs">
                   <div className="font-roboto font-black text-navy text-sm">{f.value}</div>

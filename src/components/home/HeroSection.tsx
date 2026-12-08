@@ -195,14 +195,14 @@ export default function HeroSection() {
             >
               <span className="text-[#0d2458]">100% Statutory Compliant</span>
               <br />
-              <span className="text-[#0d2458]">Security, Facility &amp; Industrial</span>
+              <span className="text-[#0d2458]">Blue-Collar, IFM, ITI &amp;</span>
               <br />
-              <span className="text-[#da1e25]">Manpower for {currentCity.name}.</span>
+              <span className="text-[#da1e25]">Security Staff in {currentCity.name}.</span>
             </h1>
 
             {/* Description: Dynamically tailored to active city & region */}
             <p suppressHydrationWarning className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-6 max-w-[515px]">
-              {regionConfig.heroLocationSummary} GeM-empanelled &amp; ISO 9001:2015 certified with 5,000+ trained personnel nationwide.
+              {regionConfig.heroLocationSummary} Deploying 5 to 500+ factory helpers, warehouse hamali, Soft IFM crews, ITI technicians &amp; guards across WB, Karnataka, Maharashtra &amp; Pan-India.
             </p>
 
             {/* CTA Buttons */}
@@ -212,7 +212,7 @@ export default function HeroSection() {
                 href={`/quote?city=${currentCity.slug}`}
                 className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#da1e25] hover:bg-[#c4161d] text-white font-bold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer"
               >
-                <span suppressHydrationWarning>Get Quote in {currentCity.name}</span>
+                <span suppressHydrationWarning>Get Instant Rates ({currentCity.name})</span>
                 <span className="text-sm font-bold leading-none transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
 
                 {/* Speech Bubble / Comment Box Tail Pointer */}
@@ -226,9 +226,9 @@ export default function HeroSection() {
                 </svg>
               </Link>
 
-              {/* Secondary Compliance Dossier Button in Royal Blue */}
+              {/* Secondary Consultation Button in Royal Blue */}
               <Link
-                href="/compliance"
+                href="/contact"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border-2 border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white font-bold text-sm transition-all cursor-pointer bg-white shadow-xs"
               >
                 <svg
@@ -241,9 +241,9 @@ export default function HeroSection() {
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                 </svg>
-                <span>Download Statutory Compliance Dossier</span>
+                <span>Talk to Operations Desk</span>
               </Link>
             </div>
 

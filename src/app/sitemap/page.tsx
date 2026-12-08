@@ -1297,10 +1297,70 @@ export default function HtmlSitemapPage() {
                   sitemap-west-bengal.xml
                 </Link>
                 <Link
+                  href="/sitemap-karnataka.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-karnataka.xml
+                </Link>
+                <Link
+                  href="/sitemap-maharashtra.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-maharashtra.xml
+                </Link>
+                <Link
                   href="/sitemap-manpower-combos.xml"
                   className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
                 >
                   sitemap-manpower-combos.xml
+                </Link>
+                <Link
+                  href="/sitemap-manpower-combos-ka.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-manpower-combos-ka.xml
+                </Link>
+                <Link
+                  href="/sitemap-manpower-combos-mh.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-manpower-combos-mh.xml
+                </Link>
+                <Link
+                  href="/sitemap-ka-matrix.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-ka-matrix.xml
+                </Link>
+                <Link
+                  href="/sitemap-mh-matrix.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-mh-matrix.xml
+                </Link>
+                <Link
+                  href="/sitemap-iti-pillars.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-iti-pillars.xml
+                </Link>
+                <Link
+                  href="/sitemap-iti-ka.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-iti-ka.xml
+                </Link>
+                <Link
+                  href="/sitemap-iti-mh.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-iti-mh.xml
+                </Link>
+                <Link
+                  href="/sitemap-iti-wb.xml"
+                  className="px-2.5 py-1 rounded bg-white border border-slate-200 hover:border-sky-400 text-sky-700 hover:text-sky-800 transition-colors"
+                >
+                  sitemap-iti-wb.xml
                 </Link>
                 <Link
                   href="/sitemap-manpower.xml"

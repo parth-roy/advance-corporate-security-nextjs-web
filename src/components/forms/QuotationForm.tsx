@@ -218,26 +218,20 @@ export function EnterpriseQuotationForm() {
         if (!value) return "Please select the service type you require";
         return undefined;
       case "siteType":
-        if (!value) return "Please select the site archetype / facility type";
         return undefined;
       case "numberOfPosts":
-        if (!value) return "Please select the number of guard posts required";
         return undefined;
       case "shiftCoverage":
-        if (!value) return "Please specify the shift coverage / hours";
         return undefined;
       case "manpowerCount":
-        if (!value) return "Please specify the manpower count or range";
         return undefined;
       case "startDate":
-        if (!value) return "Please select your target mobilization date";
         return undefined;
       case "contactName":
         if (!value.trim()) return "Contact person name is required";
         if (value.trim().length < 2) return "Name must be at least 2 characters";
         return undefined;
       case "designation":
-        if (!value.trim()) return "Please enter your role or designation";
         return undefined;
       case "phone": {
         if (!value.trim()) return "Phone number is required";
@@ -246,9 +240,8 @@ export function EnterpriseQuotationForm() {
         return undefined;
       }
       case "email": {
-        if (!value.trim()) return "Official corporate email is required";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
-          return "Please enter a valid official email address";
+        if (value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+          return "Please enter a valid email address";
         }
         return undefined;
       }
@@ -262,15 +255,8 @@ export function EnterpriseQuotationForm() {
       "companyName",
       "pinCode",
       "serviceType",
-      "siteType",
-      "numberOfPosts",
-      "shiftCoverage",
-      "manpowerCount",
-      "startDate",
       "contactName",
-      "designation",
       "phone",
-      "email",
     ];
 
     const newErrors: QuoteFormErrors = {};
@@ -280,6 +266,12 @@ export function EnterpriseQuotationForm() {
       const err = validateField(field, (formData as unknown as Record<string, string>)[field]);
       if (err) newErrors[field] = err;
       newTouched[field] = true;
+    }
+
+    if (formData.email.trim()) {
+      const emailErr = validateField("email", formData.email);
+      if (emailErr) newErrors.email = emailErr;
+      newTouched.email = true;
     }
 
     setErrors(newErrors);
@@ -635,16 +627,12 @@ export function EnterpriseQuotationForm() {
           {/* Site Archetype / Facility Type */}
           <div>
             <label htmlFor="siteType" className="block text-sm font-semibold text-gray-800 mb-1.5">
-              Site Archetype / Facility Type <span className="text-red-500">*</span>
+              Site Archetype / Facility Type <span className="text-gray-400 font-normal text-xs">(Optional)</span>
             </label>
             <select
               ref={siteTypeRef}
               id="siteType"
               name="siteType"
-              required
-              aria-required="true"
-              aria-invalid={!!(errors.siteType && touched.siteType)}
-              aria-describedby={errors.siteType && touched.siteType ? "siteType-error" : undefined}
               value={formData.siteType}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -670,16 +658,12 @@ export function EnterpriseQuotationForm() {
             {/* Number of Posts */}
             <div>
               <label htmlFor="numberOfPosts" className="block text-sm font-semibold text-gray-800 mb-1.5">
-                Deployment Points / Duty Stations / Trade Teams <span className="text-red-500">*</span>
+                Deployment Points / Trade Teams <span className="text-gray-400 font-normal text-xs">(Optional)</span>
               </label>
               <select
                 ref={numberOfPostsRef}
                 id="numberOfPosts"
                 name="numberOfPosts"
-                required
-                aria-required="true"
-                aria-invalid={!!(errors.numberOfPosts && touched.numberOfPosts)}
-                aria-describedby={errors.numberOfPosts && touched.numberOfPosts ? "numberOfPosts-error" : undefined}
                 value={formData.numberOfPosts}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -699,16 +683,12 @@ export function EnterpriseQuotationForm() {
             {/* Shift Coverage */}
             <div>
               <label htmlFor="shiftCoverage" className="block text-sm font-semibold text-gray-800 mb-1.5">
-                Daily Shift Coverage <span className="text-red-500">*</span>
+                Daily Shift Coverage <span className="text-gray-400 font-normal text-xs">(Optional)</span>
               </label>
               <select
                 ref={shiftCoverageRef}
                 id="shiftCoverage"
                 name="shiftCoverage"
-                required
-                aria-required="true"
-                aria-invalid={!!(errors.shiftCoverage && touched.shiftCoverage)}
-                aria-describedby={errors.shiftCoverage && touched.shiftCoverage ? "shiftCoverage-error" : undefined}
                 value={formData.shiftCoverage}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -732,16 +712,12 @@ export function EnterpriseQuotationForm() {
             {/* Manpower Count */}
             <div>
               <label htmlFor="manpowerCount" className="block text-sm font-semibold text-gray-800 mb-1.5">
-                Total Manpower Headcount Needed <span className="text-red-500">*</span>
+                Total Manpower Headcount Needed <span className="text-gray-400 font-normal text-xs">(Optional)</span>
               </label>
               <select
                 ref={manpowerCountRef}
                 id="manpowerCount"
                 name="manpowerCount"
-                required
-                aria-required="true"
-                aria-invalid={!!(errors.manpowerCount && touched.manpowerCount)}
-                aria-describedby={errors.manpowerCount && touched.manpowerCount ? "manpowerCount-error" : undefined}
                 value={formData.manpowerCount}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -761,17 +737,13 @@ export function EnterpriseQuotationForm() {
             {/* Target Mobilization Date */}
             <div>
               <label htmlFor="startDate" className="block text-sm font-semibold text-gray-800 mb-1.5">
-                Target Mobilization Date <span className="text-red-500">*</span>
+                Target Mobilization Date <span className="text-gray-400 font-normal text-xs">(Optional)</span>
               </label>
               <input
                 ref={startDateRef}
                 type="date"
                 id="startDate"
                 name="startDate"
-                required
-                aria-required="true"
-                aria-invalid={!!(errors.startDate && touched.startDate)}
-                aria-describedby={errors.startDate && touched.startDate ? "startDate-error" : undefined}
                 value={formData.startDate}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -840,17 +812,13 @@ export function EnterpriseQuotationForm() {
 
             <div>
               <label htmlFor="designation" className="block text-sm font-semibold text-gray-800 mb-1.5">
-                Designation / Role <span className="text-red-500">*</span>
+                Designation / Role <span className="text-gray-400 font-normal text-xs">(Optional)</span>
               </label>
               <input
                 ref={designationRef}
                 type="text"
                 id="designation"
                 name="designation"
-                required
-                aria-required="true"
-                aria-invalid={!!(errors.designation && touched.designation)}
-                aria-describedby={errors.designation && touched.designation ? "designation-error" : undefined}
                 value={formData.designation}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -891,15 +859,13 @@ export function EnterpriseQuotationForm() {
 
             <div>
               <label htmlFor="email" className="block text-sm font-semibold text-gray-800 mb-1.5">
-                Official Email Address <span className="text-red-500">*</span>
+                Email Address <span className="text-gray-400 font-normal text-xs">(Optional)</span>
               </label>
               <input
                 ref={emailRef}
                 type="email"
                 id="email"
                 name="email"
-                required
-                aria-required="true"
                 aria-invalid={!!(errors.email && touched.email)}
                 aria-describedby={errors.email && touched.email ? "email-error" : undefined}
                 value={formData.email}
@@ -907,7 +873,7 @@ export function EnterpriseQuotationForm() {
                 onBlur={handleBlur}
                 disabled={isSubmitting}
                 autoComplete="email"
-                placeholder="procurement@company.com"
+                placeholder="name@company.com (optional)"
                 className={inputCls(!!(errors.email && touched.email))}
               />
               {touched.email && <FieldError id="email-error" message={errors.email} />}

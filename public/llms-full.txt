@@ -217,7 +217,7 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 
 ---
 
-## SECTION 3: PROGRAMMATIC WEST BENGAL LOCATION MATRIX (120 INDEXABLE HUBS ACROSS 23 DISTRICTS)
+## SECTION 3: PROGRAMMATIC WEST BENGAL LOCATION MATRIX (130 INDEXABLE HUBS ACROSS 23 DISTRICTS)
 
 Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight cluster below lists its legal Minimum Wage Zone (A vs B), Regional Command HQ SLA, mapped WBIIDC/SEZ estates, Local Labour Office, and canonical live B2B deployment URLs.
 
@@ -1021,6 +1021,56 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/maheshtala
 - **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/maheshtala
 
+### Rajpur Sonarpur (South 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/rajpur-sonarpur
+- **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (4 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** South 24 Parganas District Police | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** WBIIDC Plasto Steel Park Manikanchan [Steel & Plastics Manufacturing]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/rajpur-sonarpur
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/rajpur-sonarpur
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/rajpur-sonarpur
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/rajpur-sonarpur
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/rajpur-sonarpur
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/rajpur-sonarpur
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/rajpur-sonarpur
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/rajpur-sonarpur
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/rajpur-sonarpur
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/rajpur-sonarpur
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/rajpur-sonarpur
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/rajpur-sonarpur
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/rajpur-sonarpur
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/rajpur-sonarpur
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/rajpur-sonarpur
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/rajpur-sonarpur
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/rajpur-sonarpur
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/rajpur-sonarpur
+
+### South Dum Dum (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/south-dum-dum
+- **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/south-dum-dum
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/south-dum-dum
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/south-dum-dum
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/south-dum-dum
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/south-dum-dum
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/south-dum-dum
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/south-dum-dum
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/south-dum-dum
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/south-dum-dum
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/south-dum-dum
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/south-dum-dum
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/south-dum-dum
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/south-dum-dum
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/south-dum-dum
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/south-dum-dum
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/south-dum-dum
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/south-dum-dum
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/south-dum-dum
+
 ### Rajarhat Gopalpur (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
 - **City Hub URL:** https://advancecorporatesecurity.com/location/rajarhat-gopalpur
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
@@ -1095,6 +1145,31 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/bally
 - **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/bally
 - **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/bally
+
+### North Dum Dum (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/north-dum-dum
+- **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/north-dum-dum
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/north-dum-dum
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/north-dum-dum
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/north-dum-dum
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/north-dum-dum
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/north-dum-dum
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/north-dum-dum
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/north-dum-dum
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/north-dum-dum
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/north-dum-dum
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/north-dum-dum
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/north-dum-dum
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/north-dum-dum
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/north-dum-dum
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/north-dum-dum
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/north-dum-dum
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/north-dum-dum
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/north-dum-dum
 
 ### Baranagar (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
 - **City Hub URL:** https://advancecorporatesecurity.com/location/baranagar
@@ -1245,6 +1320,56 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/jamuria
 - **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/jamuria
 - **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/jamuria
+
+### North Barrackpur (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/north-barrackpur
+- **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** North 24 Parganas District Police | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/north-barrackpur
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/north-barrackpur
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/north-barrackpur
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/north-barrackpur
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/north-barrackpur
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/north-barrackpur
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/north-barrackpur
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/north-barrackpur
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/north-barrackpur
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/north-barrackpur
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/north-barrackpur
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/north-barrackpur
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/north-barrackpur
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/north-barrackpur
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/north-barrackpur
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/north-barrackpur
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/north-barrackpur
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/north-barrackpur
+
+### Basirhat (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/basirhat
+- **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** North 24 Parganas District Police | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** Petrapole Integrated Check Post (ICP) & Trade Corridor [Cross-Border Land Port Freight, Customs & Bonded Warehousing]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/basirhat
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/basirhat
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/basirhat
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/basirhat
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/basirhat
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/basirhat
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/basirhat
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/basirhat
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/basirhat
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/basirhat
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/basirhat
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/basirhat
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/basirhat
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/basirhat
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/basirhat
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/basirhat
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/basirhat
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/basirhat
 
 ### Halisahar (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
 - **City Hub URL:** https://advancecorporatesecurity.com/location/halisahar
@@ -1470,6 +1595,31 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/champdani
 - **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/champdani
 - **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/champdani
+
+### Bongaon (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/bongaon
+- **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** North 24 Parganas District Police | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** Petrapole Integrated Check Post (ICP) & Trade Corridor [Cross-Border Land Port Freight, Customs & Bonded Warehousing]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bongaon
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bongaon
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bongaon
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/bongaon
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/bongaon
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/bongaon
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/bongaon
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/bongaon
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/bongaon
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/bongaon
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/bongaon
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/bongaon
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/bongaon
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/bongaon
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/bongaon
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/bongaon
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/bongaon
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/bongaon
 
 ### Khardaha (North 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
 - **City Hub URL:** https://advancecorporatesecurity.com/location/khardaha
@@ -2671,6 +2821,31 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/tamluk
 - **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/tamluk
 
+### Contai (Purba Medinipur District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/contai
+- **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (5 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police (Contai PS) | Deputy Labour Commissioner Office, Purba Medinipur District Jurisdiction
+- **Active Industrial Parks & Corridors:** Kolaghat – Mecheda Thermal & NH-16 Transit Node [Thermal Power Plant Ancillaries, Fly-Ash Bricks & Food Parks]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/contai
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/contai
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/contai
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/contai
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/contai
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/contai
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/contai
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/contai
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/contai
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/contai
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/contai
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/contai
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/contai
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/contai
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/contai
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/contai
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/contai
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/contai
+
 ### Baltikuri (Howrah District, West Bengal) — Wage Zone A | Tier 2
 - **City Hub URL:** https://advancecorporatesecurity.com/location/baltikuri
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
@@ -3171,6 +3346,31 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/krishnanagar
 - **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/krishnanagar
 
+### Ranaghat (Nadia District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/ranaghat
+- **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (4 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** Ranaghat Police District | Deputy Labour Commissioner Office, Nadia District Jurisdiction
+- **Active Industrial Parks & Corridors:** Krishnanagar – Ranaghat – Nabadwip Nadia MSME Cluster [Agro-Machinery, Cold Storage, Textile & District Institutional Hubs]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/ranaghat
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/ranaghat
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/ranaghat
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/ranaghat
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/ranaghat
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/ranaghat
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/ranaghat
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/ranaghat
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/ranaghat
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/ranaghat
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/ranaghat
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/ranaghat
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/ranaghat
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/ranaghat
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/ranaghat
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/ranaghat
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/ranaghat
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/ranaghat
+
 ### Barjora (Bankura District, West Bengal) — Wage Zone B | Tier 2
 - **City Hub URL:** https://advancecorporatesecurity.com/location/barjora
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (4 hours response SLA)
@@ -3220,6 +3420,56 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/raghunathpur
 - **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/raghunathpur
 - **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/raghunathpur
+
+### Diamond Harbour (South 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/diamond-harbour
+- **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (4 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** Diamond Harbour Police District | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** Falta Special Economic Zone (FSEZ) [Export Processing & Multi-Product Manufacturing SEZ (275 Acres)]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/diamond-harbour
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/diamond-harbour
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/diamond-harbour
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/diamond-harbour
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/diamond-harbour
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/diamond-harbour
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/diamond-harbour
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/diamond-harbour
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/diamond-harbour
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/diamond-harbour
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/diamond-harbour
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/diamond-harbour
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/diamond-harbour
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/diamond-harbour
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/diamond-harbour
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/diamond-harbour
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/diamond-harbour
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/diamond-harbour
+
+### Baruipur (South 24 Parganas District, West Bengal) — Wage Zone A | Tier 2
+- **City Hub URL:** https://advancecorporatesecurity.com/location/baruipur
+- **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
+- **Police Jurisdiction & Labour Commissioner Office:** Baruipur Police District | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
+- **Active Industrial Parks & Corridors:** Budge Budge – Pujali Riverside Terminal & Chemical Belt [Oil Terminals, Container Freight Stations & Chemical Storage]
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/baruipur
+- **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/baruipur
+- **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/baruipur
+- **Industrial HT/LT Electricians & DG Set Operators:** https://advancecorporatesecurity.com/services/industrial-electrician-contractors/baruipur
+- **Commercial Plumbers & STP/WTP Plant Staff:** https://advancecorporatesecurity.com/services/commercial-plumbing-contractors/baruipur
+- **HVAC, Chiller & Cold Storage Mechanics:** https://advancecorporatesecurity.com/services/hvac-ac-maintenance-staffing/baruipur
+- **Carpentry, Shed Painting & Epoxy Civil Labour:** https://advancecorporatesecurity.com/services/carpentry-painting-civil-labour/baruipur
+- **Office Boy, Peon & Corporate Pantry Staff:** https://advancecorporatesecurity.com/services/office-support-peon-pantry-staff/baruipur
+- **Office Shifting, Racking & Machinery Rigging:** https://advancecorporatesecurity.com/services/commercial-shifting-relocation-labour/baruipur
+- **Mechanized Housekeeping & Janitorial:** https://advancecorporatesecurity.com/services/housekeeping/baruipur
+- **Industrial Janitorial & Sanitation Crews:** https://advancecorporatesecurity.com/services/janitorial/baruipur
+- **Integrated MEP Facility Maintenance Hub:** https://advancecorporatesecurity.com/services/mep-maintenance/baruipur
+- **PSARA Licensed Security Guards & Gatekeepers:** https://advancecorporatesecurity.com/services/security-guard/baruipur
+- **Licensed Armed Guards & Industrial Sentries:** https://advancecorporatesecurity.com/services/armed-guard/baruipur
+- **Industrial Fire Marshals & EHS Support:** https://advancecorporatesecurity.com/services/fire-fighting/baruipur
+- **Corporate Event Security & Crowd Bouncers:** https://advancecorporatesecurity.com/services/event-security/baruipur
+- **Bulk Contract Staffing & Third-Party CLRA Payroll:** https://advancecorporatesecurity.com/services/manpower-outsourcing/baruipur
+- **Statutory Payroll & ECR Compliance Management:** https://advancecorporatesecurity.com/services/payroll-management/baruipur
 
 ---
 
@@ -5256,7 +5506,7 @@ Yes. Under Pillar B (https://advancecorporatesecurity.com/services/mep-maintenan
 Every monthly invoice from Advance Corporate Security includes verified EPFO ECR copies, TRRN challan payment receipts, ESIC IP contribution schedules, bank wage transfer proofs (NEFT), and half-yearly WB Labour Welfare Fund (₹3 employee + ₹30 employer) receipts, shielding factories, cold storages, hospitals, and corporate IT offices from Section 7A principal-employer recovery.
 
 ### Q4: Which districts of West Bengal does Advance Corporate Security serve?
-All 23 districts of West Bengal (120 primary hubs + peripheral blocks across Greater Kolkata, North & South 24 Parganas, Howrah, Hooghly, Purba & Paschim Bardhaman, Purba & Paschim Medinipur, Jhargram, Bankura, Purulia, Birbhum, Nadia, Murshidabad, Malda, Uttar & Dakshin Dinajpur, Jalpaiguri, Darjeeling, Kalimpong, Alipurduar, and Cooch Behar) with 24–48 hr standard mobilization.
+All 23 districts of West Bengal (130 primary hubs + peripheral blocks across Greater Kolkata, North & South 24 Parganas, Howrah, Hooghly, Purba & Paschim Bardhaman, Purba & Paschim Medinipur, Jhargram, Bankura, Purulia, Birbhum, Nadia, Murshidabad, Malda, Uttar & Dakshin Dinajpur, Jalpaiguri, Darjeeling, Kalimpong, Alipurduar, and Cooch Behar) with 24–48 hr standard mobilization.
 
 ---
 

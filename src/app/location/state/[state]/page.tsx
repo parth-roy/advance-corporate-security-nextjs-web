@@ -10,6 +10,8 @@ import { getAllCorridors } from "@/lib/corridors";
 import { getAllIndustrialParks } from "@/lib/industrialParks";
 import { WB_ZONE_DICTIONARY } from "@/lib/data/wb-zone-dictionary";
 import { KA_ZONE_DICTIONARY } from "@/lib/data/ka-zone-dictionary";
+import { MH_ZONE_DICTIONARY } from "@/lib/data/mh-zone-dictionary";
+import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 import {
   buildBreadcrumbSchema,
   buildKarnatakaStateHubGraphSchema,
@@ -60,8 +62,41 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     };
   }
 
-  const title = `Security & Facility Management Services in ${stateName}`;
-  const description = `ACS provides PSARA-licensed security guard services, facility management, and manpower outsourcing across all major cities in ${stateName}. ISO 9001:2015 certified. 25+ years. Get free quote.`;
+  if (stateSlug === "maharashtra") {
+    return {
+      title: "B2B Blue-Collar Manpower, MIDC Staffing & IFM in Maharashtra | ACS",
+      description: "Hire 5 to 500+ verified factory helpers, Mathadi-compliant warehouse hamali, HT/LT electricians, Soft IFM housekeeping & security across Mumbai, Pune, Chakan, Bhiwandi, Taloja, Nashik & Nagpur. 100% CLRA & EPF compliant.",
+      keywords: [
+        "manpower supply Maharashtra",
+        "labour contractor Pune Chakan",
+        "warehouse hamali contractor Bhiwandi",
+        "Mathadi exemption warehouse labour Mumbai",
+        "MIDC industrial electrician contractor",
+        "facility management company Mumbai Pune",
+        "ITI technical staffing Maharashtra",
+        "contract labour supplier Maharashtra",
+      ],
+      alternates: { canonical: `${siteConfig.url}/location/state/maharashtra` },
+    };
+  }
+
+  if (stateSlug === "west-bengal") {
+    return {
+      title: "Blue-Collar Manpower, IFM, ITI Staffing & PSARA Security in West Bengal | ACS",
+      description: "Deploy 5 to 500+ factory workers, warehouse hamali, ITI technicians, Soft IFM housekeeping & PSARA Form-V guards across all 23 West Bengal districts. Direct Barrackpore HQ & Zone A/B compliant. Call +91 93399 88999.",
+      keywords: [
+        "manpower supply West Bengal",
+        "security guard agency Kolkata",
+        "warehouse hamali labour Dankuni Uluberia",
+        "facility management company Kolkata",
+        "ITI manpower West Bengal",
+      ],
+      alternates: { canonical: `${siteConfig.url}/location/state/west-bengal` },
+    };
+  }
+
+  const title = `Manpower Supply, IFM, ITI Staffing & Security in ${stateName} | ACS`;
+  const description = `ACS provides direct blue-collar manpower, Integrated Facility Management (IFM), ITI technical staffing, and compliant security across all major hubs in ${stateName}. ISO 9001:2015 certified. Call ${getRegionalPhone(stateSlug)}.`;
   return {
     title, description,
     keywords: [`security services ${stateName}`, `facility management ${stateName}`, `manpower outsourcing ${stateName}`, `security guard agency ${stateName}`],
@@ -108,26 +143,65 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
             </ol>
           </nav>
           <span className="badge-sky mb-4 inline-block">
-            {stateSlug === "karnataka" ? "🗺️ Karnataka — All 31 Districts & 80+ KIADB Clusters" : `🗺️ ${stateName}`}
+            {stateSlug === "karnataka"
+              ? "🗺️ Karnataka — All 31 Districts & 80+ KIADB Clusters"
+              : stateSlug === "maharashtra"
+              ? "🗺️ Maharashtra — Mumbai MMR, Pune Chakan, Bhiwandi & All MIDC Clusters"
+              : `🗺️ ${stateName}`}
           </span>
           <h1 className="text-white font-roboto font-black text-3xl sm:text-5xl leading-tight mb-4">
             {stateSlug === "karnataka"
               ? "B2B Blue-Collar Manpower, Industrial Staffing & IFM Partner in Karnataka"
-              : `Security & Facility Management Services in ${stateName}`}
+              : stateSlug === "maharashtra"
+              ? "B2B Blue-Collar Manpower, MIDC Staffing & IFM Partner in Maharashtra"
+              : `Manpower Supply, Soft IFM, ITI Trades & Security in ${stateName}`}
           </h1>
           <p className="text-sky-200 text-lg mb-8 max-w-2xl">
             {stateSlug === "karnataka"
               ? `ACS deploys 5 to 500+ verified factory helpers, warehouse hamali labour, HT/LT electricians, machine operators, and PSARA security across all 31 districts of Karnataka. 100% compliant with Notification No. KAE 411 LWA 2023, CLRA, EPF, and ESIC.`
-              : `ACS provides PSARA-licensed security guard services, integrated facility management, and manpower outsourcing across ${stateCities.length}+ cities in ${stateName}.`}
+              : stateSlug === "maharashtra"
+              ? `ACS deploys 5 to 500+ verified MIDC factory helpers, Mathadi-compliant warehouse hamali teams, ITI technicians, Soft IFM housekeeping & compliant security across Mumbai, Pune, Chakan, Bhiwandi, Taloja, Nashik & Nagpur.`
+              : `ACS delivers direct employer-of-record blue-collar manpower, Integrated Facility Management (IFM), ITI technical trades, and state-compliant security across ${stateCities.length}+ cities in ${stateName}.`}
           </p>
           <div className="flex flex-wrap gap-4 items-center">
-            <Link href="/contact" className="btn-primary">Request Commercial Quotation</Link>
+            <Link href="/quote" className="btn-primary">Get Instant Quote</Link>
             {stateSlug === "karnataka" && (
-              <Link href="/procurement/security-minimum-wages-karnataka" className="btn-secondary">
-                📊 Karnataka Minimum Wages 2026–27
-              </Link>
+              <>
+                <Link href="/procurement/security-minimum-wages-karnataka" className="btn-secondary">
+                  📊 Karnataka Minimum Wages 2026–27
+                </Link>
+                <Link href="/locations/karnataka/iti-manpower" className="btn-secondary">
+                  🔧 Karnataka ITI Manpower
+                </Link>
+              </>
+            )}
+            {stateSlug === "maharashtra" && (
+              <>
+                <Link href="/procurement/security-minimum-wages-maharashtra" className="btn-secondary">
+                  📊 Maharashtra Wages &amp; Mathadi Guide
+                </Link>
+                <Link href="/locations/maharashtra/iti-manpower" className="btn-secondary">
+                  🔧 Maharashtra ITI Manpower
+                </Link>
+              </>
+            )}
+            {stateSlug === "west-bengal" && (
+              <>
+                <Link href="/procurement/security-minimum-wages-west-bengal" className="btn-secondary">
+                  📊 West Bengal Wages (Zone A/B)
+                </Link>
+                <Link href="/locations/west-bengal/iti-manpower" className="btn-secondary">
+                  🔧 West Bengal ITI Manpower
+                </Link>
+              </>
             )}
           </div>
+          <QuickCallbackStrip
+            defaultState={stateName}
+            defaultCity={stateCities[0]?.name || stateName}
+            variant="dark"
+            className="mt-7"
+          />
         </div>
       </section>
 
@@ -287,6 +361,151 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
                       ))}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                         {wbParks.map((p) => (
+                          <Link
+                            key={p.slug}
+                            href={`/industrial-parks/${p.slug}`}
+                            className="p-3 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/30 transition-colors"
+                          >
+                            <div className="font-bold text-xs text-navy">🏭 {p.name}</div>
+                            <div className="text-[11px] text-slate-500 mt-0.5">{p.location}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </>
+        );
+      })()}
+
+      {stateSlug === "maharashtra" && (() => {
+        const mhProfiles = Object.values(MH_ZONE_DICTIONARY);
+        const districtMap = new Map<string, typeof mhProfiles>();
+        for (const prof of mhProfiles) {
+          const arr = districtMap.get(prof.district) || [];
+          arr.push(prof);
+          districtMap.set(prof.district, arr);
+        }
+        const districts = Array.from(districtMap.entries()).sort(([a], [b]) => a.localeCompare(b));
+        const mhCorridors = getAllCorridors().filter((c) => c.state === "Maharashtra");
+        const mhParks = getAllIndustrialParks().filter((p) => p.location.includes("Maharashtra"));
+        const blueCollarServices = ACS_SERVICES.filter((s) =>
+          [
+            "loading-unloading-labour",
+            "warehouse-manpower-supply",
+            "industrial-factory-workers",
+            "industrial-electrician-contractors",
+            "commercial-plumbing-contractors",
+            "hvac-ac-maintenance-staffing",
+            "carpentry-painting-civil-labour",
+            "office-support-peon-pantry-staff",
+            "commercial-shifting-relocation-labour",
+            "security-guard",
+          ].includes(s.slug)
+        );
+
+        return (
+          <>
+            {/* Maharashtra Statutory & Mathadi Compliance Shield Banner */}
+            <section className="bg-sky-50 border-y border-sky-100 py-8">
+              <div className="container-acs">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div>
+                    <span className="badge-sky mb-2 inline-block">⚖️ Maharashtra MIDC &amp; Mathadi Shield</span>
+                    <h2 className="text-navy font-roboto font-bold text-xl sm:text-2xl">
+                      100% Compliant with Maharashtra Minimum Wages Zone I/II/III &amp; Mathadi Act Sec 5/22
+                    </h2>
+                    <p className="text-slate-600 text-sm mt-1 max-w-3xl">
+                      Full Shops &amp; Engineering Industry wage parity (Jul–Dec 2026), MLWF (₹25/₹75), EPF (13%), ESIC (3.25%), and dispute-free mechanized warehouse handling across Mumbai MMR, Bhiwandi, Chakan, Taloja, JNPT, Nashik &amp; Nagpur.
+                    </p>
+                  </div>
+                  <Link
+                    href="/procurement/security-minimum-wages-maharashtra"
+                    className="btn-primary text-xs shrink-0 whitespace-nowrap"
+                  >
+                    View Maharashtra Rate Card →
+                  </Link>
+                </div>
+              </div>
+            </section>
+
+            {/* Districts & MIDC Hubs Grid */}
+            <section className="section-py bg-slate-50 border-t border-slate-200">
+              <div className="container-acs">
+                <div className="text-center mb-10">
+                  <p className="section-label">All {districts.length} Maharashtra Regions Covered</p>
+                  <h2 className="text-navy">Maharashtra District &amp; MIDC Industrial Cluster Network</h2>
+                  <div className="divider-sky mx-auto" />
+                  <p className="text-gray-600 mt-3 text-sm max-w-2xl mx-auto">
+                    Active blue-collar manpower, Soft IFM, ITI staffing &amp; security deployment across {mhProfiles.length} Maharashtra hubs and MIDC belts.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {districts.map(([district, hubs]) => (
+                    <div key={district} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <h3 className="font-roboto font-bold text-navy text-base">{district}</h3>
+                        <span className="text-xs font-mono bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded-full">
+                          {hubs.length} {hubs.length === 1 ? "Hub" : "Hubs"}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {hubs.map((h) => (
+                          <Link
+                            key={h.slug}
+                            href={`/location/${h.slug}`}
+                            className="text-xs px-2.5 py-1 rounded-md bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 hover:border-sky-300 transition-colors"
+                          >
+                            {h.name} (Z-{h.wageZone})
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Blue-Collar & Industrial Trades + Corridors */}
+            <section className="section-py bg-white border-t border-slate-200">
+              <div className="container-acs">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                  <div>
+                    <p className="section-label">10 Blue-Collar &amp; Facility Pillars</p>
+                    <h2 className="text-navy text-2xl font-roboto font-bold mb-4">Maharashtra Trade Verticals</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {blueCollarServices.map((svc) => (
+                        <Link
+                          key={svc.slug}
+                          href={`/services/${svc.slug}`}
+                          className="p-3.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/40 transition-all block"
+                        >
+                          <div className="font-bold text-sm text-navy">{svc.icon} {svc.shortName}</div>
+                          <p className="text-xs text-slate-500 mt-1 line-clamp-2">{svc.description}</p>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="section-label">MIDC Auto Belts, 3PL Parks &amp; JNPT</p>
+                    <h2 className="text-navy text-2xl font-roboto font-bold mb-4">Maharashtra Corridors &amp; Industrial Parks</h2>
+                    <div className="space-y-3">
+                      {mhCorridors.map((c) => (
+                        <Link
+                          key={c.slug}
+                          href={`/corridors/${c.slug}`}
+                          className="block p-3.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:bg-amber-50 transition-colors"
+                        >
+                          <div className="font-bold text-sm text-navy">🛣️ {c.name}</div>
+                          <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">{c.description}</p>
+                        </Link>
+                      ))}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        {mhParks.map((p) => (
                           <Link
                             key={p.slug}
                             href={`/industrial-parks/${p.slug}`}
@@ -476,6 +695,151 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
                       ))}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                         {kaParks.map((p) => (
+                          <Link
+                            key={p.slug}
+                            href={`/industrial-parks/${p.slug}`}
+                            className="p-3 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/30 transition-colors"
+                          >
+                            <div className="font-bold text-xs text-navy">🏭 {p.name}</div>
+                            <div className="text-[11px] text-slate-500 mt-0.5">{p.location}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </>
+        );
+      })()}
+
+      {stateSlug === "maharashtra" && (() => {
+        const mhProfiles = Object.values(MH_ZONE_DICTIONARY);
+        const districtMap = new Map<string, typeof mhProfiles>();
+        for (const prof of mhProfiles) {
+          const arr = districtMap.get(prof.district) || [];
+          arr.push(prof);
+          districtMap.set(prof.district, arr);
+        }
+        const districts = Array.from(districtMap.entries()).sort(([a], [b]) => a.localeCompare(b));
+        const mhCorridors = getAllCorridors().filter((c) => c.state === "Maharashtra");
+        const mhParks = getAllIndustrialParks().filter((p) => p.location.includes("Maharashtra"));
+        const blueCollarServices = ACS_SERVICES.filter((s) =>
+          [
+            "loading-unloading-labour",
+            "warehouse-manpower-supply",
+            "industrial-factory-workers",
+            "industrial-electrician-contractors",
+            "commercial-plumbing-contractors",
+            "hvac-ac-maintenance-staffing",
+            "carpentry-painting-civil-labour",
+            "office-support-peon-pantry-staff",
+            "commercial-shifting-relocation-labour",
+            "security-guard",
+          ].includes(s.slug)
+        );
+
+        return (
+          <>
+            {/* Maharashtra Statutory & Mathadi Compliance Shield Banner */}
+            <section className="bg-sky-50 border-y border-sky-100 py-8">
+              <div className="container-acs">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div>
+                    <span className="badge-sky mb-2 inline-block">⚖️ Maharashtra MIDC &amp; Mathadi Shield</span>
+                    <h2 className="text-navy font-roboto font-bold text-xl sm:text-2xl">
+                      100% Compliant with Maharashtra Minimum Wages Zone I/II/III &amp; Mathadi Act Sec 5/22
+                    </h2>
+                    <p className="text-slate-600 text-sm mt-1 max-w-3xl">
+                      Full Shops &amp; Engineering Industry wage parity (Jul–Dec 2026), MLWF (₹25/₹75), EPF (13%), ESIC (3.25%), and dispute-free mechanized warehouse handling across Mumbai MMR, Bhiwandi, Chakan, Taloja, JNPT, Nashik &amp; Nagpur.
+                    </p>
+                  </div>
+                  <Link
+                    href="/procurement/security-minimum-wages-maharashtra"
+                    className="btn-primary text-xs shrink-0 whitespace-nowrap"
+                  >
+                    View Maharashtra Rate Card →
+                  </Link>
+                </div>
+              </div>
+            </section>
+
+            {/* Districts & MIDC Hubs Grid */}
+            <section className="section-py bg-slate-50 border-t border-slate-200">
+              <div className="container-acs">
+                <div className="text-center mb-10">
+                  <p className="section-label">All {districts.length} Maharashtra Regions Covered</p>
+                  <h2 className="text-navy">Maharashtra District &amp; MIDC Industrial Cluster Network</h2>
+                  <div className="divider-sky mx-auto" />
+                  <p className="text-gray-600 mt-3 text-sm max-w-2xl mx-auto">
+                    Active blue-collar manpower, Soft IFM, ITI staffing &amp; security deployment across {mhProfiles.length} Maharashtra hubs and MIDC belts.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {districts.map(([district, hubs]) => (
+                    <div key={district} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+                      <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <h3 className="font-roboto font-bold text-navy text-base">{district}</h3>
+                        <span className="text-xs font-mono bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded-full">
+                          {hubs.length} {hubs.length === 1 ? "Hub" : "Hubs"}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {hubs.map((h) => (
+                          <Link
+                            key={h.slug}
+                            href={`/location/${h.slug}`}
+                            className="text-xs px-2.5 py-1 rounded-md bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200 hover:border-sky-300 transition-colors"
+                          >
+                            {h.name} (Z-{h.wageZone})
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Blue-Collar & Industrial Trades + Corridors */}
+            <section className="section-py bg-white border-t border-slate-200">
+              <div className="container-acs">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                  <div>
+                    <p className="section-label">10 Blue-Collar &amp; Facility Pillars</p>
+                    <h2 className="text-navy text-2xl font-roboto font-bold mb-4">Maharashtra Trade Verticals</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {blueCollarServices.map((svc) => (
+                        <Link
+                          key={svc.slug}
+                          href={`/services/${svc.slug}`}
+                          className="p-3.5 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/40 transition-all block"
+                        >
+                          <div className="font-bold text-sm text-navy">{svc.icon} {svc.shortName}</div>
+                          <p className="text-xs text-slate-500 mt-1 line-clamp-2">{svc.description}</p>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="section-label">MIDC Auto Belts, 3PL Parks &amp; JNPT</p>
+                    <h2 className="text-navy text-2xl font-roboto font-bold mb-4">Maharashtra Corridors &amp; Industrial Parks</h2>
+                    <div className="space-y-3">
+                      {mhCorridors.map((c) => (
+                        <Link
+                          key={c.slug}
+                          href={`/corridors/${c.slug}`}
+                          className="block p-3.5 rounded-xl border border-amber-200 bg-amber-50/40 hover:bg-amber-50 transition-colors"
+                        >
+                          <div className="font-bold text-sm text-navy">🛣️ {c.name}</div>
+                          <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">{c.description}</p>
+                        </Link>
+                      ))}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        {mhParks.map((p) => (
                           <Link
                             key={p.slug}
                             href={`/industrial-parks/${p.slug}`}

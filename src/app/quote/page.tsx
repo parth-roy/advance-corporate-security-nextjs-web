@@ -3,19 +3,20 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { EnterpriseQuotationForm, FreeSiteAuditForm } from "@/components/forms/QuotationForm";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
+import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: "Request Security Guard Quotation | ACS — Get Quote in 24 Hours",
+  title: "Request Manpower, IFM, ITI & Security Quote | ACS — 24-Hr Turnaround",
   description:
-    "Get a custom quote for PSARA-licensed security guards, facility management & manpower services. Specify manpower count, shift type & location. 24-hour turnaround guaranteed.",
+    "Get an instant statutory quotation for Blue-Collar Manpower, Warehouse Helpers, Integrated Facility Management (IFM), ITI Technicians & PSARA Security across Pan-India, Karnataka & Maharashtra.",
   alternates: { canonical: `${siteConfig.url}/quote` },
   openGraph: {
-    title: "Request Security Guard Quotation | ACS — Get Quote in 24 Hours",
+    title: "Request Manpower, IFM, ITI & Security Quote | ACS — 24-Hr Turnaround",
     description:
-      "Get a custom quote for PSARA-licensed security guards, facility management & manpower services. 24-hour turnaround guaranteed.",
+      "Get an instant statutory quotation for Blue-Collar Manpower, Integrated Facility Management (IFM), ITI Technicians & PSARA Security.",
     url: `${siteConfig.url}/quote`,
     siteName: siteConfig.name,
     type: "website",
@@ -121,14 +122,14 @@ export default function QuotePage() {
             </div>
 
             <h1 className="font-roboto font-black text-white text-3xl sm:text-4xl md:text-5xl leading-tight mb-5">
-              Enterprise Security &amp; Facility{" "}
-              <span className="text-gold">Quotation Request</span>
+              Blue-Collar Manpower, IFM, ITI &amp;{" "}
+              <span className="text-gold">Security Quotation</span>
             </h1>
 
             <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
-              Tell us your manpower requirements, service type, and location — our operations team
-              will deliver a tailored, PSARA-compliant quotation directly to your inbox or phone
-              within <strong className="text-white">24 hours</strong>.
+              Tell us your workforce count, trade, or site requirement — get transparent statutory pricing
+              for factory helpers, warehouse hamali, Soft IFM housekeeping, ITI technicians, or guards
+              within <strong className="text-white">24 hours</strong> (or call for immediate rates).
             </p>
 
             {/* Trust signal pills */}
@@ -156,6 +157,11 @@ export default function QuotePage() {
       {/* ── Main Quote Section ── */}
       <section className="section-py bg-slate-50">
         <div className="container-acs">
+          <QuickCallbackStrip
+            className="mb-8"
+            heading="In a Hurry? Get Rates on Phone / WhatsApp in 30 Seconds"
+            subheading="Skip the full specification form — leave your name, mobile, and worker requirement (5 to 500+ staff)."
+          />
           <div className="grid lg:grid-cols-5 gap-10 xl:gap-14 items-start">
 
             {/* ── Left Column: Form ── */}
@@ -222,7 +228,7 @@ export default function QuotePage() {
                 <div className="px-6 py-4 border-b border-gray-100">
                   <p className="section-label-gold">Why ACS</p>
                   <h2 className="font-roboto font-black text-navy text-lg leading-tight">
-                    India&apos;s Trusted Security Partner
+                    India&apos;s All-Rounder Workforce Partner
                   </h2>
                 </div>
                 <div className="p-6 space-y-4">

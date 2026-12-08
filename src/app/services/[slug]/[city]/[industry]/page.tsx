@@ -19,6 +19,8 @@ import { getServiceBlueprint } from '@/lib/data/service-blueprints';
 import { BuyerIntentType, generatePageMetadata } from '@/lib/data/buyer-intents';
 import { getWBHubsForCity } from '@/lib/wb-industrial-hubs';
 import { isWBIndustryComboIndexable } from '@/lib/wb-content-quality';
+import { isMHIndustryComboIndexable } from '@/lib/mh-content-quality';
+import { isKAIndustryComboIndexable } from '@/lib/ka-content-quality';
 
 // Common search & industry aliases mapped to canonical database slugs
 const INDUSTRY_ALIASES: Record<string, string> = {
@@ -196,6 +198,37 @@ export async function generateStaticParams(): Promise<Params[]> {
       }
     }
   }
+
+  // Also pre-render top Karnataka & Maharashtra industrial hubs on core all-rounder verticals
+  const priorityKaMhCities = [
+    'bengaluru',
+    'peenya',
+    'bidadi',
+    'hoskote',
+    'mumbai',
+    'pune',
+    'chakan',
+    'bhiwandi',
+  ];
+  const coreAllRounderSlugs = new Set([
+    'security-guard',
+    'housekeeping',
+    'warehouse-manpower-supply',
+    'industrial-factory-workers',
+    'loading-unloading-labour',
+    'industrial-electrician-contractors',
+  ]);
+  for (const city of priorityKaMhCities) {
+    for (const service of ACS_SERVICES.filter((s) => coreAllRounderSlugs.has(s.slug))) {
+      for (const industry of ACS_INDUSTRIES) {
+        params.push({
+          slug: service.slug,
+          city,
+          industry: industry.slug,
+        });
+      }
+    }
+  }
   return params;
 }
 
@@ -219,7 +252,9 @@ export async function generateMetadata({
   if (!service || !cityObj || !industry) return {};
 
   const wbProfile = getWBLocationProfile(resolvedCity);
-  const districtName = wbProfile ? wbProfile.district : cityObj.state;
+  const kaProfile = getKALocationProfile(resolvedCity);
+  const mhProfile = getMHLocationProfile(resolvedCity);
+  const districtName = wbProfile?.district || kaProfile?.district || mhProfile?.district || cityObj.state;
   const wageZone = wbProfile ? wbProfile.wageZone : 'A';
 
   const meta = generatePageMetadata({
@@ -234,7 +269,15 @@ export async function generateMetadata({
 
   const pageUrl = `${siteConfig.url}/services/${resolvedSlug}/${resolvedCity}/${resolvedIndustry}`;
   const isWestBengal = cityObj.state === 'West Bengal';
-  const shouldIndex = isWestBengal ? isWBIndustryComboIndexable(resolvedCity) : false;
+  const isMaharashtra = cityObj.state === 'Maharashtra';
+  const isKarnataka = cityObj.state === 'Karnataka';
+  const shouldIndex = isWestBengal
+    ? isWBIndustryComboIndexable(resolvedCity)
+    : isMaharashtra
+    ? isMHIndustryComboIndexable(resolvedCity)
+    : isKarnataka
+    ? isKAIndustryComboIndexable(resolvedCity)
+    : false;
 
   return {
     title: meta.title,
@@ -407,6 +450,7 @@ export default async function ServiceCityIndustryPage({
       <HeroIntentSection
         serviceName={service.name}
         serviceSlug={slug}
+        serviceCategory={service.category}
         cityName={cityObj.name}
         citySlug={citySlug}
         districtName={districtName}

@@ -5,14 +5,14 @@ import { ACS_CITIES, ACS_STATES } from "@/lib/cities";
 import LocationDirectoryClient from "@/components/location/LocationDirectoryClient";
 
 export const metadata: Metadata = {
-  title: "Pan-India Security & Facility Management Directory (820+ Cities) | ACS",
+  title: "Pan-India Manpower, IFM, ITI Technical & Security Directory (850+ Cities) | ACS",
   description:
-    "Explore ACS's pan-India deployment directory covering 820+ cities. Direct PSARA-licensed security operations in West Bengal, Delhi NCR, and Jharkhand; Integrated Facility Management and compliant partner networks nationwide.",
+    "Explore ACS's pan-India workforce directory across 850+ cities: Direct Blue-Collar & Factory Manpower, Integrated Facility Management (IFM), ITI Technical Staffing & PSARA Security in West Bengal, Karnataka, Maharashtra & Delhi NCR.",
   alternates: { canonical: `${siteConfig.url}/location` },
   openGraph: {
-    title: "Pan-India Security & Facility Management Directory (820+ Cities) | ACS",
+    title: "Pan-India Manpower, IFM, ITI Technical & Security Directory (850+ Cities) | ACS",
     description:
-      "Direct PSARA security operations in West Bengal, Delhi NCR & Jharkhand, with nationwide facility management & partner deployment across 820+ cities.",
+      "Blue-collar factory & warehouse manpower, Soft IFM, ITI technical staffing, and PSARA security across West Bengal, Karnataka, Maharashtra, Delhi NCR & 850+ cities.",
     url: `${siteConfig.url}/location`,
     siteName: siteConfig.name,
     type: "website",

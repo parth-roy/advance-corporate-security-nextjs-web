@@ -19,6 +19,7 @@ import {
 import { buildFaqSchema, buildBreadcrumbSchema, buildCityLocalBusinessSchema, serializeJsonLd } from "@/lib/schema";
 import CityMap from "@/components/common/CityMap";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
+import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 
 interface Params { city: string; }
 
@@ -26,8 +27,9 @@ const HIGH_PRIORITY_HUBS = [
   "kolkata", "dankuni", "howrah", "barrackpore", "durgapur",
   "asansol", "haldia", "siliguri", "delhi", "noida",
   "gurgaon", "ranchi", "jamshedpur", "bhubaneswar", "guwahati",
-  "patna", "mumbai", "bengaluru", "hyderabad", "chennai",
-  "pune", "ahmedabad", "jaipur", "lucknow", "chandigarh",
+  "patna", "mumbai", "pune", "chakan", "bhiwandi", "taloja", "navi-mumbai", "thane", "nagpur", "nashik",
+  "bengaluru", "peenya", "bidadi", "hoskote", "whitefield", "electronic-city", "bommasandra", "tumkur", "mysore",
+  "hyderabad", "chennai", "ahmedabad", "jaipur", "lucknow", "chandigarh",
 ];
 
 export async function generateStaticParams(): Promise<Params[]> {
@@ -45,13 +47,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const isKarnataka = cityData.stateSlug === "karnataka";
   const localPhone = getRegionalPhone(cityData.stateSlug);
   const title = isDirectPsaraState
-    ? `PSARA Form-V Licensed Security & Facility Management in ${cityName} | ACS`
-    : `Enterprise Security & Facility Management Services in ${cityName} | ACS`;
+    ? `Manpower, IFM, ITI Staffing & PSARA Security in ${cityName} | ACS`
+    : `Blue-Collar Manpower, IFM, ITI Trades & Security in ${cityName} | ACS`;
   const description = isDirectPsaraState
-    ? `Advance Corporate Security in ${cityName}, ${stateName} — Direct PSARA Form-V licensed security guards, corporate housekeeping, facility management & manpower. ISO 9001:2015 certified.`
+    ? `Advance Corporate Security in ${cityName}, ${stateName} — Direct PSARA Form-V security guards, factory & warehouse manpower, ITI technicians, and Soft IFM housekeeping. ISO 9001:2015 certified.`
     : isKarnataka
-    ? `Advance Corporate Security in ${cityName}, ${stateName} — ISO 9001:2015 certified facility management, corporate housekeeping, KIADB manpower & compliant security deployment across ${cityName}. Direct Karnataka Helpline: ${localPhone}.`
-    : `Advance Corporate Security in ${cityName}, ${stateName} — ISO 9001:2015 certified facility management, corporate housekeeping, and compliant partner-network security deployment across ${cityName}.`;
+    ? `Hire factory helpers, warehouse hamali, Soft IFM housekeeping, ITI electricians & technicians on direct ACS CLRA/EPF/ESIC payroll in ${cityName}, ${stateName}, plus PSARA security. Call ${localPhone}.`
+    : `Direct ISO 9001:2015 blue-collar manpower, warehouse hamali, Soft IFM housekeeping & ITI technical staffing in ${cityName}, ${stateName}, plus compliant security guarding. Call ${localPhone}.`;
   const canonical = `${siteConfig.url}/location/${citySlug}`;
 
   // Indexing strategy: Full indexing enabled across ALL city pages (Zero noindex)
@@ -132,27 +134,33 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
             <span className="badge-sky">📍 {cityName}</span>
             <span className="badge-gold">🏛️ {stateName}</span>
             <span className="badge-navy border border-white/20">
-              {isDirectPsaraState ? "PSARA Form-V Licensed" : "Empanelled Partner Network"}
+              {isDirectPsaraState ? "PSARA Form-V + Direct CLRA" : "Direct CLRA Manpower, IFM & ITI"}
             </span>
           </div>
           <h1 className="text-white font-roboto font-black text-2xl sm:text-4xl lg:text-5xl leading-tight mb-4 max-w-4xl break-words">
             {isDirectPsaraState
-              ? `PSARA Form-V Licensed Security & Facility Management Services in ${cityName}`
-              : `Enterprise Security & Facility Management Services in ${cityName}`}
+              ? `PSARA Security, Industrial Manpower & IFM in ${cityName}`
+              : `Blue-Collar Manpower, Soft IFM, ITI Trades & Security in ${cityName}`}
           </h1>
           <p className="text-sky-200 text-sm sm:text-lg mb-5 sm:mb-8 max-w-2xl">
             {isDirectPsaraState
-              ? `Direct state-licensed security guards, corporate housekeeping, and compliant contract staffing across ${cityName}, ${stateName}.`
-              : `ISO 9001:2015 certified corporate housekeeping, facility management, and compliant partner-network security deployed across ${cityName}, ${stateName}.`}
+              ? `Direct state-licensed security guards, factory/warehouse manpower, ITI technicians, and corporate housekeeping across ${cityName}, ${stateName}.`
+              : `Direct ACS employer-of-record blue-collar manpower, mechanized Soft IFM housekeeping, and ITI technical staffing across ${cityName}, ${stateName} — alongside state-compliant security guarding.`}
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-3">
             <Link href={`/quote?city=${citySlug}`} className="btn-primary text-center">
-              Request Procurement Quote in {cityName} →
+              Request Quote in {cityName} →
             </Link>
             <a href={`tel:${localPhone.replace(/[^+\d]/g, "")}`} className="btn-secondary text-center">
-              📞 Speak to Local Team: {localPhone}
+              📞 Call Local Desk: {localPhone}
             </a>
           </div>
+          <QuickCallbackStrip
+            defaultCity={cityName}
+            defaultState={stateName}
+            variant="dark"
+            className="mt-7"
+          />
         </div>
       </section>
 
@@ -164,8 +172,8 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               {[
                 {
-                  label: isDirectPsaraState ? "PSARA License" : "Compliance Model",
-                  value: isDirectPsaraState ? "Form-V (State Authority)" : "Partner Network / CLRA",
+                  label: isDirectPsaraState ? "PSARA License" : "Manpower & IFM Model",
+                  value: isDirectPsaraState ? "Form-V (State Authority)" : "Direct ACS Payroll / CLRA",
                 },
                 { label: "ISO Certification", value: "9001:2015 + IAF/IAS" },
                 { label: "Experience", value: "25+ Years (Since 2000)" },

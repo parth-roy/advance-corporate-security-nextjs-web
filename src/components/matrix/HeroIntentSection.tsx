@@ -7,6 +7,7 @@ import { BuyerIntentType, getBuyerIntent } from '@/lib/data/buyer-intents';
 interface HeroIntentSectionProps {
   serviceName: string;
   serviceSlug: string;
+  serviceCategory?: string;
   cityName: string;
   citySlug: string;
   districtName: string;
@@ -25,6 +26,7 @@ interface HeroIntentSectionProps {
 export default function HeroIntentSection({
   serviceName,
   serviceSlug,
+  serviceCategory = 'security',
   cityName,
   citySlug,
   districtName,
@@ -122,8 +124,17 @@ export default function HeroIntentSection({
           <div className="flex items-center gap-2">
             <span className="text-amber-400 text-lg">✓</span>
             <div>
-              <p className="font-semibold text-white">PSARA Licensed</p>
-              <p className="text-slate-400 text-xs">{stateName} Controlling Authority</p>
+              {serviceCategory === 'security' ? (
+                <>
+                  <p className="font-semibold text-white">PSARA Compliant</p>
+                  <p className="text-slate-400 text-xs">{stateName} Operations</p>
+                </>
+              ) : (
+                <>
+                  <p className="font-semibold text-white">Direct CLRA Staffing</p>
+                  <p className="text-slate-400 text-xs">100% Employer-of-Record</p>
+                </>
+              )}
             </div>
           </div>
           <div className="flex items-center gap-2">

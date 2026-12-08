@@ -184,24 +184,25 @@ async function main() {
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-states.xml"), generateUrlXml(stateUrls), "utf8");
   console.log(`✅ sitemap-states.xml generated (${stateUrls.length} URLs)`);
 
-  // 5. City deployment hubs (852+ pan-India)
-  const cityUrls = ACS_CITIES.map((c) => ({
-    loc: `${BASE_URL}/location/${c.slug}`,
-    priority: c.state === "West Bengal" && c.tier === 1 ? "0.95" : c.tier === 1 ? "0.85" : c.tier === 2 ? "0.75" : "0.6",
-    changefreq: c.tier === 1 ? "weekly" : "monthly",
-  }));
+  // 5. City deployment hubs (Pan-India excluding WB/MH/KA which live in their dedicated state sitemaps)
+  const dedicatedStateSet = new Set(["West Bengal", "Maharashtra", "Karnataka"]);
+  const cityUrls = ACS_CITIES
+    .filter((c) => !dedicatedStateSet.has(c.state))
+    .map((c) => ({
+      loc: `${BASE_URL}/location/${c.slug}`,
+      priority: c.tier === 1 ? "0.85" : c.tier === 2 ? "0.75" : "0.6",
+      changefreq: c.tier === 1 ? "weekly" : "monthly",
+    }));
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-cities.xml"), generateUrlXml(cityUrls), "utf8");
-  console.log(`✅ sitemap-cities.xml generated (${cityUrls.length} URLs)`);
+  console.log(`✅ sitemap-cities.xml generated (${cityUrls.length} pan-India non-WB/MH/KA city URLs)`);
 
-  // Helper to guard against submitting noindex Tier-3 peripheral combinations across WB, MH, KA
-  const isCityAllowedForService = (city: (typeof ACS_CITIES)[number]) => {
-    if (city.state === "West Bengal") return isWBCityIndexable(city.slug);
-    if (city.state === "Maharashtra") return isMHCityIndexable(city.slug);
-    if (city.state === "Karnataka") return isKACityIndexable(city.slug);
+  // Helper to guard against submitting noindex Tier-3 peripheral combinations and avoid duplicating dedicated WB/MH/KA sitemaps
+  const isCityAllowedInCategorySitemap = (city: (typeof ACS_CITIES)[number]) => {
+    if (dedicatedStateSet.has(city.state)) return false;
     return true;
   };
 
-  // 6. Security & Safety
+  // 6. Security & Safety (Pan-India outside WB/MH/KA)
   const securityServices = ACS_SERVICES.filter((s) => s.category === "security");
   const securityUrls: Array<{ loc: string; priority: string }> = [
     { loc: `${BASE_URL}/services/security-safety`, priority: "0.9" },
@@ -209,22 +210,17 @@ async function main() {
   ];
   for (const s of securityServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
+      if (!isCityAllowedInCategorySitemap(city)) continue;
       securityUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority:
-          (city.state === "West Bengal" || city.state === "Maharashtra" || city.state === "Karnataka") && city.tier === 1
-            ? "0.95"
-            : city.tier === 1
-            ? "0.85"
-            : "0.75",
+        priority: city.tier === 1 ? "0.85" : "0.75",
       });
     }
   }
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-security.xml"), generateUrlXml(securityUrls), "utf8");
   console.log(`✅ sitemap-security.xml generated (${securityUrls.length} URLs)`);
 
-  // 7. Facility Management (excludes WB/MH/KA blue-collar/MEP combos owned by dedicated combo sitemaps)
+  // 7. Facility Management (Pan-India outside WB/MH/KA)
   const facilityServices = ACS_SERVICES.filter((s) => s.category === "facility");
   const facilityUrls: Array<{ loc: string; priority: string }> = [
     { loc: `${BASE_URL}/services/facility-management`, priority: "0.9" },
@@ -232,13 +228,7 @@ async function main() {
   ];
   for (const s of facilityServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
-      if (
-        (city.state === "West Bengal" || city.state === "Maharashtra" || city.state === "Karnataka") &&
-        BLUE_COLLAR_COMBO_SLUGS.has(s.slug)
-      ) {
-        continue;
-      }
+      if (!isCityAllowedInCategorySitemap(city)) continue;
       facilityUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
         priority: city.tier === 1 ? "0.85" : "0.7",
@@ -248,20 +238,14 @@ async function main() {
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-facility.xml"), generateUrlXml(facilityUrls), "utf8");
   console.log(`✅ sitemap-facility.xml generated (${facilityUrls.length} URLs)`);
 
-  // 8. Manpower & Staffing (pan-India; WB/MH/KA blue-collar combos in dedicated combo sitemaps)
+  // 8. Manpower & Staffing (Pan-India outside WB/MH/KA)
   const manpowerServices = ACS_SERVICES.filter((s) => s.category === "manpower");
   const manpowerUrls: Array<{ loc: string; priority: string }> = [
     ...manpowerServices.map((s) => ({ loc: `${BASE_URL}/services/${s.slug}`, priority: "0.90" })),
   ];
   for (const s of manpowerServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
-      if (
-        (city.state === "West Bengal" || city.state === "Maharashtra" || city.state === "Karnataka") &&
-        BLUE_COLLAR_COMBO_SLUGS.has(s.slug)
-      ) {
-        continue;
-      }
+      if (!isCityAllowedInCategorySitemap(city)) continue;
       manpowerUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
         priority: city.tier === 1 ? "0.85" : "0.7",
@@ -326,14 +310,14 @@ async function main() {
   );
   console.log(`✅ sitemap-manpower-combos-ka.xml generated (${kaManpowerComboUrls.length} priority KA blue-collar URLs)`);
 
-  // 10. Horticulture & Green
+  // 10. Horticulture & Green (Pan-India outside WB/MH/KA)
   const horticultureServices = ACS_SERVICES.filter((s) => s.category === "horticulture");
   const horticultureUrls: Array<{ loc: string; priority: string }> = [
     { loc: `${BASE_URL}/services/horticulture`, priority: "0.85" },
   ];
   for (const s of horticultureServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
+      if (!isCityAllowedInCategorySitemap(city)) continue;
       horticultureUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
         priority: city.tier === 1 ? "0.75" : "0.65",
@@ -343,7 +327,7 @@ async function main() {
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-horticulture.xml"), generateUrlXml(horticultureUrls), "utf8");
   console.log(`✅ sitemap-horticulture.xml generated (${horticultureUrls.length} URLs)`);
 
-  // 11. West Bengal Priority State Sitemap (All 147 City Hubs + Indexable Service Combos)
+  // 11. West Bengal Priority State Sitemap (City Hubs + non-combo Service×City URLs; zero overlap with manpower-combos)
   const wbUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
   for (const city of wbCities) {
     wbUrls.push({
@@ -353,6 +337,7 @@ async function main() {
     });
   }
   for (const s of ACS_SERVICES) {
+    if (BLUE_COLLAR_COMBO_SLUGS.has(s.slug)) continue;
     for (const city of indexableWbCities) {
       wbUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
@@ -366,7 +351,7 @@ async function main() {
     `✅ sitemap-west-bengal.xml generated (${wbUrls.length} URLs across ${wbCities.length} WB hubs / ${indexableWbCities.length} quality-gated service hubs)`
   );
 
-  // 11b. Maharashtra Priority State Sitemap (All 99 City Hubs + Indexable Service Combos)
+  // 11b. Maharashtra Priority State Sitemap (City Hubs + non-combo Service×City URLs; zero overlap with combos-mh)
   const mhUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
   for (const city of mhCities) {
     mhUrls.push({
@@ -376,6 +361,7 @@ async function main() {
     });
   }
   for (const s of ACS_SERVICES) {
+    if (BLUE_COLLAR_COMBO_SLUGS.has(s.slug)) continue;
     for (const city of indexableMhCities) {
       mhUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
@@ -389,7 +375,7 @@ async function main() {
     `✅ sitemap-maharashtra.xml generated (${mhUrls.length} URLs across ${mhCities.length} MH hubs / ${indexableMhCities.length} quality-gated service hubs)`
   );
 
-  // 11c. Karnataka Priority State Sitemap (All 56 City Hubs + Indexable Service Combos)
+  // 11c. Karnataka Priority State Sitemap (City Hubs + non-combo Service×City URLs; zero overlap with combos-ka)
   const kaUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
   for (const city of kaCities) {
     kaUrls.push({
@@ -399,6 +385,7 @@ async function main() {
     });
   }
   for (const s of ACS_SERVICES) {
+    if (BLUE_COLLAR_COMBO_SLUGS.has(s.slug)) continue;
     for (const city of indexableKaCities) {
       kaUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
@@ -411,6 +398,57 @@ async function main() {
   console.log(
     `✅ sitemap-karnataka.xml generated (${kaUrls.length} URLs across ${kaCities.length} KA hubs / ${indexableKaCities.length} quality-gated service hubs)`
   );
+
+  // 11d & 11e. Focused KA & MH 3-Tier Industrial Matrix Sitemaps (Core All-Rounder Services × Core B2B Industries)
+  const coreMatrixServices = ACS_SERVICES.filter((s) =>
+    [
+      "security-guard",
+      "housekeeping",
+      "warehouse-manpower-supply",
+      "industrial-factory-workers",
+      "loading-unloading-labour",
+      "industrial-electrician-contractors",
+    ].includes(s.slug)
+  );
+  const coreB2BIndustries = ACS_INDUSTRIES.filter((ind) =>
+    [
+      "industrial-zones",
+      "logistics-warehouses",
+      "it-tech-parks",
+      "hospitals-healthcare",
+      "commercial-offices",
+    ].includes(ind.slug)
+  );
+
+  const kaMatrixUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+  for (const s of coreMatrixServices) {
+    for (const city of coreIndustrialKaCities) {
+      for (const ind of coreB2BIndustries) {
+        kaMatrixUrls.push({
+          loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
+          priority: city.tier === 1 ? "0.90" : "0.80",
+          changefreq: "weekly",
+        });
+      }
+    }
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-ka-matrix.xml"), generateUrlXml(kaMatrixUrls), "utf8");
+  console.log(`✅ sitemap-ka-matrix.xml generated (${kaMatrixUrls.length} focused KA 3-tier B2B URLs)`);
+
+  const mhMatrixUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+  for (const s of coreMatrixServices) {
+    for (const city of coreIndustrialMhCities) {
+      for (const ind of coreB2BIndustries) {
+        mhMatrixUrls.push({
+          loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
+          priority: city.tier === 1 ? "0.90" : "0.80",
+          changefreq: "weekly",
+        });
+      }
+    }
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-mh-matrix.xml"), generateUrlXml(mhMatrixUrls), "utf8");
+  console.log(`✅ sitemap-mh-matrix.xml generated (${mhMatrixUrls.length} focused MH 3-tier B2B URLs)`);
 
   // 12. West Bengal 3-Tier Matrix: Partition 1 — Security (8 Services × 65 Core WB Hubs × 15 Industries)
   const wbMatrixSecUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
@@ -589,6 +627,8 @@ async function main() {
     "sitemap-manpower-combos.xml",
     "sitemap-manpower-combos-mh.xml",
     "sitemap-manpower-combos-ka.xml",
+    "sitemap-ka-matrix.xml",
+    "sitemap-mh-matrix.xml",
     "sitemap-corridors.xml",
     "sitemap-industrial-parks.xml",
     "sitemap-wb-matrix-security.xml",
@@ -621,6 +661,8 @@ async function main() {
     wbUrls.length +
     mhUrls.length +
     kaUrls.length +
+    kaMatrixUrls.length +
+    mhMatrixUrls.length +
     wbMatrixSecUrls.length +
     wbMatrixFacUrls.length +
     wbMatrixManUrls.length +

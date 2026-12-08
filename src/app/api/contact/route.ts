@@ -67,48 +67,7 @@ export function assignLeadOwner(params: {
     };
   }
 
-  // 2. Integrated Facility Management & Corporate Housekeeping
-  if (
-    serviceLower.includes("facility") ||
-    serviceLower.includes("housekeeping") ||
-    serviceLower.includes("pest") ||
-    serviceLower.includes("mep") ||
-    serviceLower.includes("cleaning") ||
-    serviceLower.includes("horticulture")
-  ) {
-    return {
-      name: "Ananya Roy",
-      title: "Head of Corporate Facility Management & Contracts",
-      email: "facility@advancecorporatesecurity.com",
-      phone: "+91 94770 06681",
-      desk: "Corporate Facility & Housekeeping Solutions Desk",
-    };
-  }
-
-  // 3. Delhi NCR / Northern Commercial Hub
-  if (
-    cityLower.includes("delhi") ||
-    cityLower.includes("noida") ||
-    cityLower.includes("gurgaon") ||
-    cityLower.includes("gurugram") ||
-    cityLower.includes("faridabad") ||
-    cityLower.includes("ghaziabad") ||
-    cityLower.includes("manesar") ||
-    cityLower.includes("bhiwadi") ||
-    cityLower.includes("sonipat") ||
-    cityLower.includes("panipat") ||
-    cityLower.includes("haryana")
-  ) {
-    return {
-      name: "Amitabh Roy",
-      title: "Regional Commercial Accounts & Operations Lead (Delhi NCR)",
-      email: "delhi.desk@advancecorporatesecurity.com",
-      phone: "+91 98310 12345",
-      desk: "Northern Region Commercial Procurement Desk",
-    };
-  }
-
-  // 4. Karnataka / Bengaluru HSR Regional Office (KIADB, Peenya, EV & Data Center Desk)
+  // 2. Karnataka / Bengaluru HSR Regional Office (KIADB, Peenya, IFM, Blue-Collar & ITI)
   if (
     cityLower.includes("bengaluru") ||
     cityLower.includes("bangalore") ||
@@ -122,12 +81,17 @@ export function assignLeadOwner(params: {
     cityLower.includes("hoskote") ||
     cityLower.includes("narasapura") ||
     cityLower.includes("tumakuru") ||
+    cityLower.includes("tumkur") ||
     cityLower.includes("mysuru") ||
     cityLower.includes("mysore") ||
     cityLower.includes("mangaluru") ||
+    cityLower.includes("mangalore") ||
     cityLower.includes("hubballi") ||
+    cityLower.includes("hubli") ||
     cityLower.includes("belagavi") ||
+    cityLower.includes("belgaum") ||
     cityLower.includes("ballari") ||
+    cityLower.includes("bellary") ||
     cityLower.includes("karnataka")
   ) {
     return {
@@ -139,7 +103,7 @@ export function assignLeadOwner(params: {
     };
   }
 
-  // 5. Maharashtra / MMR & Pune Industrial Corridor (MIDC & Data Center Desk)
+  // 3. Maharashtra / MMR & Pune Industrial Corridor (MIDC, Mathadi-Safe Logistics, IFM & ITI)
   if (
     cityLower.includes("mumbai") ||
     cityLower.includes("navi mumbai") ||
@@ -169,6 +133,47 @@ export function assignLeadOwner(params: {
       email: "maharashtra.desk@advancecorporatesecurity.com",
       phone: "+91 94770 06681",
       desk: "Maharashtra MIDC & Data Center Operations Desk (MMR / Pune)",
+    };
+  }
+
+  // 4. Delhi NCR / Northern Commercial Hub
+  if (
+    cityLower.includes("delhi") ||
+    cityLower.includes("noida") ||
+    cityLower.includes("gurgaon") ||
+    cityLower.includes("gurugram") ||
+    cityLower.includes("faridabad") ||
+    cityLower.includes("ghaziabad") ||
+    cityLower.includes("manesar") ||
+    cityLower.includes("bhiwadi") ||
+    cityLower.includes("sonipat") ||
+    cityLower.includes("panipat") ||
+    cityLower.includes("haryana")
+  ) {
+    return {
+      name: "Amitabh Roy",
+      title: "Regional Commercial Accounts & Operations Lead (Delhi NCR)",
+      email: "delhi.desk@advancecorporatesecurity.com",
+      phone: "+91 98310 12345",
+      desk: "Northern Region Commercial Procurement Desk",
+    };
+  }
+
+  // 5. Integrated Facility Management & Corporate Housekeeping
+  if (
+    serviceLower.includes("facility") ||
+    serviceLower.includes("housekeeping") ||
+    serviceLower.includes("pest") ||
+    serviceLower.includes("mep") ||
+    serviceLower.includes("cleaning") ||
+    serviceLower.includes("horticulture")
+  ) {
+    return {
+      name: "Ananya Roy",
+      title: "Head of Corporate Facility Management & Contracts",
+      email: "facility@advancecorporatesecurity.com",
+      phone: "+91 94770 06681",
+      desk: "Corporate Facility & Housekeeping Solutions Desk",
     };
   }
 
@@ -269,9 +274,9 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-    if (!email?.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (email?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return NextResponse.json(
-        { success: false, message: "A valid email address is required" },
+        { success: false, message: "Please provide a valid email address" },
         { status: 400 }
       );
     }
@@ -281,12 +286,11 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-    if (!message?.trim() || message.trim().length < 5) {
-      return NextResponse.json(
-        { success: false, message: "Please provide your requirement description (minimum 5 characters)" },
-        { status: 400 }
-      );
-    }
+    const cleanEmail = email?.trim() ? email.trim().toLowerCase() : "";
+    const resolvedMessage =
+      message?.trim() && message.trim().length >= 5
+        ? message.trim()
+        : `Requirement enquiry for ${service?.trim() || "workforce deployment"} in ${city?.trim() || "India"}.`;
 
     // ─── 3. Traceable Lead ID & Stable Taxonomy IDs ─────────
     // Enterprise Blueprint §1, §7, §13: Traceable lead ID, stable taxonomy IDs & CRM stage
@@ -361,10 +365,10 @@ export async function POST(req: NextRequest) {
         : name.trim();
 
     const sheetMessage = isItiFunnel
-      ? `[${cleanOrg || "Enterprise B2B"}${cleanTrade ? ` | ${cleanTrade}` : ""}${cleanZone ? ` | Zone: ${cleanZone}` : ""}] ${message.trim()}${
+      ? `[${cleanOrg || "Enterprise B2B"}${cleanTrade ? ` | ${cleanTrade}` : ""}${cleanZone ? ` | Zone: ${cleanZone}` : ""}] ${resolvedMessage}${
           landingUrl || landing_url ? ` | Page: ${landingUrl || landing_url}` : ""
         }`
-      : message.trim();
+      : resolvedMessage;
 
     const sheetLeadPayload = {
       type: isServiceInquiry ? "inquiry" : "contact",
@@ -383,7 +387,7 @@ export async function POST(req: NextRequest) {
       name: sheetLeadName,
       contactName: name.trim(),
       designation: designation?.trim() || "",
-      email: email.trim().toLowerCase(),
+      email: cleanEmail,
       phone: phone.trim(),
       organization: cleanOrg,
       gstin: gstin?.trim().toUpperCase() || "",
@@ -426,14 +430,14 @@ export async function POST(req: NextRequest) {
       leadId,
       name: name.trim(),
       designation: designation?.trim() || "",
-      email: email.trim().toLowerCase(),
+      email: cleanEmail || "callback-only@advancecorporatesecurity.com",
       phone: phone.trim(),
       organization: organization?.trim() || "",
       gstin: gstin?.trim().toUpperCase() || "",
       service: service?.trim() || "General Enquiry",
       city: city?.trim() || "",
       siteType,
-      message: message.trim(),
+      message: resolvedMessage,
       numberOfPosts,
       shiftCoverage,
       shiftType: shiftCoverage,

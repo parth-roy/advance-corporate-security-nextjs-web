@@ -12,29 +12,30 @@ import ComplianceShieldAndCorridors from "@/components/home/ComplianceShieldAndC
 import CorporateTrustSuite from "@/components/home/CorporateTrustSuite";
 import DynamicHomeFaqs from "@/components/home/DynamicHomeFaqs";
 import ClientMarquee from "@/components/common/ClientMarquee";
+import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 
 export const metadata: Metadata = {
-  title: "ISO 9001:2015 Certified Corporate Security & Facility Management in Eastern India & NCR",
+  title: "Blue-Collar Manpower, Soft IFM, ITI Technicians & PSARA Security | ACS India",
   description:
-    "Advance Corporate Security (ACS) — PSARA Licensed in West Bengal, Delhi, Jharkhand with nationwide deployment. ISO 9001:2015 certified. Security Guard Services, Corporate Housekeeping, Manpower Outsourcing across Eastern India, NCR & 500+ cities. Get free consultation.",
+    "Advance Corporate Security (ACS) — ISO 9001:2015 certified & multi-state PSARA licensed workforce partner. Deploy 5–500+ factory helpers, warehouse hamali, mechanized Soft IFM housekeeping, ITI electricians & security across West Bengal, Karnataka, Maharashtra, Delhi NCR & 850+ cities.",
   keywords: [
-    "security guards",
-    "facilities management",
+    "manpower outsourcing India",
+    "blue collar manpower agency",
+    "warehouse loading unloading hamali contractor",
+    "integrated facility management IFM",
+    "ITI technical manpower supply",
+    "factory workers staffing agency",
     "security guard company",
     "facility management services",
-    "building maintenance company",
-    "facility maintenance company",
-    "corporate security",
-    "facility management company",
-    "business security companies",
-    "iso facility management",
+    "manpower agency Bengaluru Karnataka",
+    "MIDC manpower contractor Maharashtra",
     "PSARA licensed security services India",
     "Advance Corporate Security",
   ],
   alternates: { canonical: siteConfig.url },
   openGraph: {
-    title: "Advance Corporate Security | PSARA Licensed Security & Facility Management",
-    description: "25+ years of trusted PSARA-licensed security and ISO-certified facility management services across Eastern India, NCR & 500+ cities. Serving Govt, Defence, Hospitals & Corporates.",
+    title: "Advance Corporate Security | Blue-Collar Manpower, IFM, ITI & PSARA Security",
+    description: "25+ years deploying verified blue-collar factory & warehouse workers, Soft IFM housekeeping, ITI technical staff, and PSARA security across West Bengal, Karnataka, Maharashtra & Pan-India.",
     url: siteConfig.url,
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630 }],
   },
@@ -57,9 +58,9 @@ const homeFaqs = [
       "Yes. Advance Corporate Security is ISO 9001:2015 certified, ensuring internationally recognized quality management standards in all our service deliveries — from security guard deployment to corporate housekeeping and manpower outsourcing.",
   },
   {
-    question: "Does ACS provide security and facility services across India?",
+    question: "Does ACS provide blue-collar manpower, facility management, and ITI staffing directly in Karnataka, Maharashtra & Pan-India?",
     answer:
-      "ACS provides integrated facility management, corporate housekeeping, and manpower outsourcing across major hubs including Kolkata, Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Bhubaneswar, and 500+ cities. Licensed security guarding is delivered directly in our licensed states and through empanelled, PSARA-compliant partner networks nationally.",
+      "Yes. ACS operates directly as an employer-of-record for blue-collar factory & warehouse manpower, loading/unloading (Hamali), Integrated Facility Management (IFM), housekeeping, MEP maintenance, and NCVT/SCVT ITI technical trades across Karnataka (Bengaluru HSR Regional Office, Peenya, Bidadi, Hoskote, Mysuru), Maharashtra (Mumbai, Pune, Chakan, Bhiwandi, Taloja, Nagpur), West Bengal, Delhi NCR & 850+ cities with 100% EPF, ESIC, LWF, and state minimum wage compliance.",
   },
   {
     question: "Who are the major clients of Advance Corporate Security?",
@@ -100,8 +101,35 @@ export default function HomePage() {
       {/* ===== ENTERPRISE TRUST BANNER (Static High-Contrast Grayscale Logos) ===== */}
       <EnterpriseTrustStrip />
 
-      {/* ===== CORE SERVICES ACCORDION GRID (Commented out per user request) ===== */}
-      {/* <CoreServicesAccordionGrid /> */}
+      {/* ===== FAST 30-SEC CALLBACK & REGIONAL HUB CRAWL STRIP ===== */}
+      <section className="py-6 bg-sky-50/70 border-b border-sky-100" aria-label="Fast callback and regional hubs">
+        <div className="container-acs space-y-4">
+          <QuickCallbackStrip />
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold uppercase tracking-wider text-navy">Active Regional Hubs &amp; Verticals:</span>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/location/state/west-bengal" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
+                West Bengal HQ Hubs
+              </Link>
+              <Link href="/location/state/karnataka" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
+                Karnataka &amp; Bengaluru (+91 93314 88999)
+              </Link>
+              <Link href="/location/state/maharashtra" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
+                Maharashtra MIDC (Mumbai / Pune / Bhiwandi)
+              </Link>
+              <Link href="/iti-technical-manpower" className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 hover:border-amber-400 font-semibold text-amber-900 transition">
+                ITI &amp; PM-SETU Technical Staffing
+              </Link>
+              <Link href="/services/integrated-facility-management" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
+                Soft IFM &amp; Housekeeping
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== CORE SERVICES ACCORDION GRID (Restored All-Rounder Pillars) ===== */}
+      <CoreServicesAccordionGrid />
 
       {/* ===== INTEGRATED SOLUTIONS SECTION (4-Card SLA Grid) ===== */}
       <IntegratedSolutionsSection />
