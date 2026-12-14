@@ -71,7 +71,6 @@ const navLinks: NavLinkItem[] = [
 
 const TOP_EMAILS = [
   "admin@advancecorporatesecurity.com",
-  "advancedcorporatesecurityj@gmail.com",
 ];
 
 interface MegaMenuItem {
@@ -415,12 +414,18 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Right item: Command Hub, GeM Empanelment & Multi-State PSARA */}
+          {/* Right item: Bengaluru Regional Desk + Command Hub & Multi-State PSARA */}
           <div className="flex items-center shrink-0 ml-3 sm:ml-4">
             <span className="text-white/95 font-medium text-[11px] sm:text-xs">
-              <span suppressHydrationWarning className="hidden xl:inline">24x7 Command Center: {primaryPhone} | GeM Empanelled | </span>
-              <span suppressHydrationWarning className="xl:hidden">Command Hub: {primaryPhone} | </span>
-              <span>Multi-State PSARA Licensed</span>
+              <a
+                href={`tel:${siteConfig.karnatakaPhone.replace(/[^+\d]/g, "")}`}
+                className="hidden lg:inline hover:text-sky-300 transition-colors"
+              >
+                Bengaluru Desk: {siteConfig.karnatakaPhone}
+              </a>
+              <span className="hidden lg:inline text-white/30 mx-1.5">|</span>
+              <span suppressHydrationWarning className="hidden xl:inline">24x7 Command Hub: {primaryPhone} | GeM SAC 998525</span>
+              <span suppressHydrationWarning className="xl:hidden">Command Hub: {primaryPhone}</span>
             </span>
           </div>
         </div>
@@ -551,40 +556,22 @@ export default function Header() {
               </svg>
             </button>
 
-            {/* Glowing Urgent Vacancies Button (Direct Job Seeker Magnet - Big & Bold on Mobile & Desktop) */}
+            {/* Subtle Careers Utility Link (kept distinct from B2B Get Quote CTA) */}
             <Link
               href="/careers"
-              onClick={() => trackEvent("job_apply", { source: "header_urgent_vacancies" })}
-              className="btn-urgent-glow inline-flex items-center gap-1.5 sm:gap-2 text-white font-roboto font-bold text-xs sm:text-xs xl:text-sm py-1.5 sm:py-2 px-3 sm:px-3.5 xl:px-4 rounded-xl shadow-md transition-all duration-200 active:scale-95 shrink-0 whitespace-nowrap cursor-pointer group"
-              title="Immediate & Urgent Job Vacancies Available Now"
-              aria-label="Urgent Job Vacancies - Apply Now"
+              onClick={() => trackEvent("job_apply", { source: "header_careers_utility" })}
+              className="hidden sm:inline-flex items-center gap-1 text-slate-600 hover:text-[#0d2458] font-roboto font-semibold text-xs xl:text-sm py-1.5 px-2.5 rounded-lg hover:bg-slate-100 transition-colors shrink-0 whitespace-nowrap"
+              title="Apply for Security, IFM & ITI Roles"
+              aria-label="ACS Careers and Vacancies"
             >
-              <span className="tracking-tight">Urgent Vacancies</span>
-
-              {/* HIRING NOW Pill Badge (Always visible - prominent on mobile & desktop) */}
-              <span className="inline-flex items-center text-[10px] bg-white/20 text-white border border-white/30 px-1.5 py-0.5 rounded-md font-extrabold uppercase tracking-wider shadow-2xs">
-                Hiring Now
-              </span>
+              <span>Careers</span>
             </Link>
 
-            {/* Post Job Button (Desktop & Tablet) */}
-            <Link
-              href="/post-job"
-              onClick={() => trackEvent("post_job_click", { source: "header_desktop" })}
-              className="hidden sm:inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white font-roboto font-semibold text-xs xl:text-sm py-2 px-3 xl:px-4 rounded-xl shadow-xs border border-sky-400/40 transition-all duration-200 active:scale-95 shrink-0 whitespace-nowrap cursor-pointer"
-              aria-label="Post a Job"
-            >
-              <svg className="w-3.5 h-3.5 text-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
-              </svg>
-              <span>Post Job</span>
-            </Link>
-
-            {/* Get Quote CTA */}
+            {/* Primary B2B Get Quote CTA */}
             <Link
               href="/quote"
               onClick={() => trackEvent("quote_request", { source: "header_cta" })}
-              className="btn-primary hidden sm:inline-flex text-xs xl:text-sm py-2 px-3.5 sm:px-4 xl:px-5 shrink-0 whitespace-nowrap font-bold shadow-xs hover:shadow-md transition-all active:scale-95"
+              className="btn-primary inline-flex text-xs xl:text-sm py-2 px-3 sm:px-4 xl:px-5 shrink-0 whitespace-nowrap font-bold shadow-xs hover:shadow-md transition-all active:scale-95"
               aria-label="Get a free corporate quote"
             >
               Get Quote
@@ -790,43 +777,36 @@ export default function Header() {
               </button>
             </div>
 
-            {/* Quick Action CTAs: Urgent Vacancies, Post Job, Get Quote */}
+            {/* Quick Action CTAs: Primary B2B Get Quote first, Job Portal secondary */}
             <div className="p-3 bg-slate-50/70 border-b border-gray-100 space-y-2">
-              <Link
-                href="/careers"
-                onClick={() => {
-                  trackEvent("job_apply", { source: "mobile_drawer_urgent_vacancies" });
-                  setMobileOpen(false);
-                }}
-                className="btn-urgent-glow w-full flex items-center justify-between py-2.5 px-3.5 rounded-xl text-white font-roboto font-bold text-sm shadow-md transition-all active:scale-[0.98]"
-              >
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping" />
-                  Urgent Vacancies
-                </span>
-                <span className="text-[10px] bg-white/20 text-white border border-white/30 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wide shadow-2xs">
-                  Hiring Now
-                </span>
-              </Link>
-
-              <Link
-                href="/post-job"
-                onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-roboto font-bold py-2.5 px-3 rounded-xl text-xs transition-all shadow-xs active:scale-[0.98]"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
-                </svg>
-                <span>Post Job</span>
-              </Link>
-
               <Link
                 href="/quote"
                 onClick={() => setMobileOpen(false)}
                 className="btn-primary w-full justify-center py-2.5 px-3 rounded-xl font-bold text-xs text-center shadow-xs active:scale-[0.98]"
               >
-                Get Quote
+                Get Corporate Quote
               </Link>
+
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/careers"
+                  onClick={() => {
+                    trackEvent("job_apply", { source: "mobile_drawer_careers" });
+                    setMobileOpen(false);
+                  }}
+                  className="flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-roboto font-semibold py-2 px-2.5 rounded-lg text-xs transition-colors"
+                >
+                  <span>Careers / Jobs</span>
+                </Link>
+
+                <Link
+                  href="/post-job"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-roboto font-semibold py-2 px-2.5 rounded-lg text-xs transition-colors"
+                >
+                  <span>Post a Role</span>
+                </Link>
+              </div>
             </div>
 
             {/* Navigation Collapsible Accordion List */}

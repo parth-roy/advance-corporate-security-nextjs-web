@@ -38,6 +38,8 @@ export function buildOrganizationSchema() {
         image: `${siteConfig.url}/images/acs-official-logo.avif`,
         description: siteConfig.description,
         foundingDate: String(siteConfig.foundedYear),
+        email: siteConfig.email,
+        telephone: "+91-93399-88999",
         taxID: siteConfig.gstin,
         founder: {
           "@type": "Person",
@@ -51,15 +53,18 @@ export function buildOrganizationSchema() {
           "Employees' State Insurance Act 1948 (ESIC 3.25%)",
           "West Bengal Minimum Wages Act 1948 (Zone A & Zone B Jan/Jul VDA Cycles)",
           "West Bengal Labour Welfare Fund (LWF)",
-          "Government e-Marketplace (GeM 4.0) Security & Manpower Procurement Guidelines",
+          "Government e-Marketplace (GeM 4.0) SAC 998525 Security & Manpower Procurement Guidelines",
+          "Blue-Collar Manpower Supply & Factory Contract Staffing",
+          "Industrial Housekeeping and Soft Integrated Facility Management (IFM)",
           "Warehouse Loading, Unloading, Hamali & Container Stuffing Contracting",
-          "Industrial HT/LT Panel Electricians, DG Operators & MEP Maintenance",
+          "MEP Utility Maintenance (HT/LT Electricians, Plumbers, HVAC & DG Operators)",
           "Factory, Karkhana & Manufacturing Floor Workforce Supply (Helpers, Welders, CNC Operators)",
           "Commercial Plumbing, STP/WTP Operation & Industrial Pipe Fitting",
           "HVAC, Chiller Plant & Cold Storage Refrigeration Maintenance Staffing",
           "Mechanized Housekeeping, Commercial Cleaning & Corporate Office Support (Peon/Pantry)",
           "Commercial Office Shifting, Warehouse Rack Dismantling & Heavy Machinery Rigging",
           "Grade-A Logistics & Industrial Park Security Protocols",
+          "Defence & PSU Site Deployment (HAL, Indian Air Force, Indian Navy, OFB, BSNL, ICMR)",
         ],
         areaServed: [
           { "@type": "AdministrativeArea", name: "West Bengal" },
@@ -97,6 +102,36 @@ export function buildOrganizationSchema() {
           postalCode: siteConfig.address.postalCode,
           addressCountry: siteConfig.address.addressCountry,
         },
+        department: [
+          {
+            "@type": "LocalBusiness",
+            name: "Advance Corporate Security — Bengaluru Regional Office",
+            telephone: "+91-93314-88999",
+            email: siteConfig.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: siteConfig.bengaluruAddress.streetAddress,
+              addressLocality: siteConfig.bengaluruAddress.addressLocality,
+              addressRegion: siteConfig.bengaluruAddress.addressRegion,
+              postalCode: siteConfig.bengaluruAddress.postalCode,
+              addressCountry: siteConfig.bengaluruAddress.addressCountry,
+            },
+          },
+          {
+            "@type": "LocalBusiness",
+            name: "Advance Corporate Security — Kolkata Head Office",
+            telephone: "+91-93399-88999",
+            email: siteConfig.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: siteConfig.address.streetAddress,
+              addressLocality: siteConfig.address.addressLocality,
+              addressRegion: siteConfig.address.addressRegion,
+              postalCode: siteConfig.address.postalCode,
+              addressCountry: siteConfig.address.addressCountry,
+            },
+          },
+        ],
         location: [
           {
             "@type": "Place",
@@ -1053,6 +1088,36 @@ export function buildKarnatakaStateHubGraphSchema() {
           postalCode: siteConfig.bengaluruAddress.postalCode,
           addressCountry: siteConfig.bengaluruAddress.addressCountry,
         },
+        department: [
+          {
+            "@type": "LocalBusiness",
+            name: "Advance Corporate Security — Bengaluru Regional Office",
+            telephone: "+91-93314-88999",
+            email: siteConfig.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: siteConfig.bengaluruAddress.streetAddress,
+              addressLocality: siteConfig.bengaluruAddress.addressLocality,
+              addressRegion: siteConfig.bengaluruAddress.addressRegion,
+              postalCode: siteConfig.bengaluruAddress.postalCode,
+              addressCountry: siteConfig.bengaluruAddress.addressCountry,
+            },
+          },
+          {
+            "@type": "LocalBusiness",
+            name: "Advance Corporate Security — Kolkata Head Office",
+            telephone: "+91-93399-88999",
+            email: siteConfig.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: siteConfig.address.streetAddress,
+              addressLocality: siteConfig.address.addressLocality,
+              addressRegion: siteConfig.address.addressRegion,
+              postalCode: siteConfig.address.postalCode,
+              addressCountry: siteConfig.address.addressCountry,
+            },
+          },
+        ],
         location: [
           {
             '@type': 'Place',

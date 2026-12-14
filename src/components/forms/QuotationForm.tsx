@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { siteConfig } from "@/lib/config";
+import { getCityBySlug } from "@/lib/cities";
 import { trackEvent } from "@/lib/analytics";
 import { useCity } from "@/context/CityContext";
 
@@ -56,12 +57,49 @@ interface AuditFormErrors {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/** Build a dynamic API base that falls back gracefully in local dev */
-function resolveApiBase(): string {
-  if (typeof window !== "undefined" && window.location.hostname === "localhost") {
-    return process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-  }
-  return process.env.NEXT_PUBLIC_API_URL || siteConfig.apiUrl;
+const SERVICE_SLUG_TO_OPTION: Record<string, string> = {
+  "security-guard": "Security Guards",
+  "security-safety": "Security Guards",
+  "armed-guard": "Armed Guards",
+  "event-security": "Event Security",
+  "industrial-security": "Industrial Security",
+  "executive-protection": "Executive VIP Protection",
+  "night-patrol": "Night Patrolling",
+  "cctv-surveillance": "Surveillance CCTV",
+  "fire-fighting": "Fire Fighting Safety",
+  "warehouse-manpower-supply": "Warehouse Manpower & Pickers",
+  "industrial-factory-workers": "Factory Workers & Machine Operators",
+  "loading-unloading-labour": "Loading Unloading Hamali",
+  "commercial-shifting-relocation-labour": "Commercial Shifting & Machinery Rigging",
+  "manpower-outsourcing": "Manpower Outsourcing",
+  "placement-services": "Manpower Outsourcing",
+  "industrial-electrician-contractors": "Industrial Electricians & DG Operators",
+  "commercial-plumbing-contractors": "Commercial Plumbers & STP/WTP",
+  "hvac-ac-maintenance-staffing": "HVAC & Cold Storage Techs",
+  "carpentry-painting-civil-labour": "Carpentry Painting & Civil Labour",
+  "office-support-peon-pantry-staff": "Office Peon Pantry & Dispatch",
+  "facility-management": "Facility Management",
+  "integrated-facility-management": "Facility Management",
+  "corporate-housekeeping": "Corporate Housekeeping",
+  "pest-control": "Pest Control",
+  "mep-maintenance": "MEP Maintenance",
+  "horticulture": "Horticulture Landscaping",
+  "payroll-management": "Payroll Compliance",
+};
+
+function resolveCityLabelFromQuery(): string | null {
+  if (typeof window === "undefined") return null;
+  const rawCity = new URLSearchParams(window.location.search).get("city")?.trim();
+  if (!rawCity) return null;
+  const matched = getCityBySlug(rawCity.toLowerCase());
+  return matched ? `${matched.name}, ${matched.state}` : rawCity;
+}
+
+function resolveServiceFromQuery(): string | null {
+  if (typeof window === "undefined") return null;
+  const rawService = new URLSearchParams(window.location.search).get("service")?.trim();
+  if (!rawService) return null;
+  return SERVICE_SLUG_TO_OPTION[rawService.toLowerCase()] || rawService;
 }
 
 // ─── Toast Component ──────────────────────────────────────────────────────────
@@ -179,12 +217,19 @@ export function EnterpriseQuotationForm() {
   const lastAutoLocationRef = useRef<string>("");
 
   useEffect(() => {
-    const cityLabel = `${currentCity.name}, ${currentCity.state}`;
+    const queryCityLabel = resolveCityLabelFromQuery();
+    const queryService = resolveServiceFromQuery();
+    const cityLabel = queryCityLabel || `${currentCity.name}, ${currentCity.state}`;
     setFormData((prev) => {
-      if (!prev.pinCode || prev.pinCode === lastAutoLocationRef.current) {
-        return { ...prev, pinCode: cityLabel };
-      }
-      return prev;
+      const nextPinCode =
+        queryCityLabel && (!prev.pinCode || prev.pinCode === lastAutoLocationRef.current)
+          ? queryCityLabel
+          : !prev.pinCode || prev.pinCode === lastAutoLocationRef.current
+            ? cityLabel
+            : prev.pinCode;
+      const nextService = !prev.serviceType && queryService ? queryService : prev.serviceType;
+      if (nextPinCode === prev.pinCode && nextService === prev.serviceType) return prev;
+      return { ...prev, pinCode: nextPinCode, serviceType: nextService };
     });
     lastAutoLocationRef.current = cityLabel;
   }, [currentCity.name, currentCity.state]);
@@ -1120,10 +1165,11 @@ export function FreeSiteAuditForm() {
   const lastAutoCityRef = useRef<string>("");
 
   useEffect(() => {
-    const cityLabel = `${currentCity.name}, ${currentCity.state}`;
+    const queryCityLabel = resolveCityLabelFromQuery();
+    const cityLabel = queryCityLabel || `${currentCity.name}, ${currentCity.state}`;
     setFormData((prev) => {
-      if (!prev.city || prev.city === lastAutoCityRef.current) {
-        return { ...prev, city: cityLabel };
+      if ((queryCityLabel || !prev.city) || prev.city === lastAutoCityRef.current) {
+        return prev.city === cityLabel ? prev : { ...prev, city: cityLabel };
       }
       return prev;
     });
@@ -1202,12 +1248,13 @@ export function FreeSiteAuditForm() {
     setIsSubmitting(true);
     setToast(null);
 
-    const endpoint = `${resolveApiBase()}/api/contact`;
+    const endpoint = "/api/contact";
 
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
+      const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -1215,9 +1262,15 @@ export function FreeSiteAuditForm() {
           name: formData.name.trim(),
           phone: formData.phone.trim(),
           city: formData.city.trim(),
+          siteType: formData.siteType || undefined,
           service: `Free Security Site Audit — ${formData.siteType || "Site type not specified"}`,
           message: `FREE SITE AUDIT REQUEST. Site type: ${formData.siteType || "Not specified"}. Location: ${formData.city.trim()}.`,
           formType: "free_site_audit",
+          source: "Free Site Security Audit Funnel",
+          utm_source: urlParams?.get("utm_source") || "",
+          utm_medium: urlParams?.get("utm_medium") || "",
+          utm_campaign: urlParams?.get("utm_campaign") || "",
+          landingUrl: typeof window !== "undefined" ? window.location.href : "",
         }),
         signal: controller.signal,
       });

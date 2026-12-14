@@ -6,6 +6,7 @@ import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd } from "@/li
 import ClientMarquee from "@/components/common/ClientMarquee";
 import ComplianceTrustSection from "@/components/common/ComplianceTrustSection";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
+import AcsFactSheet from "@/components/common/AcsFactSheet";
 
 export const metadata: Metadata = {
   title: "About Us — 25 Years of Trusted Security & Facility Management",
@@ -357,6 +358,9 @@ export default function AboutPage() {
 
       {/* Enterprise Statutory Compliance & Trust Architecture */}
       <ComplianceTrustSection />
+
+      {/* Verified Enterprise & AI Search Fact Sheet */}
+      <AcsFactSheet />
 
       {/* CTA */}
       <section className="section-py bg-navy text-white text-center">

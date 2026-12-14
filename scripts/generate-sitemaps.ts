@@ -26,6 +26,7 @@ import {
   getItiStatesSummary,
   getItiZoneHubs,
 } from "../src/lib/data/iti-locations.ts";
+import { BENGALURU_MONEY_PAGE_SLUGS } from "../src/lib/data/bengaluru-money-pages.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, "../public");
@@ -375,8 +376,15 @@ async function main() {
     `✅ sitemap-maharashtra.xml generated (${mhUrls.length} URLs across ${mhCities.length} MH hubs / ${indexableMhCities.length} quality-gated service hubs)`
   );
 
-  // 11c. Karnataka Priority State Sitemap (City Hubs + non-combo Service×City URLs; zero overlap with combos-ka)
+  // 11c. Karnataka Priority State Sitemap (Money Pages + City Hubs + non-combo Service×City URLs)
   const kaUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+  for (const moneySlug of BENGALURU_MONEY_PAGE_SLUGS) {
+    kaUrls.push({
+      loc: `${BASE_URL}/services/${moneySlug}`,
+      priority: "0.98",
+      changefreq: "weekly",
+    });
+  }
   for (const city of kaCities) {
     kaUrls.push({
       loc: `${BASE_URL}/location/${city.slug}`,
@@ -413,10 +421,10 @@ async function main() {
   const coreB2BIndustries = ACS_INDUSTRIES.filter((ind) =>
     [
       "industrial-zones",
-      "logistics-warehouses",
-      "it-tech-parks",
-      "hospitals-healthcare",
-      "commercial-offices",
+      "warehouses",
+      "corporate",
+      "hospitals",
+      "msme-karkhanas",
     ].includes(ind.slug)
   );
 
@@ -450,15 +458,18 @@ async function main() {
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-mh-matrix.xml"), generateUrlXml(mhMatrixUrls), "utf8");
   console.log(`✅ sitemap-mh-matrix.xml generated (${mhMatrixUrls.length} focused MH 3-tier B2B URLs)`);
 
-  // 12. West Bengal 3-Tier Matrix: Partition 1 — Security (8 Services × 65 Core WB Hubs × 15 Industries)
+  // 12. West Bengal Focused 3-Tier Matrix: Partition 1 — Core Security Services × Core WB Hubs × Core B2B Industries
+  const wbSecCoreServices = securityServices.filter((s) =>
+    ["security-guard", "armed-guard", "industrial-security", "surveillance-cctv"].includes(s.slug)
+  );
   const wbMatrixSecUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of securityServices) {
+  for (const s of wbSecCoreServices) {
     for (const city of coreIndustrialWbCities) {
-      for (const ind of ACS_INDUSTRIES) {
+      for (const ind of coreB2BIndustries) {
         wbMatrixSecUrls.push({
           loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
-          priority: city.tier === 1 ? "0.85" : "0.75",
-          changefreq: "monthly",
+          priority: city.tier === 1 ? "0.90" : "0.80",
+          changefreq: "weekly",
         });
       }
     }
@@ -468,17 +479,20 @@ async function main() {
     generateUrlXml(wbMatrixSecUrls),
     "utf8"
   );
-  console.log(`✅ sitemap-wb-matrix-security.xml generated (${wbMatrixSecUrls.length} URLs)`);
+  console.log(`✅ sitemap-wb-matrix-security.xml generated (${wbMatrixSecUrls.length} focused URLs)`);
 
-  // 13. West Bengal 3-Tier Matrix: Partition 2 — Facility & MEP (9 Services × 65 Core WB Hubs × 15 Industries)
+  // 13. West Bengal Focused 3-Tier Matrix: Partition 2 — Core IFM & MEP Services × Core WB Hubs × Core B2B Industries
+  const wbFacCoreServices = facilityServices.filter((s) =>
+    ["housekeeping", "janitorial", "mep-maintenance", "pest-control"].includes(s.slug)
+  );
   const wbMatrixFacUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of facilityServices) {
+  for (const s of wbFacCoreServices) {
     for (const city of coreIndustrialWbCities) {
-      for (const ind of ACS_INDUSTRIES) {
+      for (const ind of coreB2BIndustries) {
         wbMatrixFacUrls.push({
           loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
-          priority: city.tier === 1 ? "0.85" : "0.75",
-          changefreq: "monthly",
+          priority: city.tier === 1 ? "0.90" : "0.80",
+          changefreq: "weekly",
         });
       }
     }
@@ -488,18 +502,26 @@ async function main() {
     generateUrlXml(wbMatrixFacUrls),
     "utf8"
   );
-  console.log(`✅ sitemap-wb-matrix-facility.xml generated (${wbMatrixFacUrls.length} URLs)`);
+  console.log(`✅ sitemap-wb-matrix-facility.xml generated (${wbMatrixFacUrls.length} focused URLs)`);
 
-  // 14. West Bengal 3-Tier Matrix: Partition 3 — Blue-Collar Manpower & Horticulture (9 Services × 65 Core WB Hubs × 15 Industries)
-  const otherWbServices = [...manpowerServices, ...horticultureServices];
+  // 14. West Bengal Focused 3-Tier Matrix: Partition 3 — Core Manpower Services × Core WB Hubs × Core B2B Industries
+  const wbManCoreServices = manpowerServices.filter((s) =>
+    [
+      "warehouse-manpower-supply",
+      "industrial-factory-workers",
+      "loading-unloading-labour",
+      "industrial-electrician-contractors",
+      "manpower-outsourcing",
+    ].includes(s.slug)
+  );
   const wbMatrixManUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of otherWbServices) {
+  for (const s of wbManCoreServices) {
     for (const city of coreIndustrialWbCities) {
-      for (const ind of ACS_INDUSTRIES) {
+      for (const ind of coreB2BIndustries) {
         wbMatrixManUrls.push({
           loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
-          priority: city.tier === 1 ? "0.85" : "0.75",
-          changefreq: "monthly",
+          priority: city.tier === 1 ? "0.90" : "0.80",
+          changefreq: "weekly",
         });
       }
     }
@@ -509,7 +531,7 @@ async function main() {
     generateUrlXml(wbMatrixManUrls),
     "utf8"
   );
-  console.log(`✅ sitemap-wb-matrix-manpower.xml generated (${wbMatrixManUrls.length} URLs)`);
+  console.log(`✅ sitemap-wb-matrix-manpower.xml generated (${wbMatrixManUrls.length} focused URLs)`);
 
   // 15. Track A ITI Technical Manpower Sharded Sitemaps (Wave-Gated, capped <= 5,000 URLs each)
   const itiFullMatrix = process.env.ITI_FULL_MATRIX === "true";

@@ -83,6 +83,17 @@ export default function FloatingContact() {
 
       {/* Desktop Floating Badges (Right Side) */}
       <div className="hidden md:flex fixed bottom-6 right-6 z-[60] flex-col gap-3.5 items-end">
+        {/* Sticky 24-Hour Manpower Quote CTA */}
+        <Link
+          href="/quote"
+          onClick={() => trackEvent("quote_request", { source: "floating_desktop" })}
+          className="inline-flex items-center gap-2 rounded-full bg-[#da1e25] hover:bg-[#b8161c] text-white font-roboto font-extrabold text-xs px-4 py-2.5 shadow-[0_8px_25px_rgba(218,30,37,0.35)] hover:-translate-y-0.5 border border-white/20 transition-all duration-200"
+          aria-label="Get a 24-Hour Manpower Quote"
+        >
+          <FileText className="w-4 h-4 text-white shrink-0" />
+          <span>24-Hr Quote</span>
+        </Link>
+
         {/* Email Badge */}
         <div className="relative group flex items-center">
           <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-slate-900/90 backdrop-blur-xs px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-lg transition-all group-hover:opacity-100 group-hover:-translate-x-1">

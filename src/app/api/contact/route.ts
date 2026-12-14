@@ -34,7 +34,7 @@ function isRateLimited(ip: string): boolean {
 
 // ─── Lead Ownership Routing Engine ───────────────────────────
 // Enterprise Blueprint §1, §7, §13: Assign traceable internal account owner
-export interface InternalLeadOwner {
+interface InternalLeadOwner {
   name: string;
   title: string;
   email: string;
@@ -42,7 +42,7 @@ export interface InternalLeadOwner {
   desk: string;
 }
 
-export function assignLeadOwner(params: {
+function assignLeadOwner(params: {
   city?: string;
   service?: string;
   formType?: string;
@@ -419,7 +419,7 @@ export async function POST(req: NextRequest) {
       landingUrl: landingUrl || landing_url || body.landingUrl || "",
     };
 
-    syncToGoogleSheetsBackground(sheetLeadPayload);
+    const sheetsSyncPromise = syncToGoogleSheetsBackground(sheetLeadPayload);
 
     // ─── 5. Forward to Backend API ───────────────────────────
     const backendUrl = process.env.BACKEND_INTERNAL_URL || "http://localhost:4000";
@@ -446,6 +446,7 @@ export async function POST(req: NextRequest) {
       statutoryResponsibility,
       assignedOwner: assignedOwner.name,
       ownerDesk: assignedOwner.desk,
+      ownerEmail: assignedOwner.email,
       slaTarget,
       utm_source: utm_source || body.utmSource || "",
       utm_medium: utm_medium || body.utmMedium || "",
@@ -505,7 +506,27 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Graceful response with traceable lead metadata
+    // Backend failed or returned non-2xx: log diagnostics and verify Sheets fallback succeeded
+    if (backendRes && !backendRes.ok) {
+      const errBody = await backendRes.text().catch(() => "");
+      console.error(
+        `[API/contact] Backend ${backendPath} returned HTTP ${backendRes.status} for lead ${leadId}:`,
+        errBody.slice(0, 300)
+      );
+    }
+
+    const sheetsSaved = await sheetsSyncPromise;
+    if (!sheetsSaved) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: `We could not register your request automatically. Please call our Operations Desk directly at ${assignedOwner.phone}.`,
+        },
+        { status: 502 }
+      );
+    }
+
+    // Sheets fallback confirmed: return traceable lead metadata
     return NextResponse.json({
       success: true,
       message: "Your message has been delivered to ACS operations team!",
@@ -531,7 +552,7 @@ export async function POST(req: NextRequest) {
   } catch (err: unknown) {
     console.error("[API/contact] Internal error:", err);
     return NextResponse.json(
-      { success: false, message: "Unable to send message right now. Please call us directly at +91 94770 06681." },
+      { success: false, message: "Unable to send message right now. Please call us directly at +91 93399 88999." },
       { status: 500 }
     );
   }

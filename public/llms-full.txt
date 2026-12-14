@@ -82,9 +82,9 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Peenya Industrial Area (Phases 1–4)](https://advancecorporatesecurity.com/industrial-parks/peenya-industrial-area)`
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Devanahalli KIADB Aerospace Park & SEZ](https://advancecorporatesecurity.com/industrial-parks/devanahalli-aerospace-park)`
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Vasanthanarasapura Industrial Area (Tumakuru / CBIC Node)](https://advancecorporatesecurity.com/industrial-parks/vasanthanarasapura-industrial-park)`
-- `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Bidadi Industrial Area (Toyota Manufacturing Hub)](https://advancecorporatesecurity.com/industrial-parks/bidadi-industrial-area)`
+- `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Bidadi & Harohalli Industrial Area (KIADB Auto & Plastics Hub)](https://advancecorporatesecurity.com/industrial-parks/bidadi-industrial-area)`
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Bommasandra – Jigani Industrial Complex](https://advancecorporatesecurity.com/industrial-parks/bommasandra-jigani-complex)`
-- `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Narasapura Industrial Area (Kolar Auto Cluster)](https://advancecorporatesecurity.com/industrial-parks/narasapura-industrial-area)`
+- `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Narasapura – Vemagal – Hoskote Auto & Logistics Cluster (Kolar – NH-75)](https://advancecorporatesecurity.com/industrial-parks/narasapura-industrial-area)`
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Dharwad KIADB Mega Cluster / Belur Industrial Area](https://advancecorporatesecurity.com/industrial-parks/dharwad-bmic-mega-cluster)`
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Baikampady Industrial Area (Mangaluru Port)](https://advancecorporatesecurity.com/industrial-parks/baikampady-industrial-area)`
 - `[Advance Corporate Security]` -- `[servesIndustrySector]` --> `[Construction Sites & Infrastructure Projects](https://advancecorporatesecurity.com/sectors/construction)`

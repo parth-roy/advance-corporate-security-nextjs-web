@@ -206,7 +206,7 @@ export function generateCityHubFaqs(cityName: string, stateName: string): FAQ[] 
         stateName.toLowerCase().includes("karnataka")
           ? "Karnataka & Bengaluru direct operations helpline at +91 93314 88999 (or National Command Desk +91 93399 88999)"
           : "24×7 helpdesk at +91 93399 88999 / +91 79801 47044"
-      } or emailing advancedcorporatesecurityj@gmail.com. ACS delivers itemized commercial proposals within 24–48 hours, complete with state minimum wage reconciliations, statutory compliance dossiers, and client reference letters.`
+      } or emailing admin@advancecorporatesecurity.com. ACS delivers itemized commercial proposals within 24–48 hours, complete with state minimum wage reconciliations, statutory compliance dossiers, and client reference letters.`
     },
   ];
 }

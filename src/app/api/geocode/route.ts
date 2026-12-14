@@ -45,7 +45,7 @@ function getCleanName(input: string): string {
   return CITY_ALIASES[clean] || clean;
 }
 
-export function matchAcsCity(
+function matchAcsCity(
   candidates: (string | null | undefined)[],
   stateName?: string | null
 ): ACSCity | null {

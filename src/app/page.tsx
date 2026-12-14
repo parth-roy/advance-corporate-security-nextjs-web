@@ -4,7 +4,7 @@ import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import HeroSection from "@/components/home/HeroSection";
-import DynamicGeoFactBox from "@/components/home/DynamicGeoFactBox";
+import AcsFactSheet from "@/components/common/AcsFactSheet";
 import CoreServicesAccordionGrid from "@/components/home/CoreServicesAccordionGrid";
 import IntegratedSolutionsSection from "@/components/home/IntegratedSolutionsSection";
 import EnterpriseTrustStrip from "@/components/home/EnterpriseTrustStrip";
@@ -15,27 +15,26 @@ import ClientMarquee from "@/components/common/ClientMarquee";
 import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 
 export const metadata: Metadata = {
-  title: "Blue-Collar Manpower, Soft IFM, ITI Technicians & PSARA Security | ACS India",
+  title: "PSARA Security, IFM & Blue-Collar Manpower | Kolkata, WB & India",
   description:
-    "Advance Corporate Security (ACS) — ISO 9001:2015 certified & multi-state PSARA licensed workforce partner. Deploy 5–500+ factory helpers, warehouse hamali, mechanized Soft IFM housekeeping, ITI electricians & security across West Bengal, Karnataka, Maharashtra, Delhi NCR & 850+ cities.",
+    "Advance Corporate Security (ACS) — ISO 9001:2015 certified & multi-state PSARA licensed workforce partner headquartered in Kolkata, West Bengal. Deploy PSARA security guards, corporate housekeeping (Soft IFM), factory & warehouse manpower, and ITI technicians across Kolkata, Dankuni, Haldia, Bengaluru, Mumbai/Pune, Delhi NCR & 850+ cities.",
   keywords: [
+    "security guard company in Kolkata",
+    "PSARA licensed security West Bengal",
+    "facility management services Kolkata",
     "manpower outsourcing India",
     "blue collar manpower agency",
     "warehouse loading unloading hamali contractor",
     "integrated facility management IFM",
     "ITI technical manpower supply",
-    "factory workers staffing agency",
-    "security guard company",
-    "facility management services",
     "manpower agency Bengaluru Karnataka",
     "MIDC manpower contractor Maharashtra",
-    "PSARA licensed security services India",
     "Advance Corporate Security",
   ],
   alternates: { canonical: siteConfig.url },
   openGraph: {
-    title: "Advance Corporate Security | Blue-Collar Manpower, IFM, ITI & PSARA Security",
-    description: "25+ years deploying verified blue-collar factory & warehouse workers, Soft IFM housekeeping, ITI technical staff, and PSARA security across West Bengal, Karnataka, Maharashtra & Pan-India.",
+    title: "Advance Corporate Security | PSARA Security, IFM & Manpower (Kolkata, WB & India)",
+    description: "25+ years deploying PSARA security guards, Soft IFM corporate housekeeping, blue-collar factory & warehouse workers, and ITI technicians across Kolkata, West Bengal, Karnataka, Maharashtra & Pan-India.",
     url: siteConfig.url,
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630 }],
   },
@@ -114,6 +113,9 @@ export default function HomePage() {
               <Link href="/location/state/karnataka" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
                 Karnataka &amp; Bengaluru (+91 93314 88999)
               </Link>
+              <Link href="/services/blue-collar-manpower-bengaluru" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
+                Blue-Collar Manpower Bengaluru
+              </Link>
               <Link href="/location/state/maharashtra" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
                 Maharashtra MIDC (Mumbai / Pune / Bhiwandi)
               </Link>
@@ -139,6 +141,9 @@ export default function HomePage() {
 
       {/* ===== CORPORATE TRUST & SOLUTIONS SUITE ===== */}
       <CorporateTrustSuite />
+
+      {/* ===== QUOTABLE ENTERPRISE & GEO FACT SHEET ===== */}
+      <AcsFactSheet compact />
 
       {/* ===== ABOUT STRIP (Commented out per user request) ===== */}
       {/*

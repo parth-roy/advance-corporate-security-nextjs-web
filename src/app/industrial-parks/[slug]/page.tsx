@@ -56,8 +56,8 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${park.name} Security & Gate Management | ACS`;
-  const description = `${park.heroHeadline} 24/7 gatehouse SOPs, weighbridge shrinkage prevention, and 100% West Bengal Zone A wage compliance.`;
+  const title = `${park.name} Manpower, Facility & Gate Security | ACS`;
+  const description = `${park.heroHeadline} 24/7 compliance, PF/ESIC payroll, and ${park.statutoryCompliance.minimumWageZone} staffing.`;
   const canonical = `${siteConfig.url}/industrial-parks/${slug}`;
 
   return {

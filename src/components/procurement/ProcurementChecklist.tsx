@@ -213,7 +213,7 @@ export default function ProcurementChecklist() {
       "------------------------------------------------------------------",
       "Statutory Advisory by Advance Corporate Security (ACS)",
       "PSARA Form-V Licensed • ISO 9001:2015 Certified",
-      "Official Hotline: +91 94770 06681 | Email: advancedcorporatesecurityj@gmail.com",
+      "Official Hotline: +91 93399 88999 | Email: admin@advancecorporatesecurity.com",
       "Web: https://advancecorporatesecurity.com/procurement/agency-comparison",
       "==================================================================",
     ];

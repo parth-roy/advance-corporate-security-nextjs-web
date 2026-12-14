@@ -31,6 +31,11 @@ const FEATURED_ENTERPRISE_CLIENTS = [
     logo: "/images/clients/bsnl.png",
   },
   {
+    name: "Indian Navy",
+    tag: "Ministry of Defence",
+    logo: "/images/clients/indian-navy.jpeg",
+  },
+  {
     name: "Ordnance Factory Board",
     tag: "Defence Production",
     logo: "/images/clients/ofb.jpeg",
@@ -61,7 +66,7 @@ export default function EnterpriseTrustStrip() {
           </div>
 
           {/* Static High-Contrast Grayscale Enterprise Strip */}
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 flex-1">
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3 flex-1">
             {FEATURED_ENTERPRISE_CLIENTS.map((client) => (
               <div
                 key={client.name}

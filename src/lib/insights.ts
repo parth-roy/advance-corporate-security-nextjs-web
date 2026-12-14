@@ -243,6 +243,142 @@ export const ACS_INSIGHTS: InsightArticle[] = [
       ],
     },
   },
+  {
+    slug: "karnataka-minimum-wages-pf-esic-factory-cost-breakdown-2026",
+    title: "2026 Karnataka Minimum Wages & PF/ESIC Cost Breakdown for Factory & Warehouse Manpower",
+    excerpt:
+      "Line-by-line cost analysis under Government of Karnataka Notification No. KAE 411 LWA 2023 (April 2026 – March 2027) covering Zone 1 Bengaluru, Zone 2 Mysuru/Tumakuru, Zone 3 KIADB nodes, EPF 13%, ESIC 3.25%, Bonus 8.33%, Gratuity, and KLWF.",
+    date: "2026-12-14",
+    readTime: "7 min read",
+    category: "Regulatory Compliance",
+    author: {
+      name: "Raghavendra Kulkarni",
+      role: "Regional Operations & Industrial Staffing Lead (Karnataka), ACS HSR Layout",
+    },
+    keywords: [
+      "Karnataka Minimum Wages 2026 factory manpower",
+      "Bengaluru Zone 1 blue collar cost breakdown",
+      "PF ESIC statutory calculation Karnataka contract staffing",
+      "KAE 411 LWA 2023 minimum wage engineering",
+      "KLWF Karnataka Labour Welfare Fund 2026",
+    ],
+    content: {
+      lead: "For MNC plant heads, HR managers, and 3PL warehouse directors in Bengaluru, Bommasandra, Peenya, Bidadi, and Narasapura, evaluating contractor quotations requires transparent visibility into Government of Karnataka Minimum Wages Notification No. KAE 411 LWA 2023 (April 2026 – March 2027). Any agency quoting below statutory floor rates creates immediate back-pay and EPFO/ESIC penalty exposure for the Principal Employer.",
+      sections: [
+        {
+          heading: "1. Karnataka Zonal Wage Floor (April 2026 – March 2027 VDA Cycle)",
+          body: [
+            "Zone 1 (Greater Bengaluru Authority / BBMP): Unskilled ₹24,407/month (₹939/day), Semi-Skilled ₹26,745/month (₹1,029/day), Skilled ₹29,316/month (₹1,128/day), and Highly Skilled ₹32,145/month (₹1,236/day) inclusive of ₹1,031 VDA.",
+            "Zone 2 (Mysuru, Hubballi-Dharwad, Mangaluru, Belagavi & notified industrial belts like Bidadi/Narasapura): Unskilled ₹22,282/month (₹857/day), Semi-Skilled ₹24,407/month, Skilled ₹26,745/month, and Highly Skilled ₹29,316/month.",
+            "Zone 3 (Rest of Karnataka & Greenfield Taluks): Unskilled ₹20,350/month (₹783/day), Semi-Skilled ₹22,282/month, Skilled ₹24,407/month, and Highly Skilled ₹26,745/month.",
+          ],
+          callout: {
+            title: "ESIC vs. Workmen's Compensation Threshold",
+            text: "Where monthly wages exceed the statutory ₹21,000 ESIC ceiling (such as Zone 1 & Zone 2 industrial slabs), compliant Karnataka contracts substitute 3.25% ESIC with mandatory Workmen's Compensation (WC) & Group Personal Accident (GPA) coverage (~2.00%) so factory floor workers remain medically & legally protected.",
+          },
+        },
+        {
+          heading: "2. Mandatory Employer Statutory Multipliers Above Basic + VDA",
+          body: [
+            "Every compliant Karnataka manpower billing sheet must itemize: 13.00% Employer EPF (3.67% PF + 8.33% EPS + 0.50% EDLI + 0.50% Admin charges), 3.25% ESIC (or WC/GPA policy where wages exceed ₹21,000), 8.33% Statutory Bonus under Payment of Bonus Act, 4.81% Gratuity provisioning, and annual Karnataka Labour Welfare Fund (KLWF: ₹100 employer + ₹50 employee remitted annually in January).",
+            "Red flag during vendor selection: quotes offering 'all-inclusive' fixed monthly rates below Zone 1/Zone 2 Basic + VDA plus mandatory statutory heads almost always indicate cash off-roll payouts, missing UAN deposits, or under-declared wages.",
+          ],
+          keyTakeaways: [
+            "Always match contractor quotes against Zone 1 (Bengaluru) or Zone 2/3 district schedules before signing.",
+            "Demand monthly UAN-seeded EPF ECR lines + TRRN bank debit proofs with every invoice.",
+            "Verify valid CLRA Form-V license registration with the Karnataka Labour Department.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "clra-principal-employer-liability-karnataka-factories-2026",
+    title: "CLRA & EPF Section 7A Principal Employer Liability Shield in Karnataka Industrial Plants",
+    excerpt:
+      "How manufacturing occupiers and HR heads in Peenya, Bommasandra, Devanahalli, and Bidadi eliminate joint-and-several EPF, ESIC, and CLRA Section 21(4) default liability when engaging contract workers.",
+    date: "2026-12-14",
+    readTime: "6 min read",
+    category: "Regulatory Compliance",
+    author: {
+      name: "ACS Statutory & Labor Law Desk",
+      role: "Karnataka CLRA & Industrial Relations Advisory",
+    },
+    keywords: [
+      "CLRA Section 21(4) Karnataka factory",
+      "Principal Employer compliance audit Bengaluru",
+      "EPF Section 7A Peenya Bommasandra factories",
+      "Form V CLRA license Karnataka contractor",
+    ],
+    content: {
+      lead: "Rapid capacity expansion across KIADB parks in Peenya, Devanahalli Aerospace Park, Bommasandra-Jigani, Bidadi, and Narasapura depends heavily on contract helpers, ITI technicians, and logistics manpower. Under Section 21(4) of the Contract Labour (Regulation & Abolition) Act, 1970 and EPF Section 7A, the Principal Employer remains financially responsible if any contractor defaults on wages or statutory filings.",
+      sections: [
+        {
+          heading: "1. Four Audit Failures Most Common in Bengaluru Industrial Belts",
+          body: [
+            "Common audit breakdowns include missing Form-V endorsement on the Principal Employer's CLRA Registration Certificate (Form-I), deploying contractors who sub-contract workers informally, failing to maintain biometric attendance and Form XVI/XVII wage registers, and accepting lump-sum EPF challans without site-wise employee UAN verification.",
+            "During OEM customer ESG/EHS audits (especially automotive, aerospace, and biopharma exports), missing EPF TRRN proofs or delayed salary disbursements on the 7th/10th trigger immediate vendor corrective actions.",
+          ],
+        },
+        {
+          heading: "2. Implementing a Monthly Zero-Liability Compliance Checklist",
+          body: [
+            "Ensure Aadhaar, PAN, bank account, and UAN KYC are captured prior to Day-1 factory gate entry.",
+            "Lock invoice payment releases to submission of the prior month's employee-wise ECR sheet, bank TRRN confirmation, ESIC/WC premium proof, and KLWF annual compliance receipt.",
+            "ACS operates directly on its own employer PF/ESIC codes from our HSR Layout Bengaluru regional office, providing clean transition onboarding when taking over existing factory or warehouse workforces.",
+          ],
+          keyTakeaways: [
+            "Never onboard an agency that relies on unregistered local sub-contractors.",
+            "Enforce invoice-linked monthly UAN + TRRN verification for 100% Principal Employer protection.",
+            "ACS supports seamless 7–10 day worker migration onto compliant payroll without shift interruption.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "mechanized-industrial-housekeeping-soft-ifm-bengaluru",
+    title: "Mechanized Industrial Housekeeping & Cleanroom Soft IFM SLAs for Bengaluru Plants",
+    excerpt:
+      "Blueprint for plant heads and facility managers setting up Soft IFM, shop-floor oil degreasing, biopharma cleanroom sanitation, and audit-ready washroom KPIs across Bengaluru & Karnataka.",
+    date: "2026-12-14",
+    readTime: "6 min read",
+    category: "Facility Operations",
+    author: {
+      name: "Ananya Roy",
+      role: "Head of Corporate Facility Management & Soft IFM, ACS",
+    },
+    keywords: [
+      "mechanized industrial housekeeping Bengaluru",
+      "cleanroom janitorial services Bommasandra Jigani",
+      "Soft IFM SLA metrics Bengaluru IT parks",
+      "factory floor scrubber dryer cleaning Peenya",
+    ],
+    content: {
+      lead: "Modern CNC precision shops, biopharma labs, ESD electronics plants, and Grade-A IT parks in Bengaluru cannot rely on manual brooming alone. Mechanized Industrial Housekeeping and SLA-governed Soft Integrated Facility Management (IFM) directly protect product yield, ISO audit readiness, and workplace safety.",
+      sections: [
+        {
+          heading: "1. Shop-Floor, Cleanroom & ESD Zone Protocols",
+          body: [
+            "For engineering and auto component clusters in Peenya, Bidadi, and Narasapura, daily programs combine walk-behind or ride-on scrubber-dryers with non-corrosive industrial degreasers to remove coolant mist, hydraulic oil film, and metal swarf without halting machining bays.",
+            "For biopharma and electronics facilities in Bommasandra, Jigani, and Devanahalli Aerospace Park, ACS implements color-coded microfiber segregation, lint-free gowning corridor SOPs, and scheduled washroom sanitization logs signed by shift supervisors.",
+          ],
+        },
+        {
+          heading: "2. Measurable KPIs for Soft IFM & Utility Consolidation",
+          body: [
+            "Combining Industrial Housekeeping with MEP technicians (electricians, plumbers, HVAC/STP operators) and gate security under a unified Soft IFM partner reduces multi-vendor coordination and lowers administrative overhead.",
+            "Every ACS Bengaluru Soft IFM deployment enforces 98%+ shift attendance fill rates via a local reliever bench managed directly from HSR Layout Sector 6, complete with EPF, ESIC, and Karnataka minimum wage compliance.",
+          ],
+          keyTakeaways: [
+            "Consolidate shop-floor housekeeping, cleanroom janitorial, and MEP maintenance under one SLA.",
+            "Require color-coded chemical MSDS sheets and shift-signed washroom audit checklists.",
+            "Maintain a local standby reliever pool to eliminate shift gaps during peak attrition.",
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export const INSIGHTS = ACS_INSIGHTS;

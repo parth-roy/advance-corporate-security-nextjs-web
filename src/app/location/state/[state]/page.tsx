@@ -82,13 +82,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
   if (stateSlug === "west-bengal") {
     return {
-      title: "Blue-Collar Manpower, IFM, ITI Staffing & PSARA Security in West Bengal | ACS",
-      description: "Deploy 5 to 500+ factory workers, warehouse hamali, ITI technicians, Soft IFM housekeeping & PSARA Form-V guards across all 23 West Bengal districts. Direct Barrackpore HQ & Zone A/B compliant. Call +91 93399 88999.",
+      title: "PSARA Security, Facility Management & Manpower Supply in West Bengal | ACS",
+      description: "West Bengal HQ (Barrackpore & Kolkata): Deploy PSARA Form-V security guards, Soft IFM housekeeping, factory & warehouse manpower, and ITI technicians across all 23 West Bengal districts. Zone A/B compliant. Call +91 93399 88999.",
       keywords: [
-        "manpower supply West Bengal",
         "security guard agency Kolkata",
-        "warehouse hamali labour Dankuni Uluberia",
+        "PSARA licensed security West Bengal",
         "facility management company Kolkata",
+        "manpower supply West Bengal",
+        "warehouse hamali labour Dankuni Uluberia",
         "ITI manpower West Bengal",
       ],
       alternates: { canonical: `${siteConfig.url}/location/state/west-bengal` },
@@ -167,6 +168,21 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
             <Link href="/quote" className="btn-primary">Get Instant Quote</Link>
             {stateSlug === "karnataka" && (
               <>
+                <Link href="/services/blue-collar-manpower-bengaluru" className="btn-secondary">
+                  🏭 Blue-Collar Manpower Bengaluru
+                </Link>
+                <Link href="/services/industrial-housekeeping-bengaluru" className="btn-secondary">
+                  🧹 Industrial Housekeeping Bengaluru
+                </Link>
+                <Link href="/services/warehouse-logistics-manpower-bengaluru" className="btn-secondary">
+                  📦 Warehouse &amp; 3PL Staffing
+                </Link>
+                <Link href="/services/mep-utility-maintenance-bengaluru" className="btn-secondary">
+                  ⚡ MEP &amp; Electricians Bengaluru
+                </Link>
+                <Link href="/services/contract-staffing-compliance-karnataka" className="btn-secondary">
+                  🛡️ CLRA &amp; PF/ESIC Compliance
+                </Link>
                 <Link href="/procurement/security-minimum-wages-karnataka" className="btn-secondary">
                   📊 Karnataka Minimum Wages 2026–27
                 </Link>

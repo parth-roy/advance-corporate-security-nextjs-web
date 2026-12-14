@@ -1807,16 +1807,16 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
   },
   {
     slug: "bidadi-industrial-area",
-    name: "Bidadi Industrial Area (Toyota Manufacturing Hub)",
+    name: "Bidadi & Harohalli Industrial Area (KIADB Auto & Plastics Hub)",
     parkDeveloper: "Karnataka Industrial Areas Development Board (KIADB)",
-    tagline: "Automotive OEM Stamping, Powertrain Assembly & Just-In-Time Logistics",
-    location: "Bidadi, Ramanagara District, Karnataka",
+    tagline: "Automotive OEM Stamping, Specialty Polymers, Powertrain Assembly & JIT Logistics",
+    location: "Bidadi & Harohalli, Ramanagara District, Bengaluru South Corridor, Karnataka",
     district: "Ramanagara",
     wageZone: "Zone 2",
-    totalArea: "1,410+ Acres across Phases 1 & 2",
-    heroHeadline: "JIT Assembly Helpers, Wastewater ETP Techs & Plant Security for Bidadi",
+    totalArea: "3,400+ Acres across Bidadi Phases 1–2 & Harohalli Phases 1–4",
+    heroHeadline: "JIT Assembly Helpers, Wastewater ETP Techs & Plant Security for Bidadi & Harohalli",
     overview:
-      "Located on the 10-lane Bengaluru-Mysuru Expressway, Bidadi is the automotive epicenter of Karnataka, anchored by Toyota Kirloskar Motor (TKM), Bosch, and Coca-Cola. ACS delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, and PSARA security.",
+      "Located along the Bengaluru-Mysuru Expressway (NH-275) and Kanakapura corridor, Bidadi and Harohalli form South Bengaluru's premier manufacturing belt anchored by Toyota Kirloskar Motor (TKM), Bosch, Coca-Cola, and precision polymer suppliers. ACS delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, housekeeping, and PSARA security.",
     proximities: [
       {
         destination: "Bengaluru City Core / Kengeri",
@@ -1953,16 +1953,16 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
   },
   {
     slug: "narasapura-industrial-area",
-    name: "Narasapura Industrial Area (Kolar Auto Cluster)",
+    name: "Narasapura – Vemagal – Hoskote Auto & Logistics Cluster (Kolar – NH-75)",
     parkDeveloper: "Karnataka Industrial Areas Development Board (KIADB)",
-    tagline: "Two-Wheeler Mega Plants, Commercial Trucks & Tier-1 Stamping Ancillaries",
-    location: "Narasapura, Kolar District, Karnataka",
-    district: "Kolar",
+    tagline: "Two-Wheeler Mega Plants, EV/EMS Assembly, 3PL Logistics Parks & Tier-1 Stamping",
+    location: "Narasapura, Vemagal & Hoskote Belt (NH-75), Karnataka",
+    district: "Kolar / Bengaluru Rural",
     wageZone: "Zone 2",
-    totalArea: "1,800+ Acres (Honda OEM & Auto Ancillary Park)",
-    heroHeadline: "Automotive Assembly Workforce, 3PL Warehouse Gangs & Security for Narasapura",
+    totalArea: "3,500+ Acres across Narasapura, Vemagal & Hoskote Industrial Areas",
+    heroHeadline: "Automotive Assembly Workforce, 3PL Warehouse Gangs & Security for Narasapura, Vemagal & Hoskote",
     overview:
-      "Narasapura is one of India largest two-wheeler manufacturing clusters, housing Honda Motorcycle & Scooter India (HMSI), Scania Commercial Vehicles, and tier-1 auto suppliers along NH-75. ACS supplies high-velocity assembly helpers, 3PL warehouse logistics manpower, and industrial security.",
+      "The Narasapura–Vemagal–Hoskote belt along NH-75 is one of South India's fastest-growing EV, two-wheeler, and Grade-A 3PL warehousing corridors, housing Honda Motorcycle & Scooter India (HMSI), Scania, Wistron/EMS suppliers, and mega e-commerce fulfillment parks. ACS supplies high-velocity assembly helpers, Hamali warehouse gangs, MEP technicians, and industrial security.",
     proximities: [
       {
         destination: "Bengaluru City Core / KR Puram",

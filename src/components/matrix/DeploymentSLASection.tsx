@@ -20,7 +20,7 @@ export default function DeploymentSLASection({
   deploymentSlaHours,
   policeJurisdiction,
   phone = '+91 93399 88999',
-  email = 'advancedcorporatesecurityj@gmail.com',
+  email = 'admin@advancecorporatesecurity.com',
 }: DeploymentSLASectionProps) {
   return (
     <section className="py-16 bg-slate-50 border-b border-slate-200">

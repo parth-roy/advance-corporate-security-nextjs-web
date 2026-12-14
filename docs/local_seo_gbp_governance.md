@@ -8,15 +8,17 @@
 
 ## 1. Single Source of Truth — Canonical NAP Identity
 
-ACS maintains a **single authoritative headquarters location** on Google Business Profile to protect domain reputation and prevent policy suspensions for multi-location spam.
+ACS maintains two authorized physical corporate & regional command offices on Google Business Profile, backed by dedicated on-site operations and recruitment teams:
+
+### 1.1 West Bengal Office (Registered Corporate HQ)
 
 | Entity Attribute | Canonical Value | Code Source of Truth |
 | :--- | :--- | :--- |
 | **Business Name** | Advance Corporate Security | [`siteConfig.name`](../src/lib/config.ts) |
 | **Primary Category** | Security Guard Service | Schema: `SecurityService` / `LocalBusiness` |
 | **Secondary Categories** | Security Service, Corporate Facility Management | OfferCatalog Schema |
-| **Street Address** | 1/2, Bhattacharjee Para Lane, Barrackpore | [`siteConfig.address.streetAddress`](../src/lib/config.ts) |
-| **City / Locality** | Kolkata | [`siteConfig.address.addressLocality`](../src/lib/config.ts) |
+| **Street Address** | 1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane | [`siteConfig.address.streetAddress`](../src/lib/config.ts) |
+| **City / Locality** | Barrackpore | [`siteConfig.address.addressLocality`](../src/lib/config.ts) |
 | **State / Region** | West Bengal | [`siteConfig.address.addressRegion`](../src/lib/config.ts) |
 | **Postal Code** | 700120 | [`siteConfig.address.postalCode`](../src/lib/config.ts) |
 | **Country** | India (IN) | [`siteConfig.address.addressCountry`](../src/lib/config.ts) |
@@ -25,6 +27,18 @@ ACS maintains a **single authoritative headquarters location** on Google Busines
 | **Emergency / Tenders** | +91 94770 06681 | [`siteConfig.phones[2]`](../src/lib/config.ts) |
 | **Geo Coordinates** | Lat: 22.7591° N, Lng: 88.3655° E | [`siteConfig.geo`](../src/lib/config.ts) |
 | **Operating Hours** | Open 24 Hours / 7 Days a week | LocalBusiness `OpeningHoursSpecification` |
+
+### 1.2 Karnataka & Bengaluru Regional Office
+
+| Entity Attribute | Canonical Value | Code Source of Truth |
+| :--- | :--- | :--- |
+| **Business Name** | Advance Corporate Security — Karnataka & Bengaluru Regional Office | [`siteConfig.offices[1].label`](../src/lib/config.ts) |
+| **Street Address** | No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout | [`siteConfig.bengaluruAddress.streetAddress`](../src/lib/config.ts) |
+| **City / Locality** | Bengaluru | [`siteConfig.bengaluruAddress.addressLocality`](../src/lib/config.ts) |
+| **State / Region** | Karnataka | [`siteConfig.bengaluruAddress.addressRegion`](../src/lib/config.ts) |
+| **Postal Code** | 560102 | [`siteConfig.bengaluruAddress.postalCode`](../src/lib/config.ts) |
+| **Country** | India (IN) | [`siteConfig.bengaluruAddress.addressCountry`](../src/lib/config.ts) |
+| **Geo Coordinates** | Lat: 12.9141° N, Lng: 77.6387° E | [`siteConfig.bengaluruGeo`](../src/lib/config.ts) |
 
 ---
 

@@ -11,6 +11,14 @@ import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ITI_TRADES, getItiTradeByUrlSlug } from "@/lib/data/iti-trades";
 import { buildTradeHubContent } from "@/lib/data/iti-content-engine";
 import ItiTradeHubView from "@/components/iti/ItiTradeHubView";
+import {
+  BENGALURU_MONEY_PAGE_SLUGS,
+  getBengaluruMoneyPageBySlug,
+} from "@/lib/data/bengaluru-money-pages";
+import BengaluruMoneyPageView from "@/components/services/BengaluruMoneyPageView";
+import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
+import AcsFactSheet from "@/components/common/AcsFactSheet";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 
 // Fallback parent category definitions
 const categoryData: Record<string, { title: string; shortName: string; heroImage: string; description: string; longDescription: string; features: string[]; faqs: { question: string; answer: string }[] }> = {
@@ -106,7 +114,14 @@ export async function generateStaticParams() {
   const categorySlugs = Object.keys(categoryData);
   const subServiceSlugs = ACS_SERVICES.map(s => s.slug);
   const itiSlugs = ITI_TRADES.map(t => t.urlSlug);
-  const allSlugs = Array.from(new Set([...categorySlugs, ...subServiceSlugs, ...itiSlugs]));
+  const allSlugs = Array.from(
+    new Set([
+      ...categorySlugs,
+      ...subServiceSlugs,
+      ...itiSlugs,
+      ...BENGALURU_MONEY_PAGE_SLUGS,
+    ])
+  );
   return allSlugs.map(slug => ({ slug }));
 }
 
@@ -118,6 +133,23 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const bengaluruMoneyPage = getBengaluruMoneyPageBySlug(slug);
+  if (bengaluruMoneyPage) {
+    const url = `${siteConfig.url}/services/${bengaluruMoneyPage.slug}`;
+    return {
+      title: bengaluruMoneyPage.metaTitle,
+      description: bengaluruMoneyPage.metaDescription,
+      keywords: bengaluruMoneyPage.keywords,
+      alternates: { canonical: url },
+      openGraph: {
+        title: bengaluruMoneyPage.metaTitle,
+        description: bengaluruMoneyPage.metaDescription,
+        url,
+        images: [{ url: "/images/placement-servicesw.jpg", width: 1200, height: 630 }],
+      },
+    };
+  }
+
   const itiTrade = getItiTradeByUrlSlug(slug);
   if (itiTrade) {
     const { metaTitle, metaDescription } = buildTradeHubContent(itiTrade);
@@ -174,6 +206,11 @@ export default async function ServicePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const bengaluruMoneyPage = getBengaluruMoneyPageBySlug(slug);
+  if (bengaluruMoneyPage) {
+    return <BengaluruMoneyPageView page={bengaluruMoneyPage} />;
+  }
+
   const itiTrade = getItiTradeByUrlSlug(slug);
   if (itiTrade) {
     return <ItiTradeHubView trade={itiTrade} />;
@@ -319,10 +356,25 @@ export default async function ServicePage({
             <Link href={primaryCta.href} className="btn-primary text-xs sm:text-sm px-6 py-3 shadow-lg">
               {primaryCta.label}
             </Link>
-            <a href="tel:+919477006681" className="btn-secondary text-xs sm:text-sm px-5 py-3">
-              📞 Direct Operations: +91 94770 06681
+            <a
+              href="/downloads/ACS-Company-Brochure.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white text-navy hover:bg-slate-100 font-bold text-xs sm:text-sm px-5 py-3 shadow-md transition-colors"
+            >
+              📄 Corporate Profile (PDF)
             </a>
+            <RegionalPhoneLink
+              prefix="📞 Direct Operations: "
+              className="btn-secondary text-xs sm:text-sm px-5 py-3"
+            />
           </div>
+
+          <QuickCallbackStrip
+            defaultService={title}
+            variant="dark"
+            className="mb-8"
+          />
 
           {/* Hero Visual Showcase — Authentic Service Photography (Responsive aspect ratio, zero clipping) */}
           <div className="my-8 relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-slate-900 group">
@@ -701,6 +753,9 @@ export default async function ServicePage({
           </div>
         </div>
       </section>
+
+      {/* Quotable ACS Enterprise Fact Sheet */}
+      <AcsFactSheet compact />
 
       {/* FAQs */}
       <section className="section-py bg-white">

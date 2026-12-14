@@ -95,8 +95,8 @@ export const siteConfig = {
   ],
   phoneDisplay: "+91 93399 88999 / +91 79801 47044 / +91 94770 06681",
   karnatakaPhoneDisplay: "+91 93314 88999 / +91 93399 88999 / +91 79801 47044 / +91 94770 06681",
-  email: "advancedcorporatesecurityj@gmail.com",
-  adminEmail: "advancedcorporatesecurityj@gmail.com",
+  email: "admin@advancecorporatesecurity.com",
+  adminEmail: "admin@advancecorporatesecurity.com",
 
   // --- Social (Official profile URLs only, never raw phone numbers) ---
   social: {

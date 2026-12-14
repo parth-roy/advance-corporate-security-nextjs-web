@@ -176,7 +176,7 @@ function generateLlmsIndex(): string {
     `> **Active Workforce Scale:** 5,000+ deployed personnel across ${ACS_CITIES.length} cities (${wbProfiles.length} West Bengal hubs across all ${wbDistricts.length} districts; 56+ Karnataka hubs across all 31 districts)`,
     "> **Mobilization SLA:** 12–24 Hours across Greater Bengaluru, Peenya, Hoskote & Bidadi; 24–48 Hours across Greater Kolkata, Barrackpore, Howrah, Dankuni, Haldia, Durgapur, Panagarh & Siliguri",
     "> **Karnataka & Bengaluru Regional Direct Helpline:** +91 93314 88999",
-    "> **24x7 Command Helpline:** +91 93399 88999 | +91 79801 47044 | +91 94770 06681 | Email: advancedcorporatesecurityj@gmail.com",
+    "> **24x7 Command Helpline:** +91 93399 88999 | +91 79801 47044 | +91 94770 06681 | Email: admin@advancecorporatesecurity.com",
     "",
     "---",
     "",
@@ -241,6 +241,15 @@ function generateLlmsIndex(): string {
   }
 
   lines.push(
+    "",
+    "---",
+    "",
+    "## Bengaluru & Karnataka High-Intent B2B Money Hubs",
+    `- [Blue-Collar Manpower & Factory Staffing Agency in Bengaluru](${BASE_URL}/services/blue-collar-manpower-bengaluru): Verified factory helpers, ITI electricians, warehouse loaders & IFM across Bommasandra, Jigani, Peenya, Bidadi, Harohalli, Devanahalli & Narasapura–Vemagal–Hoskote.`,
+    `- [Industrial Housekeeping, Cleanroom & Soft IFM in Bengaluru](${BASE_URL}/services/industrial-housekeeping-bengaluru): Mechanized factory floor cleaning, biopharma cleanrooms & IT park Soft IFM.`,
+    `- [Warehouse, 3PL & Logistics Manpower in Bengaluru](${BASE_URL}/services/warehouse-logistics-manpower-bengaluru): Loaders/Hamali, pickers, packers, MHE & surge gig teams.`,
+    `- [MEP, Industrial Electricians & Utility Staffing in Bengaluru](${BASE_URL}/services/mep-utility-maintenance-bengaluru): ITI HT/LT electricians, HVAC chillers, DG & STP/ETP operators.`,
+    `- [Contract Staffing & CLRA/PF/ESIC Compliance Shield in Karnataka](${BASE_URL}/services/contract-staffing-compliance-karnataka): Zero Principal Employer liability with monthly UAN-linked EPF ECR + TRRN proofs.`,
     "",
     "---",
     "",

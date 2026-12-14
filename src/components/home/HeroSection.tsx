@@ -193,26 +193,26 @@ export default function HeroSection() {
               style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.75rem)" }}
               suppressHydrationWarning
             >
-              <span className="text-[#0d2458]">100% Statutory Compliant</span>
+              <span className="text-[#0d2458]">PSARA Security, IFM &amp;</span>
               <br />
-              <span className="text-[#0d2458]">Blue-Collar, IFM, ITI &amp;</span>
+              <span className="text-[#0d2458]">Industrial Manpower</span>
               <br />
-              <span className="text-[#da1e25]">Security Staff in {currentCity.name}.</span>
+              <span className="text-[#da1e25]">in {currentCity.name}.</span>
             </h1>
 
             {/* Description: Dynamically tailored to active city & region */}
-            <p suppressHydrationWarning className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-6 max-w-[515px]">
-              {regionConfig.heroLocationSummary} Deploying 5 to 500+ factory helpers, warehouse hamali, Soft IFM crews, ITI technicians &amp; guards across WB, Karnataka, Maharashtra &amp; Pan-India.
+            <p suppressHydrationWarning className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-6 max-w-[540px]">
+              Trusted for 25+ years by HAL, Indian Air Force, Indian Navy, OFB &amp; 500+ enterprises. {regionConfig.heroLocationSummary} 100% PF/ESIC compliant staffing across {currentCity.state}, Bengaluru, Kolkata &amp; Pan-India.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3.5 mb-7">
+            <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 mb-7">
               {/* Primary Commercial Quotation Button in ACS Brand Red with Speech-Bubble Tail */}
               <Link
                 href={`/quote?city=${currentCity.slug}`}
                 className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#da1e25] hover:bg-[#c4161d] text-white font-bold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer"
               >
-                <span suppressHydrationWarning>Get Instant Rates ({currentCity.name})</span>
+                <span suppressHydrationWarning>Get 24-Hr Quote ({currentCity.name})</span>
                 <span className="text-sm font-bold leading-none transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
 
                 {/* Speech Bubble / Comment Box Tail Pointer */}
@@ -226,70 +226,48 @@ export default function HeroSection() {
                 </svg>
               </Link>
 
-              {/* Secondary Consultation Button in Royal Blue */}
+              {/* Secondary 1-Click Corporate & Compliance Profile PDF Download */}
+              <a
+                href="/downloads/ACS-Company-Brochure.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-[#0d2458] text-[#0d2458] hover:bg-[#0d2458] hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer bg-white shadow-xs"
+              >
+                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Corporate Profile (PDF)</span>
+              </a>
+
+              {/* Tertiary Consultation Button in Royal Blue */}
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border-2 border-[#1d4ed8] text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white font-bold text-sm transition-all cursor-pointer bg-white shadow-xs"
+                className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#1d4ed8]/40 text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer bg-white/90"
               >
-                <svg
-                  className="w-4 h-4 shrink-0 text-[#1d4ed8] group-hover:text-white transition-colors"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                </svg>
-                <span>Talk to Operations Desk</span>
+                <span>Talk to Ops Desk</span>
               </Link>
             </div>
 
-            {/* Trust row — all icons in vibrant Royal Blue, strictly in ONE LINE */}
-            <div className="flex items-center flex-nowrap whitespace-nowrap gap-3 sm:gap-3.5 lg:gap-4 text-[11px] sm:text-xs text-[#0d2458] font-bold overflow-x-auto scrollbar-none py-1">
-              {/* PSARA */}
+            {/* Trust row — Est. 2000, ISO, GeM SAC 998525, PF/ESIC & Active Regional PSARA */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] sm:text-xs text-[#0d2458] font-bold py-1">
               <div className="flex items-center gap-1.5 shrink-0">
-                <svg
-                  className="w-4 h-4 text-[#0052cc] shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
-                </svg>
-                <span>PSARA Licensed</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0052cc]" aria-hidden="true" />
+                <span>Est. 2000 (25+ Yrs)</span>
               </div>
-
-              <span className="w-px h-3.5 bg-slate-300 shrink-0" aria-hidden="true" />
-
-              {/* ISO */}
+              <span className="w-px h-3.5 bg-slate-300 shrink-0 hidden sm:inline" aria-hidden="true" />
               <div className="flex items-center gap-1.5 shrink-0">
-                <svg
-                  className="w-4 h-4 text-[#0052cc] shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                </svg>
-                <span>ISO 9001:2015 Certified Company</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0052cc]" aria-hidden="true" />
+                <span>ISO 9001:2015</span>
               </div>
-
-              <span className="w-px h-3.5 bg-slate-300 shrink-0" aria-hidden="true" />
-
-              {/* Location */}
+              <span className="w-px h-3.5 bg-slate-300 shrink-0 hidden sm:inline" aria-hidden="true" />
               <div className="flex items-center gap-1.5 shrink-0">
-                <svg
-                  className="w-4 h-4 text-[#0052cc] shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
-                </svg>
-                <span suppressHydrationWarning>{regionConfig.psaraStatusBadge} • {currentCity.name}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0052cc]" aria-hidden="true" />
+                <span>GeM (SAC 998525)</span>
+              </div>
+              <span className="w-px h-3.5 bg-slate-300 shrink-0 hidden sm:inline" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                <span suppressHydrationWarning>100% PF/ESIC • {regionConfig.psaraStatusBadge}</span>
               </div>
             </div>
           </div>

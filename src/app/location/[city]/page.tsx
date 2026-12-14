@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const isKarnataka = cityData.stateSlug === "karnataka";
   const localPhone = getRegionalPhone(cityData.stateSlug);
   const title = isDirectPsaraState
-    ? `Manpower, IFM, ITI Staffing & PSARA Security in ${cityName} | ACS`
+    ? `PSARA Security, Facility Management & Manpower in ${cityName} | ACS`
     : `Blue-Collar Manpower, IFM, ITI Trades & Security in ${cityName} | ACS`;
   const description = isDirectPsaraState
     ? `Advance Corporate Security in ${cityName}, ${stateName} — Direct PSARA Form-V security guards, factory & warehouse manpower, ITI technicians, and Soft IFM housekeeping. ISO 9001:2015 certified.`
@@ -139,7 +139,7 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
           </div>
           <h1 className="text-white font-roboto font-black text-2xl sm:text-4xl lg:text-5xl leading-tight mb-4 max-w-4xl break-words">
             {isDirectPsaraState
-              ? `PSARA Security, Industrial Manpower & IFM in ${cityName}`
+              ? `PSARA Security, Facility Management & Manpower in ${cityName}`
               : `Blue-Collar Manpower, Soft IFM, ITI Trades & Security in ${cityName}`}
           </h1>
           <p className="text-sky-200 text-sm sm:text-lg mb-5 sm:mb-8 max-w-2xl">
