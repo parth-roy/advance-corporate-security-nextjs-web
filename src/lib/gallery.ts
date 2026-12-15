@@ -21,6 +21,35 @@ export const GALLERY_CATEGORIES = [
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
 
 export const ACS_GALLERY: GalleryItem[] = [
+  // --- Security Operations (Verified Client Deployments) ---
+  {
+    id: "real-dep-1",
+    src: "/images/deployments/hng-plant-security-parade.jpg",
+    title: "Industrial Plant Guard Parade & Officer Inspection (HNG Site)",
+    category: "Security Operations",
+    description: "Uniformed ACS security officers and black-uniformed guard detachment conducting formal shift march-past at an active manufacturing plant.",
+  },
+  {
+    id: "real-dep-2",
+    src: "/images/deployments/industrial-shift-briefing-inspection.jpg",
+    title: "Pre-Shift Operational Briefing & Turnout Audit",
+    category: "Security Operations",
+    description: "Field supervisor conducting daily gate SOP briefing, uniform check, and attendance verification before shift handover at a client facility.",
+  },
+  {
+    id: "real-dep-3",
+    src: "/images/deployments/security-drill-parade-deployment.jpg",
+    title: "Disciplined Guard Drill & Campus Parade Formation",
+    category: "Security Operations",
+    description: "Synchronized security squad drill demonstrating PSARA-aligned physical discipline and perimeter readiness at an industrial campus.",
+  },
+  {
+    id: "real-dep-4",
+    src: "/images/deployments/industrial-guard-muster-formation.jpg",
+    title: "Industrial Yard Full-Squad Muster & Safety Compliance",
+    category: "Security Operations",
+    description: "Multi-post guard squad assembled in double-file formation for supervisory audit and PPE safety verification inside an industrial complex.",
+  },
   // --- Security Operations ---
   {
     id: "sec-1",

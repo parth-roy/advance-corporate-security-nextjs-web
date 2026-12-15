@@ -20,12 +20,35 @@ import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 import AcsFactSheet from "@/components/common/AcsFactSheet";
 import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 
+const SECURITY_DEPLOYMENT_PHOTOS = [
+  {
+    src: "/images/deployments/hng-plant-security-parade.jpg",
+    title: "Plant Security Parade (HNG Site)",
+    caption: "Officer-led uniformed guard squad march-past at client plant.",
+  },
+  {
+    src: "/images/deployments/industrial-shift-briefing-inspection.jpg",
+    title: "Shift Briefing & Turnout Audit",
+    caption: "Daily pre-shift SOP briefing and supervisor turnout check.",
+  },
+  {
+    src: "/images/deployments/security-drill-parade-deployment.jpg",
+    title: "Campus Drill & Parade Readiness",
+    caption: "Disciplined industrial campus guard squad formation drill.",
+  },
+  {
+    src: "/images/deployments/industrial-guard-muster-formation.jpg",
+    title: "Industrial Yard Squad Muster",
+    caption: "Multi-post team inspection and PPE compliance line-up.",
+  },
+] as const;
+
 // Fallback parent category definitions
 const categoryData: Record<string, { title: string; shortName: string; heroImage: string; description: string; longDescription: string; features: string[]; faqs: { question: string; answer: string }[] }> = {
   "security-safety": {
     title: "Security & Safety Services",
     shortName: "Security Services",
-    heroImage: "/images/guarding.jpg",
+    heroImage: "/images/deployments/hng-plant-security-parade.jpg",
     description: "Advance Corporate Security provides professional security guard services, 24×7 surveillance, CCTV monitoring, night patrolling, and fire fighting services across pan India.",
     longDescription: "Digital and manual safety and security are a matter of grave concern today in all organizations, industries, corporate houses, educational institutes, commercial complexes, malls, and government offices. ACS provides battle-tested, PSARA-licensed security guards for offices, factories, hospitals, banks, and government buildings across India.",
     features: [
@@ -376,15 +399,15 @@ export default async function ServicePage({
             className="mb-8"
           />
 
-          {/* Hero Visual Showcase — Authentic Service Photography (Responsive aspect ratio, zero clipping) */}
+          {/* Hero Visual Showcase — Authentic Service Photography (Balanced framing for on-ground photos) */}
           <div className="my-8 relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-slate-900 group">
-            <div className="relative aspect-[16/9] sm:aspect-[21/9] md:aspect-[1920/500] w-full">
+            <div className="relative aspect-[16/10] sm:aspect-[16/8] md:aspect-[16/7] w-full">
               <Image
                 src={heroImage}
                 alt={`${title} — Advance Corporate Security Pan-India Deployment`}
                 fill
                 priority
-                className="object-cover w-full h-full"
+                className="object-cover object-[center_22%] w-full h-full"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1140px"
               />
             </div>
@@ -753,6 +776,50 @@ export default async function ServicePage({
           </div>
         </div>
       </section>
+
+      {/* Real On-Ground Security Deployment Proof Strip (Shown on Security Service Pages) */}
+      {(slug === "security-safety" || subService?.category === "security") && (
+        <section className="py-12 bg-slate-50 border-y border-slate-200" aria-labelledby="security-field-proof-heading">
+          <div className="container-acs">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="section-label">Verified On-Ground Proof</p>
+                <h2 id="security-field-proof-heading" className="text-navy font-roboto font-black text-2xl sm:text-3xl">
+                  Real ACS Security <span className="text-sky">Client Deployments</span>
+                </h2>
+              </div>
+              <Link
+                href="/gallery"
+                className="text-xs sm:text-sm font-bold text-sky-700 hover:text-navy transition-colors shrink-0"
+              >
+                Explore Full Photo Gallery →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {SECURITY_DEPLOYMENT_PHOTOS.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-md transition-shadow flex flex-col"
+                >
+                  <div className="relative aspect-[4/3] w-full bg-slate-100">
+                    <Image
+                      src={photo.src}
+                      alt={`${photo.title} — Advance Corporate Security`}
+                      fill
+                      className="object-cover object-[center_20%]"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  </div>
+                  <div className="p-3.5">
+                    <h3 className="font-roboto font-bold text-navy text-sm mb-1">{photo.title}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{photo.caption}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Quotable ACS Enterprise Fact Sheet */}
       <AcsFactSheet compact />

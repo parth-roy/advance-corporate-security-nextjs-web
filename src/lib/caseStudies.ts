@@ -91,7 +91,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     deploymentScope: "50-Acre Industrial Logistics Park with 6 Grade-A Warehouses & 100-Ton Weighbridge",
     personnelStrength: "65 Armed & Unarmed Security Guards, 4 Field Supervisors, 2 QRT Patrol Units",
     timeline: "24-Month Ongoing Contract (Mobilized in 48 Hours)",
-    heroImage: "/images/guarding.jpg",
+    heroImage: "/images/deployments/industrial-shift-briefing-inspection.jpg",
     executiveSummary:
       "A tier-one international supply chain developer operating a 50-acre multi-tenant distribution park along NH-19 (Dankuni Corridor) faced severe material shrinkage during offloading, recurring labor friction at shift turnovers, and unauthorized vehicular staging along the feeder perimeter. ACS was commissioned to overhaul physical security, enforce biometric and RFID perimeter patrol tracking, align all personnel with West Bengal Zone A Minimum Wages, and integrate computerized weighbridge gross-tare reconciliation.",
     keyMetrics: [
