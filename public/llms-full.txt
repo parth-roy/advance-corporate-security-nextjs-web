@@ -87,6 +87,7 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Narasapura – Vemagal – Hoskote Auto & Logistics Cluster (Kolar – NH-75)](https://advancecorporatesecurity.com/industrial-parks/narasapura-industrial-area)`
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Dharwad KIADB Mega Cluster / Belur Industrial Area](https://advancecorporatesecurity.com/industrial-parks/dharwad-bmic-mega-cluster)`
 - `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Baikampady Industrial Area (Mangaluru Port)](https://advancecorporatesecurity.com/industrial-parks/baikampady-industrial-area)`
+- `[Advance Corporate Security]` -- `[deploysAtIndustrialPark]` --> `[Sri City Industrial Park & Integrated Business City (SEZ & DTZ)](https://advancecorporatesecurity.com/industrial-parks/sri-city-industrial-park)`
 - `[Advance Corporate Security]` -- `[servesIndustrySector]` --> `[Construction Sites & Infrastructure Projects](https://advancecorporatesecurity.com/sectors/construction)`
 - `[Advance Corporate Security]` -- `[servesIndustrySector]` --> `[Hotels, Resorts & Hospitality Establishments](https://advancecorporatesecurity.com/sectors/hotels)`
 - `[Advance Corporate Security]` -- `[servesIndustrySector]` --> `[Warehouses, Logistics & Supply Chain Hubs](https://advancecorporatesecurity.com/sectors/warehouses)`

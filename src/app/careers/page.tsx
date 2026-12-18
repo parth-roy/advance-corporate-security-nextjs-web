@@ -1,15 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd } from "@/lib/schema";
+import { SRI_CITY_URGENT_JOBS } from "@/lib/anshJobsSeed";
 import CareersForm from "@/components/careers/CareersForm";
 import CareersJobList from "@/components/careers/CareersJobList";
 
 export const metadata: Metadata = {
-  title: "Careers & Future Opportunities",
+  title: "Urgent Hiring: Sri City Female Packing Workers (100 Posts) & Site Supervisor | ACS",
   description:
-    "Explore career opportunities with Advance Corporate Security (ACS). Register your profile with our talent database for upcoming security guard, supervisor, and facility management deployments across India.",
+    "Direct Factory Hiring by Advance Corporate Security (ACS) at Sri City Industrial Park (Satyavedu / Tada), Tirupati Dist., AP. 100 Urgent Female Packing Worker vacancies (₹13,608 Net + OT ₹63/hr, PF + ESIC, Canteen, Zero Fees) & Site Supervisor / Field Mobilizer (₹15,000 Fixed + ₹200/Joinee + Petrol). Call/WhatsApp +91 93314 88999.",
+  keywords: [
+    "Sri City urgent hiring 2026",
+    "female packing workers job Sri City Tada",
+    "Sri City Industrial Park factory jobs",
+    "packing jobs Sullurupeta Satyavedu Varadaiahpalem Gummidipoondi",
+    "site supervisor field mobilizer Sri City AP",
+    "Advance Corporate Security Sri City recruitment",
+    "free factory joining jobs Tirupati district",
+  ],
   alternates: { canonical: `${siteConfig.url}/careers` },
+  openGraph: {
+    title: "Urgent Hiring at Sri City Industrial Park (100+ Openings) | ACS",
+    description:
+      "Female Packing Workers (₹13,608 Net + OT ₹63/hr) & Site Supervisor (₹15,000 Fixed + ₹200/Joinee + Petrol) at Sri City, Tada, Satyavedu & Sullurupeta. 100% Free Joining.",
+    url: `${siteConfig.url}/careers`,
+    images: [{ url: "/images/careers/sri-city-female-packing-workers.jpg", width: 960, height: 1280 }],
+  },
 };
 
 const PERKS = [
@@ -75,10 +93,52 @@ export default function CareersPage() {
   ];
 
   const webPageSchema = buildWebPageSchema({
-    title: "Careers & Talent Opportunities | Advance Corporate Security",
+    title: "Urgent Hiring at Sri City & Pan-India Careers | Advance Corporate Security",
     description: metadata.description as string,
     url: `${siteConfig.url}/careers`,
   });
+
+  const jobPostingSchemas = SRI_CITY_URGENT_JOBS.map((job) => ({
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: job.title,
+    description: job.description,
+    datePosted: "2026-12-18",
+    validThrough: "2027-03-31T23:59:59+05:30",
+    employmentType: "FULL_TIME",
+    hiringOrganization: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      sameAs: siteConfig.url,
+      logo: `${siteConfig.url}/images/acs-official-logo.avif`,
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Sri City Industrial Park (Satyavedu / Tada)",
+        addressLocality: "Sri City, Tirupati District",
+        addressRegion: "Andhra Pradesh",
+        postalCode: "517646",
+        addressCountry: "IN",
+      },
+    },
+    baseSalary: {
+      "@type": "MonetaryAmount",
+      currency: "INR",
+      value: {
+        "@type": "QuantitativeValue",
+        value: job.salaryMin,
+        unitText: "MONTH",
+      },
+    },
+    directApply: true,
+    totalJobOpenings: job._id.endsWith("201") ? 100 : 5,
+    applicantLocationRequirements: {
+      "@type": "Country",
+      name: "IN",
+    },
+  }));
 
   return (
     <>
@@ -90,6 +150,13 @@ export default function CareersPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageSchema) }}
       />
+      {jobPostingSchemas.map((schemaObj, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaObj) }}
+        />
+      ))}
 
       {/* Hero Header */}
       <section className="bg-gradient-to-br from-navy via-navy to-navy-light text-white py-12 md:py-16 relative overflow-hidden">
@@ -103,15 +170,166 @@ export default function CareersPage() {
             </ol>
           </nav>
           <div className="inline-flex items-center gap-2 badge-gold mb-3">
-            <span>💼</span>
-            <span>Join India&apos;s Trusted Security & Facility Force</span>
+            <span>🚨</span>
+            <span>URGENT DIRECT FACTORY HIRING — SRI CITY, ANDHRA PRADESH</span>
           </div>
           <h1 className="font-roboto font-black text-white text-3xl sm:text-4xl md:text-5xl leading-tight mb-3">
-            Careers & <span className="text-sky">Talent Opportunities</span>
+            Urgent Hiring: <span className="text-sky">Sri City Industrial Park</span> &amp; Pan-India Careers
           </h1>
-          <p className="text-gray-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Advance Corporate Security offers stable employment, 100% statutory PF & ESIC benefits, timely bank payouts, and guaranteed career advancement across 580+ cities in India.
+          <p className="text-gray-300 text-sm sm:text-base max-w-3xl leading-relaxed mb-5">
+            Immediate openings at Sri City SEZ (Satyavedu / Tada, Tirupati Dist., AP) for <strong className="text-white">100 Female Packing Workers</strong> (₹13,608/mo Net + OT ₹63/hr) and <strong className="text-white">Site Supervisor &amp; Field Mobilizer</strong> (₹15,000 Fixed + ₹200/Joinee + Petrol). 100% Free Joining, PF &amp; ESIC covered.
           </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="tel:+919331488999"
+              className="btn-primary text-xs sm:text-sm px-5 py-2.5 shadow-lg"
+            >
+              📞 Spot Interview Call: +91 93314 88999
+            </a>
+            <a
+              href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS Recruitment Team, I want to apply for Urgent Hiring at Sri City Industrial Park.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors"
+            >
+              💬 WhatsApp Now: +91 93314 88999
+            </a>
+            <Link
+              href="/industrial-parks/sri-city-industrial-park"
+              className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
+            >
+              Sri City Industrial Hub Details →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Official Sri City Urgent Hiring Posters & Catchment Hubs */}
+      <section className="py-10 bg-white border-b border-slate-200" aria-labelledby="sri-city-posters-heading">
+        <div className="container-acs">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="section-label">Active Recruitment Drive • December 2026</p>
+              <h2 id="sri-city-posters-heading" className="text-navy font-roboto font-black text-2xl sm:text-3xl">
+                Sri City Industrial Park — <span className="text-sky">Direct Factory &amp; Field Hiring</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                Zero agency fee, zero security deposit, spot selection with Aadhaar, Bank Passbook &amp; 2 Photos.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5 text-xs">
+              {[
+                { label: "Sri City", href: "/location/sri-city" },
+                { label: "Tada", href: "/location/tada" },
+                { label: "Sullurupeta", href: "/location/sullurupeta" },
+                { label: "Satyavedu", href: "/location/satyavedu" },
+                { label: "Varadaiahpalem", href: "/location/varadaiahpalem" },
+                { label: "Gummidipoondi", href: "/location/gummidipoondi" },
+              ].map((hub) => (
+                <Link
+                  key={hub.label}
+                  href={hub.href}
+                  className="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 hover:bg-navy hover:text-white font-bold transition-colors"
+                >
+                  📍 {hub.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Poster 1 Card */}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs flex flex-col sm:flex-row">
+              <div className="relative w-full sm:w-56 aspect-[3/4] shrink-0 bg-navy-dark">
+                <Image
+                  src="/images/careers/sri-city-female-packing-workers.jpg"
+                  alt="ACS Urgent Hiring 100 Female Packing Workers Sri City Industrial Park Tada Satyavedu"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 224px"
+                />
+              </div>
+              <div className="p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-600 text-white mb-2">
+                    Urgent Hiring — 100 Vacancies
+                  </span>
+                  <h3 className="font-roboto font-black text-navy text-lg leading-snug">
+                    Female Packing Workers
+                  </h3>
+                  <p className="text-xs font-semibold text-sky-800 mt-1">
+                    Sri City Industrial Park (Satyavedu / Tada), Tirupati Dist., AP
+                  </p>
+                  <div className="mt-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                    <div className="text-sm font-black text-emerald-800">₹13,608 / Month Net In-Hand</div>
+                    <div className="text-[11px] font-semibold text-emerald-700">+ OT ₹63/hr • PF + ESIC + Canteen • Zero Fees</div>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                    <strong>Eligibility:</strong> Women (18–35 Yrs) • Freshers Welcome • Spot Selection (Aadhaar, Bank Passbook &amp; 2 Photos). Ideal for Sullurupeta, Tada, Satyavedu, Varadaiahpalem &amp; Gummidipoondi.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a href="tel:+919331488999" className="btn-primary text-xs px-3.5 py-2">
+                    📞 Call +91 93314 88999
+                  </a>
+                  <a
+                    href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS, I want to apply for Female Packing Workers (Sri City Industrial Park).")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors"
+                  >
+                    💬 WhatsApp Apply
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Poster 2 Card */}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs flex flex-col sm:flex-row">
+              <div className="relative w-full sm:w-56 aspect-[3/4] shrink-0 bg-navy-dark">
+                <Image
+                  src="/images/careers/sri-city-site-supervisor-mobilizer.jpg"
+                  alt="ACS Urgent Local Hiring Site Supervisor and Field Mobilizer Sri City Tada Sullurupeta"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 224px"
+                />
+              </div>
+              <div className="p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-600 text-white mb-2">
+                    Immediate Joining — Sri City Site
+                  </span>
+                  <h3 className="font-roboto font-black text-navy text-lg leading-snug">
+                    Site Supervisor &amp; Field Mobilizer
+                  </h3>
+                  <p className="text-xs font-semibold text-sky-800 mt-1">
+                    Sri City Industrial Park (Tada / Satyavedu / Sullurupeta), AP
+                  </p>
+                  <div className="mt-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                    <div className="text-sm font-black text-emerald-800">₹15,000 Fixed / Month</div>
+                    <div className="text-[11px] font-semibold text-emerald-700">+ ₹200 / Joinee (15 Days) + Petrol • Direct Payroll</div>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                    <strong>Eligibility:</strong> Male (21–35 Yrs) • Fluent Telugu + Basic English/Hindi • Own Bike Preferred • Growth to Area Manager. Daily sourcing, attendance &amp; plant coordination.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a href="tel:+919331488999" className="btn-primary text-xs px-3.5 py-2">
+                    📞 Call +91 93314 88999
+                  </a>
+                  <a
+                    href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS, I want to apply for Site Supervisor & Field Mobilizer at Sri City.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors"
+                  >
+                    💬 WhatsApp Apply
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -181,6 +399,15 @@ export default function CareersPage() {
                 </p>
 
                 <div className="space-y-3 text-sm">
+                  <a
+                    href="tel:+919331488999"
+                    className="flex items-center gap-2.5 text-sky-700 hover:text-navy font-extrabold transition-colors"
+                  >
+                    <svg className="w-4 h-4 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    +91 93314 88999 (Sri City &amp; South Hiring)
+                  </a>
                   {siteConfig.phones.map((phone) => (
                     <a
                       key={phone}
@@ -194,12 +421,12 @@ export default function CareersPage() {
                     </a>
                   ))}
                   <a
-                    href={`https://wa.me/919339988999?text=${encodeURIComponent("Hello ACS HR, I want to inquire about upcoming security/facility job opportunities.")}`}
+                    href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS HR, I want to inquire about urgent job openings at Sri City / ACS.")}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2.5 text-emerald-700 hover:text-emerald-800 font-semibold transition-colors"
                   >
-                    <span>💬</span> WhatsApp HR: +91 93399 88999
+                    <span>💬</span> WhatsApp Sri City HR: +91 93314 88999
                   </a>
                   <a
                     href={`mailto:${siteConfig.email}`}

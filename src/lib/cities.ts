@@ -7959,6 +7959,33 @@ export const ACS_CITIES: ACSCity[] = [
     "region": "Eastern India",
     "id": "in-west-bengal-baruipur",
     "placeId": "in-west-bengal-baruipur"
+  },
+  {
+    "name": "Sullurupeta",
+    "slug": "sullurupeta",
+    "state": "Andhra Pradesh",
+    "stateSlug": "andhra-pradesh",
+    "tier": 3,
+    "id": "in-andhra-pradesh-sullurupeta",
+    "placeId": "in-andhra-pradesh-sullurupeta"
+  },
+  {
+    "name": "Satyavedu",
+    "slug": "satyavedu",
+    "state": "Andhra Pradesh",
+    "stateSlug": "andhra-pradesh",
+    "tier": 3,
+    "id": "in-andhra-pradesh-satyavedu",
+    "placeId": "in-andhra-pradesh-satyavedu"
+  },
+  {
+    "name": "Varadaiahpalem",
+    "slug": "varadaiahpalem",
+    "state": "Andhra Pradesh",
+    "stateSlug": "andhra-pradesh",
+    "tier": 3,
+    "id": "in-andhra-pradesh-varadaiahpalem",
+    "placeId": "in-andhra-pradesh-varadaiahpalem"
   }
 ];
 

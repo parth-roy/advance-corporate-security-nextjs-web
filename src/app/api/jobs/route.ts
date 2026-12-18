@@ -2,10 +2,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { siteConfig } from "@/lib/config";
 import { syncToGoogleSheetsBackground } from "@/lib/sheetsSync";
-import { ANSH_FURNITURE_JOBS } from "@/lib/anshJobsSeed";
+import { SRI_CITY_URGENT_JOBS } from "@/lib/anshJobsSeed";
 
-// Dynamic in-memory store initialized with active client requirements (Ansh Furniture LLP, Kalyani)
-let localPostedJobs: any[] = [...ANSH_FURNITURE_JOBS];
+// Dynamic in-memory store initialized with active Sri City urgent hiring drives
+const localPostedJobs: any[] = [...SRI_CITY_URGENT_JOBS];
+
+function isLegacySeedJob(job: any): boolean {
+  const locality = String(job?.locality || "");
+  const desc = String(job?.description || "");
+  return (
+    locality.toLowerCase().includes("kalyani industrial growth centre") ||
+    desc.toLowerCase().includes("ansh furniture")
+  );
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -13,6 +22,19 @@ export async function GET(req: NextRequest) {
     const city = searchParams.get("city");
     const category = searchParams.get("category");
     const jobType = searchParams.get("jobType");
+
+    const matchesFilters = (j: any) => {
+      if (city && city !== "All" && !String(j.city || "").toLowerCase().includes(city.toLowerCase())) {
+        return false;
+      }
+      if (category && category !== "All" && !String(j.category || "").toLowerCase().includes(category.toLowerCase())) {
+        return false;
+      }
+      if (jobType && jobType !== "All" && j.jobType !== jobType) {
+        return false;
+      }
+      return true;
+    };
 
     // Try backend API first
     const backendUrl = process.env.BACKEND_INTERNAL_URL || "http://localhost:4000";
@@ -24,13 +46,17 @@ export async function GET(req: NextRequest) {
       if (backendRes.ok) {
         const json = await backendRes.json();
         if (json.data && json.data.length > 0) {
-          // Merge local posted jobs if any are missing
-          const backendIds = new Set(json.data.map((j: any) => String(j._id)));
-          const combined = [
-            ...localPostedJobs.filter((j) => !backendIds.has(String(j._id))),
-            ...json.data,
-          ];
-          return NextResponse.json({ success: true, data: combined });
+          const activeBackendJobs = json.data.filter((j: any) => !isLegacySeedJob(j));
+          const backendTitleCity = new Set(
+            activeBackendJobs.map((j: any) => `${String(j.title).toLowerCase()}::${String(j.city).toLowerCase()}`)
+          );
+          const filteredLocal = localPostedJobs.filter(
+            (j) =>
+              matchesFilters(j) &&
+              !backendTitleCity.has(`${j.title.toLowerCase()}::${j.city.toLowerCase()}`)
+          );
+          const combined = [...filteredLocal, ...activeBackendJobs];
+          return NextResponse.json({ success: true, count: combined.length, data: combined });
         }
       }
     } catch {
@@ -38,16 +64,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Filter local jobs
-    let filtered = [...localPostedJobs];
-    if (city && city !== "All") {
-      filtered = filtered.filter((j) => j.city.toLowerCase().includes(city.toLowerCase()));
-    }
-    if (category && category !== "All") {
-      filtered = filtered.filter((j) => j.category.toLowerCase().includes(category.toLowerCase()));
-    }
-    if (jobType && jobType !== "All") {
-      filtered = filtered.filter((j) => j.jobType === jobType);
-    }
+    const filtered = localPostedJobs.filter(matchesFilters);
 
     return NextResponse.json({ success: true, count: filtered.length, data: filtered });
   } catch (err: any) {

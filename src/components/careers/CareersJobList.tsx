@@ -40,6 +40,8 @@ export interface JobOpening {
   assetsNeeded?: string[];
   documentsRequired?: string[];
   description: string;
+  posterImage?: string;
+  contactPhone?: string;
   createdAt?: string;
 }
 
@@ -166,7 +168,7 @@ export default function CareersJobList() {
               </label>
               <input
                 type="text"
-                placeholder="e.g. Guard, Salt Lake, Supervisor..."
+                placeholder="e.g. Sri City, Packing, Supervisor, Tada..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-sky"
@@ -203,9 +205,10 @@ export default function CareersJobList() {
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white outline-none"
               >
                 <option value="All">All Categories</option>
+                <option value="Manpower">Workforce &amp; Factory Packing</option>
+                <option value="Operations">Operations &amp; Supervision</option>
                 <option value="Security">Security &amp; Safety</option>
                 <option value="Facility">Facility Management</option>
-                <option value="Manpower">Workforce Outsourcing</option>
                 <option value="Horticulture">Horticulture</option>
               </select>
             </div>
@@ -287,10 +290,19 @@ export default function CareersJobList() {
                             Based on experience &amp; machine skills
                           </span>
                         </>
+                      ) : job.salaryMin === job.salaryMax ? (
+                        <strong className="text-sm font-bold text-emerald-700">
+                          ₹{job.salaryMin.toLocaleString("en-IN")} / mo
+                        </strong>
                       ) : (
                         <strong className="text-sm font-bold text-emerald-700">
-                          ₹{job.salaryMin.toLocaleString()} - ₹{job.salaryMax.toLocaleString()}
+                          ₹{job.salaryMin.toLocaleString("en-IN")} - ₹{job.salaryMax.toLocaleString("en-IN")}
                         </strong>
+                      )}
+                      {!job.isSalaryNegotiable && job.incentivesText && (
+                        <span className="text-[10px] text-slate-600 font-medium block mt-0.5 line-clamp-1">
+                          {job.incentivesText}
+                        </span>
                       )}
                     </div>
                     <span className="text-[10px] font-bold text-teal-800 bg-teal-100/90 px-2 py-0.5 rounded-full border border-teal-200/80 shrink-0">
@@ -409,9 +421,16 @@ export default function CareersJobList() {
                     Statutory Monthly Payout Band
                   </span>
                   <div className="text-2xl sm:text-3xl font-roboto font-black text-emerald-600 mb-2">
-                    ₹{activeJob.salaryMin.toLocaleString()} - ₹{activeJob.salaryMax.toLocaleString()}
+                    {activeJob.salaryMin === activeJob.salaryMax
+                      ? `₹${activeJob.salaryMin.toLocaleString("en-IN")}`
+                      : `₹${activeJob.salaryMin.toLocaleString("en-IN")} - ₹${activeJob.salaryMax.toLocaleString("en-IN")}`}
                     <span className="text-xs text-slate-500 font-normal"> / month</span>
                   </div>
+                  {activeJob.salaryText && (
+                    <p className="text-xs font-bold text-navy mb-1.5">
+                      {activeJob.salaryText}
+                    </p>
+                  )}
                   {activeJob.hasIncentives && activeJob.incentivesText && (
                     <p className="text-xs text-amber-700 font-semibold mb-2">
                       ⚡ {activeJob.incentivesText}
@@ -430,7 +449,10 @@ export default function CareersJobList() {
                       <div className="bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">
                         <span className="text-emerald-800 block text-[9px] font-semibold">Est. Take-Home</span>
                         <strong className="text-emerald-700 font-black text-xs sm:text-sm">
-                          ₹{((activeJob.salaryBreakdown.basePay || activeJob.salaryMin) * 0.87).toFixed(0)}
+                          ₹{(
+                            activeJob.salaryBreakdown.inHandEstimated ||
+                            Math.round((activeJob.salaryBreakdown.basePay || activeJob.salaryMin) * 0.87)
+                          ).toLocaleString("en-IN")}
                         </strong>
                       </div>
                     </div>
@@ -517,6 +539,34 @@ export default function CareersJobList() {
                 </div>
               </div>
 
+              {/* Direct Call / WhatsApp CTA Bar for Immediate Interview */}
+              <div className="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-800 block">
+                    Spot Interview / Immediate Joining Helpline
+                  </span>
+                  <strong className="text-navy text-base font-roboto font-black">
+                    {activeJob.contactPhone || "+91 93314 88999"}
+                  </strong>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={`tel:${(activeJob.contactPhone || "+919331488999").replace(/[^+\d]/g, "")}`}
+                    className="px-4 py-2 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-xs transition-colors"
+                  >
+                    📞 Call Now
+                  </a>
+                  <a
+                    href={`https://wa.me/${(activeJob.contactPhone || "+919331488999").replace(/\D/g, "")}?text=${encodeURIComponent(`Hello ACS Hiring Desk, I want to apply for ${activeJob.title} at ${activeJob.city}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors"
+                  >
+                    💬 WhatsApp Interview
+                  </a>
+                </div>
+              </div>
+
               {/* ─── APPLY FORM SECTION ─── */}
               <div className="pt-4 border-t border-slate-200" id="apply-section">
                 <h4 className="font-roboto font-bold text-navy text-base sm:text-lg mb-1 flex items-center gap-1.5">
@@ -592,7 +642,7 @@ export default function CareersJobList() {
                         </label>
                         <input
                           type="text"
-                          placeholder="e.g. Barrackpore, Kolkata"
+                          placeholder="e.g. Tada, Sullurupeta, Satyavedu, Sri City"
                           value={appData.applicantCity}
                           onChange={(e) => setAppData({ ...appData, applicantCity: e.target.value })}
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-sky"

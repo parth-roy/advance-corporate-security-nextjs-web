@@ -43,6 +43,7 @@ const HIGH_PRIORITY_HUBS = [
   "gurgaon", "ranchi", "jamshedpur", "bhubaneswar", "guwahati",
   "patna", "mumbai", "pune", "chakan", "bhiwandi", "taloja", "navi-mumbai", "thane", "nagpur", "nashik",
   "bengaluru", "peenya", "bidadi", "hoskote", "whitefield", "electronic-city", "bommasandra", "tumkur", "mysore",
+  "sri-city", "tada", "tirupati",
   "hyderabad", "chennai", "ahmedabad", "jaipur", "lucknow", "chandigarh",
 ];
 

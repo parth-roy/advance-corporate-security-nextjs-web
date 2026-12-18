@@ -2173,10 +2173,98 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
 ];
 
 
+export const AP_INDUSTRIAL_PARKS: IndustrialParkData[] = [
+  {
+    slug: "sri-city-industrial-park",
+    name: "Sri City Industrial Park & Integrated Business City (SEZ & DTZ)",
+    parkDeveloper: "Sri City Private Limited (Integrated SEZ & Domestic Tariff Zone)",
+    tagline: "FMCG, Food Processing, Electronics, Automotive & Women-Friendly Packaging Plants",
+    location: "Sri City (Satyavedu / Tada / Sullurupeta), Tirupati District, Andhra Pradesh",
+    district: "Tirupati",
+    wageZone: "Zone 1",
+    totalArea: "7,500+ Acres across SEZ & Domestic Tariff Zone (NH-16 Corridor)",
+    heroHeadline: "Direct Factory Packing Manpower, Site Supervisors, Soft IFM & Security for Sri City",
+    overview:
+      "Located 55 km north of Chennai along NH-16 spanning Satyavedu and Tada Mandals in Tirupati District, Andhra Pradesh, Sri City houses over 200+ multinational manufacturing, FMCG, packaging, beverage, electronics, and automotive plants. ACS deploys bulk female packing workers, assembly helpers, field supervisors & mobilizers, warehouse staff, housekeeping, and PSARA/CLRA compliant personnel sourced locally across Sullurupeta, Tada, Satyavedu, Varadaiahpalem, and Gummidipoondi.",
+    proximities: [
+      {
+        destination: "Tada & Sullurupeta Railway Corridor",
+        distance: "8 km",
+        travelTime: "12 mins",
+        significance: "Primary worker mobilization & suburban commuter catchment via NH-16",
+      },
+      {
+        destination: "Satyavedu & Varadaiahpalem Belt",
+        distance: "14 km",
+        travelTime: "20 mins",
+        significance: "Dedicated female manufacturing worker sourcing & shift bus belt",
+      },
+      {
+        destination: "Gummidipoondi Industrial Estate & Chennai North",
+        distance: "22 km",
+        travelTime: "25 mins",
+        significance: "Cross-border AP–TN manufacturing and 3PL logistics spillover",
+      },
+    ],
+    gateSecuritySOPs: [
+      {
+        step: "SEZ & DTZ Gate Access Control & Women Shift Escort",
+        procedure:
+          "Biometric shift-roster verification, bag screening, and safe shift-change supervision for female packing & assembly lines.",
+        techEnabler: "Digital Biometric Attendance & On-Site Supervisor Tracking",
+      },
+    ],
+    weighbridgeShrinkageControls: [
+      {
+        protocol: "Dispatch & Finished-Goods Bay Verification",
+        description:
+          "Batch carton count checks and gate-pass reconciliation on FMCG and packaging loading docks.",
+      },
+    ],
+    perimeterPatrolProtocols: [
+      {
+        feature: "Dedicated Site Supervisor & Field Mobilization",
+        detail: "Full-time ACS site supervisors managing daily attendance, retention, and backup worker mobilization across Tada, Satyavedu & Sullurupeta.",
+      },
+    ],
+    statutoryCompliance: {
+      minimumWageZone: "Andhra Pradesh Factories & SEZ Statutory Schedule",
+      applicableSchedule: "Andhra Pradesh Minimum Wages Act + EPF + ESIC",
+      ecrTransparency: "100% Bank Salary Transfer, Monthly EPF ECR + TRRN, and Day-1 ESIC Medical Cover",
+      auditGuarantee: "Zero joining fee / zero security deposit policy with full CLRA Form-V compliance",
+    },
+    recommendedPersonnelStructure: [
+      {
+        role: "Female Factory Packing & Assembly Worker",
+        ratioOrCount: "25 to 100+ Workers per Plant",
+        responsibilities: "Finished goods box packing, taping, labelling, visual quality check, and shift dispatch prep.",
+      },
+      {
+        role: "Site Supervisor & Field Mobilizer",
+        ratioOrCount: "1 to 3 Supervisors per Shift Cluster",
+        responsibilities: "Daily worker mobilization across Tada/Sullurupeta/Satyavedu, attendance logging, retention, and plant coordination.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does ACS supply verified female packing workers and site supervisors in Sri City (Tada / Satyavedu)?",
+        answer:
+          "Yes. ACS actively hires and deploys verified female packing workers (18–35 yrs) and Telugu-fluent Site Supervisors across Sri City SEZ & Domestic Tariff Zone, sourcing locally from Sullurupeta, Tada, Satyavedu, Varadaiahpalem, and Gummidipoondi.",
+      },
+      {
+        question: "Are PF, ESIC, canteen, and overtime included for ACS workers in Sri City?",
+        answer:
+          "Yes. Workers receive on-time bank salary with statutory PF, ESIC medical cover, overtime pay (₹63/hr on active packing drives), canteen facilities, and 100% free joining with zero security deposit.",
+      },
+    ],
+  },
+];
+
 export const ALL_INDUSTRIAL_PARKS: IndustrialParkData[] = [
   ...WB_INDUSTRIAL_PARKS,
   ...MAHARASHTRA_INDUSTRIAL_PARKS,
   ...KARNATAKA_INDUSTRIAL_PARKS,
+  ...AP_INDUSTRIAL_PARKS,
 ];
 
 export const INDUSTRIAL_PARKS = ALL_INDUSTRIAL_PARKS;

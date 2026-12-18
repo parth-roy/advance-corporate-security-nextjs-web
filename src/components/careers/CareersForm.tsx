@@ -5,6 +5,8 @@ import { siteConfig } from "@/lib/config";
 import { useCity } from "@/context/CityContext";
 
 const DEPARTMENTS = [
+  "Female Packing Worker (Factory — Sri City)",
+  "Site Supervisor & Field Mobilizer (Sri City)",
   "Security Guard (Unarmed)",
   "Armed Security Guard (Gunman)",
   "Security Field Supervisor",
