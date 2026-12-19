@@ -8,23 +8,24 @@ import CareersForm from "@/components/careers/CareersForm";
 import CareersJobList from "@/components/careers/CareersJobList";
 
 export const metadata: Metadata = {
-  title: "Urgent Hiring: Sri City Female Packing Workers (100 Posts) & Site Supervisor | ACS",
+  title: "Urgent Hiring: Loader/Unloader (Chandapura, Bengaluru) & Sri City Openings | ACS",
   description:
-    "Direct Factory Hiring by Advance Corporate Security (ACS) at Sri City Industrial Park (Satyavedu / Tada), Tirupati Dist., AP. 100 Urgent Female Packing Worker vacancies (₹13,608 Net + OT ₹63/hr, PF + ESIC, Canteen, Zero Fees) & Site Supervisor / Field Mobilizer (₹15,000 Fixed + ₹200/Joinee + Petrol). Call/WhatsApp +91 93314 88999.",
+    "Urgent Direct Hiring by Advance Corporate Security (ACS): Loader/Unloader in Chandapura, Bangalore (₹20,000–₹25,999 in-hand, Below 10th, 0–0.5 yrs exp, 18+ yrs) plus Sri City Industrial Park Female Packing Workers (100 Posts, ₹13,608 Net + OT ₹63/hr) & Site Supervisor (₹15,000 Fixed + ₹200/Joinee + Petrol). Call/WhatsApp +91 93314 88999.",
   keywords: [
+    "loader unloader job Chandapura Bangalore",
+    "construction material loader helper job Bengaluru",
+    "urgent manpower hiring Chandapura Bommasandra",
     "Sri City urgent hiring 2026",
     "female packing workers job Sri City Tada",
     "Sri City Industrial Park factory jobs",
-    "packing jobs Sullurupeta Satyavedu Varadaiahpalem Gummidipoondi",
     "site supervisor field mobilizer Sri City AP",
-    "Advance Corporate Security Sri City recruitment",
-    "free factory joining jobs Tirupati district",
+    "Advance Corporate Security urgent vacancies",
   ],
   alternates: { canonical: `${siteConfig.url}/careers` },
   openGraph: {
-    title: "Urgent Hiring at Sri City Industrial Park (100+ Openings) | ACS",
+    title: "Urgent Hiring: Loader/Unloader (Bengaluru) & Sri City Drives | ACS",
     description:
-      "Female Packing Workers (₹13,608 Net + OT ₹63/hr) & Site Supervisor (₹15,000 Fixed + ₹200/Joinee + Petrol) at Sri City, Tada, Satyavedu & Sullurupeta. 100% Free Joining.",
+      "Loader/Unloader in Chandapura, Bangalore (₹20,000–₹25,999 in-hand) & Sri City Female Packing Workers / Site Supervisor openings. 100% Free Joining.",
     url: `${siteConfig.url}/careers`,
     images: [{ url: "/images/careers/sri-city-female-packing-workers.jpg", width: 960, height: 1280 }],
   },
@@ -98,47 +99,66 @@ export default function CareersPage() {
     url: `${siteConfig.url}/careers`,
   });
 
-  const jobPostingSchemas = SRI_CITY_URGENT_JOBS.map((job) => ({
-    "@context": "https://schema.org",
-    "@type": "JobPosting",
-    title: job.title,
-    description: job.description,
-    datePosted: "2026-12-18",
-    validThrough: "2027-03-31T23:59:59+05:30",
-    employmentType: "FULL_TIME",
-    hiringOrganization: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      sameAs: siteConfig.url,
-      logo: `${siteConfig.url}/images/acs-official-logo.avif`,
-    },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Sri City Industrial Park (Satyavedu / Tada)",
-        addressLocality: "Sri City, Tirupati District",
-        addressRegion: "Andhra Pradesh",
-        postalCode: "517646",
-        addressCountry: "IN",
+  const jobPostingSchemas = SRI_CITY_URGENT_JOBS.map((job) => {
+    const isBengaluru = job.city.toLowerCase().includes("bengaluru");
+    return {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: job.title,
+      description: job.description,
+      datePosted: job.createdAt.slice(0, 10),
+      validThrough: "2027-03-31T23:59:59+05:30",
+      employmentType: "FULL_TIME",
+      hiringOrganization: {
+        "@type": "Organization",
+        name: siteConfig.name,
+        sameAs: siteConfig.url,
+        logo: `${siteConfig.url}/images/acs-official-logo.avif`,
       },
-    },
-    baseSalary: {
-      "@type": "MonetaryAmount",
-      currency: "INR",
-      value: {
-        "@type": "QuantitativeValue",
-        value: job.salaryMin,
-        unitText: "MONTH",
+      jobLocation: {
+        "@type": "Place",
+        address: isBengaluru
+          ? {
+              "@type": "PostalAddress",
+              streetAddress: "Chandapura, Hosur Road",
+              addressLocality: "Chandapura, Bengaluru",
+              addressRegion: "Karnataka",
+              addressCountry: "IN",
+            }
+          : {
+              "@type": "PostalAddress",
+              streetAddress: "Sri City Industrial Park (Satyavedu / Tada)",
+              addressLocality: "Sri City, Tirupati District",
+              addressRegion: "Andhra Pradesh",
+              postalCode: "517646",
+              addressCountry: "IN",
+            },
       },
-    },
-    directApply: true,
-    totalJobOpenings: job._id.endsWith("201") ? 100 : 5,
-    applicantLocationRequirements: {
-      "@type": "Country",
-      name: "IN",
-    },
-  }));
+      baseSalary: {
+        "@type": "MonetaryAmount",
+        currency: "INR",
+        value:
+          job.salaryMax > job.salaryMin
+            ? {
+                "@type": "QuantitativeValue",
+                minValue: job.salaryMin,
+                maxValue: job.salaryMax,
+                unitText: "MONTH",
+              }
+            : {
+                "@type": "QuantitativeValue",
+                value: job.salaryMin,
+                unitText: "MONTH",
+              },
+      },
+      directApply: true,
+      ...(job._id.endsWith("201") ? { totalJobOpenings: 100 } : job._id.endsWith("202") ? { totalJobOpenings: 5 } : {}),
+      applicantLocationRequirements: {
+        "@type": "Country",
+        name: "IN",
+      },
+    };
+  });
 
   return (
     <>
@@ -171,13 +191,13 @@ export default function CareersPage() {
           </nav>
           <div className="inline-flex items-center gap-2 badge-gold mb-3">
             <span>🚨</span>
-            <span>URGENT DIRECT FACTORY HIRING — SRI CITY, ANDHRA PRADESH</span>
+            <span>URGENT DIRECT HIRING — BENGALURU &amp; SRI CITY</span>
           </div>
           <h1 className="font-roboto font-black text-white text-3xl sm:text-4xl md:text-5xl leading-tight mb-3">
-            Urgent Hiring: <span className="text-sky">Sri City Industrial Park</span> &amp; Pan-India Careers
+            Urgent Hiring: <span className="text-sky">Bengaluru, Sri City</span> &amp; Pan-India Careers
           </h1>
           <p className="text-gray-300 text-sm sm:text-base max-w-3xl leading-relaxed mb-5">
-            Immediate openings at Sri City SEZ (Satyavedu / Tada, Tirupati Dist., AP) for <strong className="text-white">100 Female Packing Workers</strong> (₹13,608/mo Net + OT ₹63/hr) and <strong className="text-white">Site Supervisor &amp; Field Mobilizer</strong> (₹15,000 Fixed + ₹200/Joinee + Petrol). 100% Free Joining, PF &amp; ESIC covered.
+            Immediate openings for <strong className="text-white">Loader/Unloader</strong> in Chandapura, Bengaluru (₹20,000–₹25,999 in-hand, 0–0.5 yrs exp, Below 10th, 18+ yrs) plus Sri City SEZ drives for <strong className="text-white">100 Female Packing Workers</strong> (₹13,608/mo Net + OT ₹63/hr) and <strong className="text-white">Site Supervisor &amp; Field Mobilizer</strong> (₹15,000 Fixed + ₹200/Joinee + Petrol).
           </p>
           <div className="flex flex-wrap gap-3">
             <a
@@ -187,44 +207,44 @@ export default function CareersPage() {
               📞 Spot Interview Call: +91 93314 88999
             </a>
             <a
-              href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS Recruitment Team, I want to apply for Urgent Hiring at Sri City Industrial Park.")}`}
+              href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS Recruitment Team, I want to apply for Urgent Hiring (Loader/Unloader in Bengaluru or Sri City Openings).")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors"
             >
               💬 WhatsApp Now: +91 93314 88999
             </a>
-            <Link
-              href="/industrial-parks/sri-city-industrial-park"
+            <a
+              href="#openings"
               className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
             >
-              Sri City Industrial Hub Details →
-            </Link>
+              View All Urgent Openings →
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Official Sri City Urgent Hiring Posters & Catchment Hubs */}
+      {/* Active Urgent Recruitment Drives & Catchment Hubs */}
       <section className="py-10 bg-white border-b border-slate-200" aria-labelledby="sri-city-posters-heading">
         <div className="container-acs">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
-              <p className="section-label">Active Recruitment Drive • December 2026</p>
+              <p className="section-label">Active Recruitment Drives • December 2026</p>
               <h2 id="sri-city-posters-heading" className="text-navy font-roboto font-black text-2xl sm:text-3xl">
-                Sri City Industrial Park — <span className="text-sky">Direct Factory &amp; Field Hiring</span>
+                Bengaluru &amp; Sri City — <span className="text-sky">Direct Site, Factory &amp; Field Hiring</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-                Zero agency fee, zero security deposit, spot selection with Aadhaar, Bank Passbook &amp; 2 Photos.
+                Zero agency fee, zero security deposit, immediate spot selection. Call or WhatsApp +91 93314 88999.
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5 text-xs">
               {[
+                { label: "Chandapura / Bengaluru", href: "/location/bengaluru" },
+                { label: "Bommasandra", href: "/industrial-parks/bommasandra-jigani-complex" },
                 { label: "Sri City", href: "/location/sri-city" },
                 { label: "Tada", href: "/location/tada" },
                 { label: "Sullurupeta", href: "/location/sullurupeta" },
                 { label: "Satyavedu", href: "/location/satyavedu" },
-                { label: "Varadaiahpalem", href: "/location/varadaiahpalem" },
-                { label: "Gummidipoondi", href: "/location/gummidipoondi" },
               ].map((hub) => (
                 <Link
                   key={hub.label}
@@ -234,6 +254,48 @@ export default function CareersPage() {
                   📍 {hub.label}
                 </Link>
               ))}
+            </div>
+          </div>
+
+          {/* Featured Bengaluru Urgent Drive Card */}
+          <div className="mb-6 rounded-2xl border-2 border-sky-200 bg-gradient-to-r from-sky-50/70 via-white to-emerald-50/50 p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-600 text-white">
+                  Urgent Hiring — Live Today
+                </span>
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy text-white">
+                  Chandapura, Bangalore
+                </span>
+                <span className="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  ₹20,000 – ₹25,999 In-Hand
+                </span>
+              </div>
+              <h3 className="font-roboto font-black text-navy text-xl sm:text-2xl">
+                Loader/Unloader — Construction &amp; Heavy Material Handling
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Assist contractors, operate &amp; care for construction equipment and heavy machines, help operators &amp; carpenters, clear site obstacles/hazards, load/unload construction materials, follow safety regulations, and attend on-the-job training. <strong>Eligibility:</strong> Below 10th • 0–0.5 Years Exp • Min Age 18+ Years (Physical Labor Role).
+              </p>
+            </div>
+            <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+              <a href="tel:+919331488999" className="btn-primary text-xs px-4 py-2.5 text-center">
+                📞 Call +91 93314 88999
+              </a>
+              <a
+                href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS Bengaluru Hiring Desk, I want to apply for Loader/Unloader at Chandapura, Bangalore.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center transition-colors"
+              >
+                💬 WhatsApp Apply
+              </a>
+              <a
+                href="#openings"
+                className="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-navy border border-slate-300 font-bold text-xs text-center transition-colors"
+              >
+                View Full Responsibilities ↓
+              </a>
             </div>
           </div>
 

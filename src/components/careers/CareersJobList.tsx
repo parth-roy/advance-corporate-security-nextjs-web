@@ -168,7 +168,7 @@ export default function CareersJobList() {
               </label>
               <input
                 type="text"
-                placeholder="e.g. Sri City, Packing, Supervisor, Tada..."
+                placeholder="e.g. Chandapura, Bengaluru, Loader, Sri City, Packing..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-sky"
@@ -205,7 +205,7 @@ export default function CareersJobList() {
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white outline-none"
               >
                 <option value="All">All Categories</option>
-                <option value="Manpower">Workforce &amp; Factory Packing</option>
+                <option value="Manpower">Workforce, Packing &amp; Loading</option>
                 <option value="Operations">Operations &amp; Supervision</option>
                 <option value="Security">Security &amp; Safety</option>
                 <option value="Facility">Facility Management</option>
@@ -642,7 +642,7 @@ export default function CareersJobList() {
                         </label>
                         <input
                           type="text"
-                          placeholder="e.g. Tada, Sullurupeta, Satyavedu, Sri City"
+                          placeholder="e.g. Chandapura, Bommasandra, Bengaluru, Tada, Sri City"
                           value={appData.applicantCity}
                           onChange={(e) => setAppData({ ...appData, applicantCity: e.target.value })}
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-sky"
@@ -675,6 +675,7 @@ export default function CareersJobList() {
                           onChange={(e) => setAppData({ ...appData, applicantQualification: e.target.value })}
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none"
                         >
+                          <option value="Below 10th">Below 10th</option>
                           <option value="10th Pass">10th Pass</option>
                           <option value="12th Pass">12th Pass</option>
                           <option value="Graduate">Graduate</option>
