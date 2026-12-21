@@ -194,15 +194,21 @@ export function buildOrganizationSchema() {
             areaServed: "IN",
           },
         ],
-        sameAs: (Object.values(siteConfig.social) as unknown as string[]).filter((url: string): boolean => {
-          if (!url || typeof url !== "string") return false;
-          try {
-            const parsed = new URL(url);
-            return parsed.protocol === "http:" || parsed.protocol === "https:";
-          } catch {
-            return false;
-          }
-        }),
+        sameAs: Array.from(
+          new Set([
+            siteConfig.gbp.westBengal,
+            siteConfig.gbp.karnataka,
+            ...(Object.values(siteConfig.social) as unknown as string[]).filter((url: string): boolean => {
+              if (!url || typeof url !== "string") return false;
+              try {
+                const parsed = new URL(url);
+                return parsed.protocol === "http:" || parsed.protocol === "https:";
+              } catch {
+                return false;
+              }
+            }),
+          ])
+        ),
         // PSARA License — critical for B2G/B2B trust signals
         hasCredential: [
           {
@@ -324,7 +330,8 @@ export function buildOrganizationSchema() {
           latitude: siteConfig.geo.lat,
           longitude: siteConfig.geo.lng,
         },
-        hasMap: "https://maps.google.com/?q=1st+Floor+Port+Plaza+Port+Blair+Lane+Shanti+Bazar+Lane+Barrackpore+West+Bengal+700120",
+        hasMap: siteConfig.gbp.westBengal,
+        sameAs: [siteConfig.gbp.westBengal],
         areaServed: [
           { "@type": "AdministrativeArea", name: "West Bengal" },
           { "@type": "AdministrativeArea", name: "Delhi NCR" },
@@ -366,7 +373,8 @@ export function buildOrganizationSchema() {
           latitude: siteConfig.bengaluruGeo.lat,
           longitude: siteConfig.bengaluruGeo.lng,
         },
-        hasMap: "https://maps.google.com/?q=No+2+3rd+Floor+Khata+No+41+2+Outer+Ring+Road+6th+Sector+HSR+Layout+Bengaluru+Karnataka+560102",
+        hasMap: siteConfig.gbp.karnataka,
+        sameAs: [siteConfig.gbp.karnataka],
         areaServed: [
           { "@type": "AdministrativeArea", name: "Karnataka" },
           { "@type": "City", name: "Bengaluru" },
@@ -658,7 +666,9 @@ export function buildWBServiceAreaSchema({
         },
       },
     },
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityName + ', West Bengal, India')}`,
+    parentOrganization: { '@id': `${siteConfig.url}/#localbusiness` },
+    hasMap: siteConfig.gbp.westBengal,
+    sameAs: [siteConfig.gbp.westBengal],
     knowsAbout: [
       'PSARA License West Bengal Jurisdiction',
       `West Bengal Minimum Wages Act Zone ${wageZone || 'A'} Compliance`,
@@ -779,7 +789,9 @@ export function buildMHServiceAreaSchema({
         },
       },
     },
+    parentOrganization: { '@id': siteConfig.entityId },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityName + ', Maharashtra, India')}`,
+    sameAs: [siteConfig.gbp.westBengal, siteConfig.gbp.karnataka],
     knowsAbout: [
       'PSARA License Maharashtra Controlling Authority (ADGP Special Operations)',
       `Maharashtra Minimum Wages Act Zone ${wageZone || 'I'} Compliance`,
@@ -898,7 +910,9 @@ export function buildKAServiceAreaSchema({
         },
       },
     },
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityName + ', Karnataka, India')}`,
+    parentOrganization: { '@id': `${siteConfig.url}/#localbusiness-bengaluru` },
+    hasMap: siteConfig.gbp.karnataka,
+    sameAs: [siteConfig.gbp.karnataka],
     knowsAbout: [
       'PSARA License Karnataka Controlling Authority & ADGP (Internal Security Division)',
       `Karnataka Minimum Wages Consolidated Notification No. KAE 411 LWA 2023 Zone ${wageZone || 1} Compliance`,

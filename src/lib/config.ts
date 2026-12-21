@@ -60,8 +60,8 @@ export const siteConfig = {
       addressCountry: "IN",
       fullAddress:
         "1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal — 700120",
-      mapsUrl:
-        "https://maps.google.com/?q=1st+Floor+Port+Plaza+Port+Blair+Lane+Shanti+Bazar+Lane+Barrackpore+West+Bengal+700120",
+      mapsUrl: "https://share.google/zcmdLHlxS8Ih6TA3l",
+      gbpUrl: "https://share.google/zcmdLHlxS8Ih6TA3l",
       serviceCoverage: "Eastern & Northern Hub: West Bengal, Delhi NCR, Jharkhand",
       phone: "+91 93399 88999",
       geo: { lat: 22.7591, lng: 88.3655 },
@@ -79,8 +79,8 @@ export const siteConfig = {
       addressCountry: "IN",
       fullAddress:
         "No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka — 560102",
-      mapsUrl:
-        "https://maps.google.com/?q=No+2+3rd+Floor+Khata+No+41+2+Outer+Ring+Road+6th+Sector+HSR+Layout+Bengaluru+Karnataka+560102",
+      mapsUrl: "https://share.google/WPzVU7ayJqDkktpkx",
+      gbpUrl: "https://share.google/WPzVU7ayJqDkktpkx",
       serviceCoverage: "Southern Industrial Hub: Bengaluru, KIADB & All 31 Karnataka Districts",
       phone: "+91 93314 88999",
       geo: { lat: 12.9141, lng: 77.6387 },
@@ -97,6 +97,12 @@ export const siteConfig = {
   karnatakaPhoneDisplay: "+91 93314 88999 / +91 93399 88999 / +91 79801 47044 / +91 94770 06681",
   email: "admin@advancecorporatesecurity.com",
   adminEmail: "admin@advancecorporatesecurity.com",
+
+  // --- Verified Google Business Profiles (GBP) ---
+  gbp: {
+    westBengal: "https://share.google/zcmdLHlxS8Ih6TA3l",
+    karnataka: "https://share.google/WPzVU7ayJqDkktpkx",
+  },
 
   // --- Social (Official profile URLs only, never raw phone numbers) ---
   social: {
@@ -160,4 +166,10 @@ export function getRegionalPhoneDisplay(stateOrCity?: string | null): string {
   return isKarnatakaRegion(stateOrCity)
     ? siteConfig.karnatakaPhoneDisplay
     : siteConfig.phoneDisplay;
+}
+
+export function getRegionalGbpUrl(stateOrCity?: string | null): string {
+  return isKarnatakaRegion(stateOrCity)
+    ? siteConfig.gbp.karnataka
+    : siteConfig.gbp.westBengal;
 }

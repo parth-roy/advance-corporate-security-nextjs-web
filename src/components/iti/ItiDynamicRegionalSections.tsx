@@ -424,7 +424,16 @@ export function ItiDynamicWageIndexSpotlight() {
       </div>
 
       <p suppressHydrationWarning className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-        <strong>{skilled.benchmark.authorityName}</strong> ({skilled.benchmark.effectivePeriod}) • {skilled.benchmark.zoneLabel}. Nearest Hub Desk: {nearestOffice.shortLabel}.
+        <strong>{skilled.benchmark.authorityName}</strong> ({skilled.benchmark.effectivePeriod}) • {skilled.benchmark.zoneLabel}. Nearest Hub Desk: {nearestOffice.shortLabel} (
+        <a
+          href={nearestOffice.gbpUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gold font-bold underline hover:text-white transition-colors"
+        >
+          Verified Google Profile →
+        </a>
+        ).
       </p>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">

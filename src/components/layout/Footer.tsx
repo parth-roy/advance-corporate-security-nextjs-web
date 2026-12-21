@@ -129,14 +129,25 @@ export default function Footer() {
                   <p className="text-xs text-slate-600 leading-relaxed">
                     {office.fullAddress}
                   </p>
-                  {office.phone && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    {office.phone && (
+                      <a
+                        href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 hover:text-navy transition-colors"
+                      >
+                        Direct Desk: {office.phone}
+                      </a>
+                    )}
                     <a
-                      href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}
-                      className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 hover:text-navy transition-colors"
+                      href={office.gbpUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Verify ${office.label} on Google Business Profile`}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-navy transition-colors"
                     >
-                      Direct Desk: {office.phone}
+                      Google Profile &amp; Reviews →
                     </a>
-                  )}
+                  </div>
                 </div>
               ))}
             </div>

@@ -112,7 +112,7 @@ export default function AcsFactSheet({
                       {office.fullAddress}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-navy pt-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold text-navy pt-1">
                     <a
                       href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}
                       className="text-sky-700 hover:underline"
@@ -125,6 +125,15 @@ export default function AcsFactSheet({
                       className="text-sky-700 hover:underline"
                     >
                       ✉️ {siteConfig.email}
+                    </a>
+                    <span className="text-slate-300">|</span>
+                    <a
+                      href={office.gbpUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-700 hover:underline"
+                    >
+                      📍 Verified Google Business Profile →
                     </a>
                   </div>
                 </div>

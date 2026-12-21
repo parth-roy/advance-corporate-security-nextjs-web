@@ -600,12 +600,12 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
                         </p>
                       )}
                       <a
-                        href={office.mapsUrl}
+                        href={office.gbpUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 mt-2 text-xs font-bold text-sky-dark hover:underline"
                       >
-                        <span>View on Google Maps →</span>
+                        <span>Verified Google Business Profile &amp; Directions →</span>
                       </a>
                     </div>
                   ))}

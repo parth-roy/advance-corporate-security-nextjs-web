@@ -87,12 +87,12 @@ function buildComplianceDossierText(ctx: ItiLeadContextProps, refId: string): st
   const regionalPhones = getRegionalPhones(ctx.stateName).join(" / ");
   const offices = isKA
     ? [
-        `- Karnataka Regional Office (Primary): ${siteConfig.bengaluruAddress.streetAddress}, ${siteConfig.bengaluruAddress.addressLocality}, ${siteConfig.bengaluruAddress.addressRegion} - ${siteConfig.bengaluruAddress.postalCode}`,
-        `- West Bengal Corporate HQ: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} - ${siteConfig.address.postalCode}`,
+        `- Karnataka Regional Office (Primary): ${siteConfig.bengaluruAddress.streetAddress}, ${siteConfig.bengaluruAddress.addressLocality}, ${siteConfig.bengaluruAddress.addressRegion} - ${siteConfig.bengaluruAddress.postalCode} | Google Business Profile: ${siteConfig.gbp.karnataka}`,
+        `- West Bengal Corporate HQ: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} - ${siteConfig.address.postalCode} | Google Business Profile: ${siteConfig.gbp.westBengal}`,
       ]
     : [
-        `- West Bengal Corporate HQ: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} - ${siteConfig.address.postalCode}`,
-        `- Karnataka Regional Office: ${siteConfig.bengaluruAddress.streetAddress}, ${siteConfig.bengaluruAddress.addressLocality}, ${siteConfig.bengaluruAddress.addressRegion} - ${siteConfig.bengaluruAddress.postalCode}`,
+        `- West Bengal Corporate HQ: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} - ${siteConfig.address.postalCode} | Google Business Profile: ${siteConfig.gbp.westBengal}`,
+        `- Karnataka Regional Office: ${siteConfig.bengaluruAddress.streetAddress}, ${siteConfig.bengaluruAddress.addressLocality}, ${siteConfig.bengaluruAddress.addressRegion} - ${siteConfig.bengaluruAddress.postalCode} | Google Business Profile: ${siteConfig.gbp.karnataka}`,
       ];
   return [
     "ADVANCE CORPORATE SECURITY (ACS) — VENDOR EMPANELMENT & COMPLIANCE BRIEF",

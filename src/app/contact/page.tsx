@@ -108,12 +108,12 @@ export default function ContactPage() {
                       </address>
                       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                         <a
-                          href={office.mapsUrl}
+                          href={office.gbpUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-navy font-bold hover:text-gold transition-colors inline-flex items-center gap-1"
                         >
-                          <span>Get Directions on Google Maps</span>
+                          <span>Verified Google Business Profile &amp; Directions</span>
                           <span aria-hidden="true">→</span>
                         </a>
                         <span className="text-gray-300">•</span>

@@ -11,6 +11,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCity } from "@/context/CityContext";
+import { getRegionalGbpUrl } from "@/lib/config";
 
 interface CityMapProps {
   cityName?: string;
@@ -203,7 +204,15 @@ export default function CityMap({ cityName: propCityName, stateName: propStateNa
           </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={getRegionalGbpUrl(stateName)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-emerald-700 hover:text-navy transition-colors px-3 py-1.5 rounded bg-white border border-emerald-200 shadow-xs"
+          >
+            Verified Google Profile →
+          </a>
           {isContactPage ? (
             <a
               href="#contact-form"
