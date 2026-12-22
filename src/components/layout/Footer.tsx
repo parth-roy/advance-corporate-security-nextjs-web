@@ -27,6 +27,7 @@ const footerLinks = [
   { label: "Specialized Industry Sectors", href: "/sectors" },
   { label: "Our Clients", href: "/clients" },
   { label: "Pan-India Directory", href: "/location" },
+  { label: "Verified Talent Database", href: "/talent-database" },
   { label: "HTML Sitemap Directory", href: "/sitemap" },
   { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },

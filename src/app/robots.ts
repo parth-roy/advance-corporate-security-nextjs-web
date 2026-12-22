@@ -24,6 +24,7 @@ export default function robots(): MetadataRoute.Robots {
     ],
     sitemap: [
       `${siteConfig.url}/sitemap.xml`,
+      `${siteConfig.url}/sitemap-talent.xml`,
       `${siteConfig.url}/sitemap-iti-pillars.xml`,
       `${siteConfig.url}/sitemap-iti-wb.xml`,
       `${siteConfig.url}/sitemap-iti-ka.xml`,

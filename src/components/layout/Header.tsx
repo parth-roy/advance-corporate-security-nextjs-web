@@ -35,6 +35,7 @@ const navLinks: NavLinkItem[] = [
     href: "/services",
     children: [
       { label: "Look All Services", href: "/services" },
+      { label: "Verified Talent Database", href: "/talent-database" },
       { label: "Security & Safety", href: "/services/security-safety" },
       { label: "Facility Management", href: "/services/facility-management" },
       { label: "Integrated Facility Mgmt (IFM)", href: "/services/integrated-facility-management" },
