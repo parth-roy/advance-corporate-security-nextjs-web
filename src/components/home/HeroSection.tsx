@@ -186,23 +186,22 @@ export default function HeroSection() {
               </button>
             </div>
 
-            {/* H1 Heading: Mid dark navy blue + ACS Brand Red */}
+            {/* H1 Heading: Pan-India Multi-Region Positioning */}
             <h1
               id="hero-heading"
-              className="font-extrabold leading-[1.15] mb-5 tracking-tight font-roboto"
-              style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.75rem)" }}
-              suppressHydrationWarning
+              className="font-extrabold leading-[1.15] mb-4 tracking-tight font-roboto"
+              style={{ fontSize: "clamp(1.75rem, 3vw, 2.55rem)" }}
             >
-              <span className="text-[#0d2458]">PSARA Security, IFM &amp;</span>
+              <span className="text-[#0d2458]">Pan-India Manpower</span>
               <br />
-              <span className="text-[#0d2458]">Industrial Manpower</span>
+              <span className="text-[#0d2458]">Outsourcing, Industrial Staffing</span>
               <br />
-              <span className="text-[#da1e25]">in {currentCity.name}.</span>
+              <span className="text-[#da1e25]">&amp; Facility Management</span>
             </h1>
 
-            {/* Description: Dynamically tailored to active city & region */}
-            <p suppressHydrationWarning className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-6 max-w-[540px]">
-              Trusted for 25+ years by HAL, Indian Air Force, Indian Navy, OFB &amp; 500+ enterprises. {regionConfig.heroLocationSummary} 100% PF/ESIC compliant staffing across {currentCity.state}, Bengaluru, Kolkata &amp; Pan-India.
+            {/* Description: Pan-India South + East Enterprise Copy */}
+            <p className="text-[#0d2458] font-medium text-[14px] sm:text-[15px] leading-relaxed mb-5 max-w-[540px]">
+              Trusted for 25+ years by HAL, Indian Air Force, Indian Navy, ICMR &amp; 500+ enterprises. 100% PF/ESIC compliant factory staffing, warehouse loaders, Soft IFM &amp; MEP technicians across Bengaluru, Chennai / Sri City, Hyderabad &amp; Eastern India.
             </p>
 
             {/* CTA Buttons */}
@@ -268,6 +267,53 @@ export default function HeroSection() {
               <div className="flex items-center gap-1.5 shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
                 <span suppressHydrationWarning>100% PF/ESIC • {regionConfig.psaraStatusBadge}</span>
+              </div>
+            </div>
+            {/* Select Regional Hub Bar (Above the Fold) */}
+            <div className="mt-4 pt-3 border-t border-slate-200/80">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#0d2458] mb-2">
+                Select Regional Hub
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {[
+                  {
+                    label: "Bengaluru & Karnataka",
+                    phone: "+91 93314 88999",
+                    sub: "Manpower, Loaders, Soft IFM & MEP",
+                    href: "/bengaluru-manpower-facility-management",
+                  },
+                  {
+                    label: "Chennai & Sri City (AP/TN)",
+                    phone: "+91 93314 88999",
+                    sub: "Factory Packing, EV & Industrial IFM",
+                    href: "/chennai-sri-city-industrial-manpower",
+                  },
+                  {
+                    label: "Hyderabad & Telangana",
+                    phone: "+91 93314 88999",
+                    sub: "Pharma Cleanroom, GCC IFM & 3PL",
+                    href: "/hyderabad-manpower-facility-management",
+                  },
+                  {
+                    label: "Kolkata & Eastern India HQ",
+                    phone: "+91 93399 88999",
+                    sub: "PSARA Form-V, IFM & WB Corridors",
+                    href: "/kolkata-security-manpower-services",
+                  },
+                ].map((hub) => (
+                  <Link
+                    key={hub.href}
+                    href={hub.href}
+                    className="group flex flex-col justify-between rounded-xl bg-white/95 hover:bg-[#edf6fd] border border-slate-200 hover:border-[#0052cc]/50 px-3 py-2 shadow-2xs transition-all"
+                  >
+                    <span className="text-[12px] font-extrabold text-[#0d2458] group-hover:text-[#0052cc] leading-tight">
+                      {hub.label} →
+                    </span>
+                    <span className="text-[10.5px] text-slate-600 font-medium leading-snug mt-0.5">
+                      {hub.sub} • <strong className="text-slate-800">{hub.phone}</strong>
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

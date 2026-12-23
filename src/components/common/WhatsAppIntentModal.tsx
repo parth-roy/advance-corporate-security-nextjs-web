@@ -241,6 +241,12 @@ Kindly attend to this request promptly. Thank you!`;
       return;
     }
 
+    trackEvent("b2b_whatsapp_click", {
+      category: "b2b_conversion",
+      intent: selectedIntent,
+      city: currentCity.name,
+      source: "whatsapp_intent_modal",
+    });
     trackEvent("whatsapp_click", {
       intent: selectedIntent,
       city: currentCity.name,

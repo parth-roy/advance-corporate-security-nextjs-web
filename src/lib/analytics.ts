@@ -15,6 +15,10 @@ export type AnalyticsEventType =
   | "quote_submit"
   | "quote_request"
   | "whatsapp_click"
+  | "b2b_quote_submit"
+  | "b2b_whatsapp_click"
+  | "rate_card_download"
+  | "worker_whatsapp_apply"
   | "phone_click"
   | "email_click"
   | "document_download"
@@ -83,7 +87,23 @@ export function trackEvent(event: AnalyticsEventType, params: AnalyticsEventPara
     console.debug("[Analytics] GA4 gtag notice:", ga4Err);
   }
 
-  // 3. Local Development Telemetry Log
+  // 3. Meta Pixel (optional — fires only when NEXT_PUBLIC_META_PIXEL_ID is loaded)
+  try {
+    const winFbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
+    if (typeof winFbq === "function") {
+      if (event === "b2b_quote_submit" || event === "rate_card_download") {
+        winFbq("track", "Lead", { content_name: event, ...params });
+      } else if (event === "b2b_whatsapp_click") {
+        winFbq("trackCustom", "B2BWhatsAppClick", params);
+      } else if (event === "worker_whatsapp_apply") {
+        winFbq("trackCustom", "WorkerWhatsAppApply", params);
+      }
+    }
+  } catch (fbErr) {
+    console.debug("[Analytics] Meta Pixel notice:", fbErr);
+  }
+
+  // 4. Local Development Telemetry Log
   if (process.env.NODE_ENV === "development") {
     console.log(`[ACS Analytics Telemetry] 📊 ${event}:`, eventPayload);
   }

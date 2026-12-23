@@ -15,26 +15,27 @@ import ClientMarquee from "@/components/common/ClientMarquee";
 import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 
 export const metadata: Metadata = {
-  title: "PSARA Security, IFM & Blue-Collar Manpower | Kolkata, WB & India",
+  title: {
+    absolute: "Manpower, IFM & Staffing | Bengaluru, Chennai, Hyd | ACS",
+  },
   description:
-    "Advance Corporate Security (ACS) — ISO 9001:2015 certified & multi-state PSARA licensed workforce partner headquartered in Kolkata, West Bengal. Deploy PSARA security guards, corporate housekeeping (Soft IFM), factory & warehouse manpower, and ITI technicians across Kolkata, Dankuni, Haldia, Bengaluru, Mumbai/Pune, Delhi NCR & 850+ cities.",
+    "25+ yrs trusted by HAL, IAF, ICMR & 500+ clients. ISO 9001:2015, 100% PF/ESIC factory manpower, Soft IFM & warehouse staffing across South & East India.",
   keywords: [
-    "security guard company in Kolkata",
-    "PSARA licensed security West Bengal",
-    "facility management services Kolkata",
     "manpower outsourcing India",
-    "blue collar manpower agency",
+    "industrial staffing agency Bengaluru",
+    "factory manpower Chennai Sri City",
+    "IFM facility management Hyderabad",
     "warehouse loading unloading hamali contractor",
-    "integrated facility management IFM",
+    "blue collar manpower agency South India",
     "ITI technical manpower supply",
-    "manpower agency Bengaluru Karnataka",
-    "MIDC manpower contractor Maharashtra",
+    "Kolkata security manpower services",
     "Advance Corporate Security",
   ],
   alternates: { canonical: siteConfig.url },
   openGraph: {
-    title: "Advance Corporate Security | PSARA Security, IFM & Manpower (Kolkata, WB & India)",
-    description: "25+ years deploying PSARA security guards, Soft IFM corporate housekeeping, blue-collar factory & warehouse workers, and ITI technicians across Kolkata, West Bengal, Karnataka, Maharashtra & Pan-India.",
+    title: "Manpower Outsourcing, IFM & Staffing | Bengaluru, Chennai, Hyderabad & India | ACS",
+    description:
+      "25+ yrs trusted by HAL, IAF, ICMR & 500+ clients. ISO 9001:2015, 100% PF/ESIC compliant factory manpower, Soft IFM & warehouse staffing across South & East India.",
     url: siteConfig.url,
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630 }],
   },
@@ -105,25 +106,22 @@ export default function HomePage() {
         <div className="container-acs space-y-4">
           <QuickCallbackStrip />
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold uppercase tracking-wider text-navy">Active Regional Hubs &amp; Verticals:</span>
+            <span className="font-bold uppercase tracking-wider text-navy">Explore Dedicated Regional Hubs:</span>
             <div className="flex flex-wrap gap-2">
-              <Link href="/location/state/west-bengal" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
-                West Bengal HQ Hubs
+              <Link href="/bengaluru-manpower-facility-management" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
+                Bengaluru &amp; Karnataka Hub
               </Link>
-              <Link href="/location/state/karnataka" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
-                Karnataka &amp; Bengaluru (+91 93314 88999)
+              <Link href="/chennai-sri-city-industrial-manpower" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
+                Chennai &amp; Sri City Hub
               </Link>
-              <Link href="/services/blue-collar-manpower-bengaluru" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
-                Blue-Collar Manpower Bengaluru
+              <Link href="/hyderabad-manpower-facility-management" className="px-3 py-1 rounded-full bg-white border border-sky-300 hover:border-sky-500 font-semibold text-sky-800 transition">
+                Hyderabad &amp; Telangana Hub
               </Link>
-              <Link href="/location/state/maharashtra" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
-                Maharashtra MIDC (Mumbai / Pune / Bhiwandi)
+              <Link href="/kolkata-security-manpower-services" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
+                Kolkata &amp; East India HQ
               </Link>
-              <Link href="/iti-technical-manpower" className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 hover:border-amber-400 font-semibold text-amber-900 transition">
-                ITI &amp; PM-SETU Technical Staffing
-              </Link>
-              <Link href="/services/integrated-facility-management" className="px-3 py-1 rounded-full bg-white border border-slate-200 hover:border-sky-400 font-semibold text-navy transition">
-                Soft IFM &amp; Housekeeping
+              <Link href="/jobs" className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 hover:border-emerald-500 font-bold text-emerald-800 transition">
+                Active Job Openings (/jobs)
               </Link>
             </div>
           </div>

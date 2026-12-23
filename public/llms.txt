@@ -277,7 +277,30 @@
 - [Regulatory Insight: CLRA & EPF Section 7A Principal Employer Liability Shield in Karnataka Industrial Plants](https://advancecorporatesecurity.com/insights/clra-principal-employer-liability-karnataka-factories-2026)
 - [Regulatory Insight: Mechanized Industrial Housekeeping & Cleanroom Soft IFM SLAs for Bengaluru Plants](https://advancecorporatesecurity.com/insights/mechanized-industrial-housekeeping-soft-ifm-bengaluru)
 
+## Regional B2B Hubs & Active Worker Jobs Engine
+- [Kolkata & Eastern India HQ Hub](https://advancecorporatesecurity.com/kolkata-security-manpower-services)
+- [Bengaluru & Karnataka Hub](https://advancecorporatesecurity.com/bengaluru-manpower-facility-management)
+- [Bengaluru Warehouse Loaders & Hamali](https://advancecorporatesecurity.com/bengaluru/warehouse-loaders-hamali-staffing)
+- [Bengaluru Factory Manpower — Devanahalli Aerospace SEZ](https://advancecorporatesecurity.com/bengaluru/factory-manpower-devanahalli-aerospace-electronics)
+- [Bengaluru Soft IFM, Housekeeping & MEP](https://advancecorporatesecurity.com/bengaluru/soft-ifm-mechanized-housekeeping-mep)
+- [Chennai & Sri City Industrial Hub](https://advancecorporatesecurity.com/chennai-sri-city-industrial-manpower)
+- [Sri City Female Packing & Factory Manpower](https://advancecorporatesecurity.com/sri-city/female-packing-factory-manpower-supplier)
+- [Chennai EV & Auto Manpower — Oragadam & Sriperumbudur](https://advancecorporatesecurity.com/chennai/manufacturing-ev-auto-manpower-oragadam-sriperumbudur)
+- [Chennai Industrial Housekeeping & MEP](https://advancecorporatesecurity.com/chennai/industrial-housekeeping-mep-facility-management)
+- [Hyderabad & Telangana Hub](https://advancecorporatesecurity.com/hyderabad-manpower-facility-management)
+- [Hyderabad Pharma Cleanroom — Genome Valley](https://advancecorporatesecurity.com/hyderabad/pharma-cleanroom-housekeeping-genome-valley)
+- [Hyderabad Corporate IFM, HVAC & MEP — HITEC City](https://advancecorporatesecurity.com/hyderabad/corporate-ifm-hvac-mep-hitec-city)
+- [Hyderabad Warehouse & 3PL — Shamshabad & Medchal](https://advancecorporatesecurity.com/hyderabad/warehouse-3pl-manpower-shamshabad-medchal)
+- [Active South India Worker Jobs Hub (/jobs)](https://advancecorporatesecurity.com/jobs)
+- [Sri City Female Packing Worker Job](https://advancecorporatesecurity.com/jobs/sri-city-female-packing-worker)
+- [Bengaluru Loader/Unloader Job (Chandapura)](https://advancecorporatesecurity.com/jobs/bengaluru-loader-unloader-warehouse)
+- [Chennai Factory Helper & Operator Job](https://advancecorporatesecurity.com/jobs/chennai-factory-helper-operator)
+- [Hyderabad Housekeeping & Pharma Packing Job](https://advancecorporatesecurity.com/jobs/hyderabad-housekeeping-pharma-packing)
+- [South India ITI Electrician / HVAC / MEP Jobs](https://advancecorporatesecurity.com/jobs/iti-electrician-hvac-mep-technician-south-india)
+
 ## Machine-Readable Sitemaps & Extended GEO Context
+- South India & Kolkata Hub Sitemap: https://advancecorporatesecurity.com/sitemap-south-india.xml
+- Active Jobs Sitemap: https://advancecorporatesecurity.com/sitemap-jobs.xml
 - Full Matrix & Knowledge Graph: https://advancecorporatesecurity.com/llms-full.txt
 - Master Sitemap Index: https://advancecorporatesecurity.com/sitemap.xml
 - Priority West Bengal Sitemap: https://advancecorporatesecurity.com/sitemap-west-bengal.xml

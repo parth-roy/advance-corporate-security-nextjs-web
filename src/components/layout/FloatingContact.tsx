@@ -58,6 +58,7 @@ export default function FloatingContact() {
         <button
           type="button"
           onClick={() => {
+            trackEvent("b2b_whatsapp_click", { category: "b2b_conversion", source: "floating_mobile", intent: "SECURITY" });
             trackEvent("whatsapp_click", { source: "floating_mobile", intent: "SECURITY" });
             setWhatsAppIntent("SECURITY");
             setIsWhatsAppModalOpen(true);
@@ -117,6 +118,7 @@ export default function FloatingContact() {
           <button
             type="button"
             onClick={() => {
+              trackEvent("b2b_whatsapp_click", { category: "b2b_conversion", source: "floating_desktop", intent: "SECURITY" });
               trackEvent("whatsapp_click", { source: "floating_desktop", intent: "SECURITY" });
               setWhatsAppIntent("SECURITY");
               setIsWhatsAppModalOpen(true);

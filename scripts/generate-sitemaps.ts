@@ -633,8 +633,40 @@ async function main() {
     `✅ Pan-India ITI sitemaps generated (N:${itiNorthUrls.length}, W:${itiWestUrls.length}, S:${itiSouthUrls.length}, E:${itiEastUrls.length})`
   );
 
-  // 16. Master Index (sitemap.xml)
+  // 16. South India Hubs, Clusters, Kolkata HQ Hub & /jobs Engine
+  const southIndiaUrls = [
+    { loc: `${BASE_URL}/kolkata-security-manpower-services`, priority: "0.95", changefreq: "weekly" },
+    { loc: `${BASE_URL}/bengaluru-manpower-facility-management`, priority: "0.95", changefreq: "weekly" },
+    { loc: `${BASE_URL}/bengaluru/warehouse-loaders-hamali-staffing`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/bengaluru/factory-manpower-devanahalli-aerospace-electronics`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/bengaluru/soft-ifm-mechanized-housekeeping-mep`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/chennai-sri-city-industrial-manpower`, priority: "0.95", changefreq: "weekly" },
+    { loc: `${BASE_URL}/sri-city/female-packing-factory-manpower-supplier`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/chennai/manufacturing-ev-auto-manpower-oragadam-sriperumbudur`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/chennai/industrial-housekeeping-mep-facility-management`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/hyderabad-manpower-facility-management`, priority: "0.95", changefreq: "weekly" },
+    { loc: `${BASE_URL}/hyderabad/pharma-cleanroom-housekeeping-genome-valley`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/hyderabad/corporate-ifm-hvac-mep-hitec-city`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/hyderabad/warehouse-3pl-manpower-shamshabad-medchal`, priority: "0.90", changefreq: "weekly" },
+  ];
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-south-india.xml"), generateUrlXml(southIndiaUrls), "utf8");
+  console.log(`✅ sitemap-south-india.xml generated with ${southIndiaUrls.length} URLs`);
+
+  const jobsUrls = [
+    { loc: `${BASE_URL}/jobs`, priority: "0.90", changefreq: "daily" },
+    { loc: `${BASE_URL}/jobs/sri-city-female-packing-worker`, priority: "0.90", changefreq: "daily" },
+    { loc: `${BASE_URL}/jobs/bengaluru-loader-unloader-warehouse`, priority: "0.90", changefreq: "daily" },
+    { loc: `${BASE_URL}/jobs/chennai-factory-helper-operator`, priority: "0.85", changefreq: "weekly" },
+    { loc: `${BASE_URL}/jobs/hyderabad-housekeeping-pharma-packing`, priority: "0.85", changefreq: "weekly" },
+    { loc: `${BASE_URL}/jobs/iti-electrician-hvac-mep-technician-south-india`, priority: "0.85", changefreq: "weekly" },
+  ];
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-jobs.xml"), generateUrlXml(jobsUrls), "utf8");
+  console.log(`✅ sitemap-jobs.xml generated with ${jobsUrls.length} URLs`);
+
+  // 17. Master Index (sitemap.xml)
   const sitemapFiles = [
+    "sitemap-south-india.xml",
+    "sitemap-jobs.xml",
     "sitemap-iti-pillars.xml",
     "sitemap-iti-wb.xml",
     "sitemap-iti-ka.xml",
@@ -695,7 +727,9 @@ async function main() {
     itiNorthUrls.length +
     itiWestUrls.length +
     itiSouthUrls.length +
-    itiEastUrls.length;
+    itiEastUrls.length +
+    southIndiaUrls.length +
+    jobsUrls.length;
 
   console.log(`\n🎉 Total Sitemaps Generated: ${sitemapFiles.length} segmented + 1 master index`);
   console.log(`🎉 Total Indexable URLs across segmented category sitemaps: ${totalUnique}`);

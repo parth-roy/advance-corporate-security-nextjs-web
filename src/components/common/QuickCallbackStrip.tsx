@@ -86,6 +86,13 @@ export default function QuickCallbackStrip({
         return;
       }
 
+      trackEvent("b2b_quote_submit", {
+        category: "b2b_conversion",
+        service: scopeText,
+        city: activeCity,
+        leadId: data.data?.leadId,
+        source: "quick_callback_strip",
+      });
       trackEvent("quote_submit", {
         service: scopeText,
         city: activeCity,

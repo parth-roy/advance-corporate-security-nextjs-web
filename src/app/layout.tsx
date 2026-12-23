@@ -15,15 +15,14 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "security guard services India",
-    "bulk blue-collar manpower supply West Bengal",
-    "warehouse loading unloading labour contractor Kolkata Dankuni",
-    "industrial electrician HVAC AMC staffing West Bengal",
-    "factory karkhana helper supply Howrah Haldia Durgapur",
-    "facility management company India",
     "manpower outsourcing India",
-    "security services Kolkata",
-    "facility management Kolkata",
+    "industrial staffing agency Bengaluru",
+    "factory manpower Chennai Sri City",
+    "IFM facility management Hyderabad",
+    "warehouse loading unloading labour contractor India",
+    "blue collar manpower agency South East India",
+    "facility management company India",
+    "Kolkata security manpower services",
     "ISO 9001 security company India",
     "CLRA EPF ESIC compliant manpower vendor",
     "Advance Corporate Security",
@@ -100,6 +99,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
+        {process.env.NEXT_PUBLIC_META_PIXEL_ID && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${process.env.NEXT_PUBLIC_META_PIXEL_ID}');fbq('track','PageView');`,
+            }}
+          />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

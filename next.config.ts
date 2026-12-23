@@ -79,7 +79,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://maps.gstatic.com https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com; frame-src 'self' https://www.google.com https://maps.google.com https://*.openstreetmap.org https://openstreetmap.org https://www.googletagmanager.com; frame-ancestors 'self';",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://maps.gstatic.com https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://www.facebook.com; connect-src 'self' https://maps.googleapis.com https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://www.facebook.com; frame-src 'self' https://www.google.com https://maps.google.com https://*.openstreetmap.org https://openstreetmap.org https://www.googletagmanager.com; frame-ancestors 'self';",
           },
         ],
       },
@@ -333,6 +333,20 @@ const nextConfig: NextConfig = {
       { source: "/India", destination: "/location", permanent: true },
       { source: "/india", destination: "/location", permanent: true },
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+
+      // 301 Redirect legacy domain advancecorporate.in → advancecorporatesecurity.com
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "advancecorporate.in" }],
+        destination: "https://advancecorporatesecurity.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.advancecorporate.in" }],
+        destination: "https://advancecorporatesecurity.com/:path*",
+        permanent: true,
+      },
 
       // GSC 404 remediation: legacy service.name slugifications & variants
       ...legacyServiceRedirects,

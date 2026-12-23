@@ -438,6 +438,17 @@ export function EnterpriseQuotationForm() {
       if (res.ok && data.success) {
         setSubmitSuccess(true);
         const resolvedLeadId = data.data?.id || data.data?.leadId;
+        trackEvent("b2b_quote_submit", {
+          category: "b2b_conversion",
+          leadId: resolvedLeadId,
+          opportunityId: data.data?.opportunityId,
+          service: formData.serviceType || "Enterprise Security",
+          siteType: formData.siteType,
+          numberOfPosts: formData.numberOfPosts,
+          shiftCoverage: formData.shiftCoverage,
+          assignedOwner: data.data?.assignedOwner,
+          source: "enterprise_quotation_funnel",
+        });
         trackEvent("quote_submit", {
           leadId: resolvedLeadId,
           opportunityId: data.data?.opportunityId,

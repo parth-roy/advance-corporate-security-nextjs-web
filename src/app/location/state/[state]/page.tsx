@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (stateSlug === "karnataka") {
     return {
       title: "B2B Blue-Collar Manpower & Industrial Staffing Agency in Karnataka | Advance Corporate Security",
-      description: "Hire 5 to 500+ verified factory helpers, warehouse hamali labour, HT/LT electricians, machine operators, and PSARA security across all 31 Karnataka districts. 100% CLRA, EPF, ESIC & KAE 411 compliant. Direct Karnataka Helpline: +91 93314 88999.",
+      description: "Hire 5 to 500+ verified blue-collar manpower, warehouse loaders (hamali), factory staffing, Soft IFM/housekeeping, and MEP technicians across all 31 Karnataka districts. 100% CLRA, EPF, ESIC & KAE 411 compliant. Direct Karnataka Helpline: +91 93314 88999.",
       keywords: [
         "manpower supply Karnataka",
         "labour contractor Bengaluru",
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
         "industrial electrician Peenya",
         "factory helpers Bidadi",
         "KIADB manpower agency",
-        "PSARA security Karnataka",
+        "Soft IFM housekeeping Bengaluru",
         "hamali contractor Bengaluru",
         "contract labour supplier Karnataka",
         "Advance Corporate Security Karnataka",
@@ -159,7 +159,7 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
           </h1>
           <p className="text-sky-200 text-lg mb-8 max-w-2xl">
             {stateSlug === "karnataka"
-              ? `ACS deploys 5 to 500+ verified factory helpers, warehouse hamali labour, HT/LT electricians, machine operators, and PSARA security across all 31 districts of Karnataka. 100% compliant with Notification No. KAE 411 LWA 2023, CLRA, EPF, and ESIC.`
+              ? `ACS deploys 5 to 500+ verified blue-collar manpower, warehouse loaders (hamali), factory staffing, Soft IFM/mechanized housekeeping, and MEP technicians across all 31 districts of Karnataka. 100% compliant with Notification No. KAE 411 LWA 2023, CLRA, EPF, and ESIC.`
               : stateSlug === "maharashtra"
               ? `ACS deploys 5 to 500+ verified MIDC factory helpers, Mathadi-compliant warehouse hamali teams, ITI technicians, Soft IFM housekeeping & compliant security across Mumbai, Pune, Chakan, Bhiwandi, Taloja, Nashik & Nagpur.`
               : `ACS delivers direct employer-of-record blue-collar manpower, Integrated Facility Management (IFM), ITI technical trades, and state-compliant security across ${stateCities.length}+ cities in ${stateName}.`}

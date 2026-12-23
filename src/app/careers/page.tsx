@@ -123,6 +123,7 @@ export default function CareersPage() {
               streetAddress: "Chandapura, Hosur Road",
               addressLocality: "Chandapura, Bengaluru",
               addressRegion: "Karnataka",
+              postalCode: "560099",
               addressCountry: "IN",
             }
           : {
@@ -304,7 +305,7 @@ export default function CareersPage() {
             <div className="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs flex flex-col sm:flex-row">
               <div className="relative w-full sm:w-56 aspect-[3/4] shrink-0 bg-navy-dark">
                 <Image
-                  src="/images/careers/sri-city-female-packing-workers.jpg"
+                  src="/images/careers/sri-city-female-packing-workers.webp"
                   alt="ACS Urgent Hiring 100 Female Packing Workers Sri City Industrial Park Tada Satyavedu"
                   fill
                   className="object-cover"
@@ -350,7 +351,7 @@ export default function CareersPage() {
             <div className="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs flex flex-col sm:flex-row">
               <div className="relative w-full sm:w-56 aspect-[3/4] shrink-0 bg-navy-dark">
                 <Image
-                  src="/images/careers/sri-city-site-supervisor-mobilizer.jpg"
+                  src="/images/careers/sri-city-site-supervisor-mobilizer.webp"
                   alt="ACS Urgent Local Hiring Site Supervisor and Field Mobilizer Sri City Tada Sullurupeta"
                   fill
                   className="object-cover"

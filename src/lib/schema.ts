@@ -585,15 +585,25 @@ export function buildCityLocalBusinessSchema({
       name: cityName,
     },
     hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: `PSARA License (${stateName} Jurisdiction)`,
-        credentialCategory: "Government Security License",
-        recognizedBy: {
-          "@type": "GovernmentOrganization",
-          name: `Controlling Authority, Private Security Agencies, ${stateName}`,
-        },
-      },
+      stateName.toLowerCase().includes("karnataka")
+        ? {
+            "@type": "EducationalOccupationalCredential",
+            name: "CLRA & Karnataka Minimum Wages Compliance (KAE 411 LWA 2023)",
+            credentialCategory: "Labour Law Statutory Compliance",
+            recognizedBy: {
+              "@type": "GovernmentOrganization",
+              name: "Department of Labour, Government of Karnataka",
+            },
+          }
+        : {
+            "@type": "EducationalOccupationalCredential",
+            name: `PSARA License (${stateName} Jurisdiction)`,
+            credentialCategory: "Government Security License",
+            recognizedBy: {
+              "@type": "GovernmentOrganization",
+              name: `Controlling Authority, Private Security Agencies, ${stateName}`,
+            },
+          },
       {
         "@type": "EducationalOccupationalCredential",
         name: "ISO 9001:2015 Quality Management System",
@@ -914,21 +924,21 @@ export function buildKAServiceAreaSchema({
     hasMap: siteConfig.gbp.karnataka,
     sameAs: [siteConfig.gbp.karnataka],
     knowsAbout: [
-      'PSARA License Karnataka Controlling Authority & ADGP (Internal Security Division)',
+      'Blue-Collar Manpower Supply & Factory Staffing in Karnataka',
       `Karnataka Minimum Wages Consolidated Notification No. KAE 411 LWA 2023 Zone ${wageZone || 1} Compliance`,
       'Karnataka Labour Welfare Fund (KLWF ₹50/₹100) Annual Remittance',
       'Contract Labour (Regulation & Abolition) Act 1970',
-      'KIADB Industrial Area & Tech SEZ Manpower Protocols',
+      'KIADB Industrial Area & Tech SEZ Soft IFM & MEP Protocols',
       'ESIC (3.25%) / Workmen Compensation & EPF (13.00%) Statutory Deposit Management',
     ],
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
-        name: 'PSARA License — Karnataka Jurisdiction',
-        credentialCategory: 'Government Security Regulatory License',
+        name: 'CLRA, EPF & ESIC Statutory Employer Compliance — Karnataka',
+        credentialCategory: 'Statutory Labour Compliance Registration',
         recognizedBy: {
           '@type': 'GovernmentOrganization',
-          name: 'Controlling Authority & ADGP (Internal Security Division), Karnataka Police',
+          name: 'Department of Labour, Government of Karnataka',
         },
       },
       {
@@ -1093,7 +1103,7 @@ export function buildKarnatakaStateHubGraphSchema() {
         telephone: getRegionalPhones('karnataka'),
         slogan: '25+ Years of B2B Blue-Collar Manpower, Industrial Staffing & Integrated Facility Management',
         description:
-          'Founded over 25 years ago in West Bengal with a Regional Office in HSR Layout, Bengaluru, Advance Corporate Security is a pan-regional B2B blue-collar manpower contractor, registered labour supplier, and integrated facility management (IFM) provider serving all 31 districts of Karnataka. We supply 5 to 500+ verified loading-unloading workers, industrial electricians, commercial plumbers, HVAC technicians, carpenters, factory helpers, machine operators, mechanized housekeeping teams, office movers, and PSARA-licensed security guards.',
+          'Founded over 25 years ago in West Bengal with a Regional Office in HSR Layout, Bengaluru, Advance Corporate Security is a pan-regional B2B blue-collar manpower contractor, registered labour supplier, and integrated facility management (IFM) provider serving all 31 districts of Karnataka. We supply 5 to 500+ verified warehouse loaders (hamali), factory staffing, Soft IFM/mechanized housekeeping teams, industrial electricians, commercial plumbers, HVAC/MEP technicians, carpenters, machine operators, and office movers.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: siteConfig.bengaluruAddress.streetAddress,
@@ -1195,7 +1205,7 @@ export function buildKarnatakaStateHubGraphSchema() {
           'Factory, MSME and KIADB Manufacturing Floor Helpers',
           'Mechanized Industrial and IT Park Housekeeping',
           'Commercial Furniture Moving and Heavy Machinery Shifting',
-          'PSARA Licensed Industrial, Corporate and Event Security',
+          'Soft IFM & Mechanized Corporate Housekeeping (IT Parks & GCCs)',
           'Karnataka CLRA, EPF, ESIC and Minimum Wages Compliance',
         ],
         hasOfferCatalog: {
@@ -1224,12 +1234,12 @@ export function buildKarnatakaStateHubGraphSchema() {
             },
             {
               '@type': 'OfferCatalog',
-              name: 'Factory Workforce, Housekeeping, Relocation & Security',
+              name: 'Factory Workforce, Housekeeping & Relocation',
               itemListElement: [
                 { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Factory General Helpers and Production Line Manpower' } },
                 { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Mechanized Industrial and Corporate Housekeeping Crew' } },
                 { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Office Furniture Moving and Heavy Machinery Shifting Labour' } },
-                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'PSARA Licensed Security Guards, Armed Gunmen and Event Bouncers' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'CLRA, EPF, ESIC & Karnataka Minimum Wage Payroll Outsourcing' } },
               ],
             },
           ],
