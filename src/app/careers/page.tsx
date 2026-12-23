@@ -153,7 +153,11 @@ export default function CareersPage() {
               },
       },
       directApply: true,
-      ...(job._id.endsWith("201") ? { totalJobOpenings: 100 } : job._id.endsWith("202") ? { totalJobOpenings: 5 } : {}),
+      ...(job._id.endsWith("201")
+        ? { totalJobOpenings: 100 }
+        : job._id.endsWith("203")
+        ? { totalJobOpenings: 28 }
+        : { totalJobOpenings: 5 }),
       applicantLocationRequirements: {
         "@type": "Country",
         name: "IN",
@@ -263,7 +267,7 @@ export default function CareersPage() {
             <div className="space-y-2 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-600 text-white">
-                  Urgent Hiring — Live Today
+                  Urgent Hiring — 28 Vacancies
                 </span>
                 <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy text-white">
                   Chandapura, Bangalore
@@ -324,7 +328,7 @@ export default function CareersPage() {
                     Sri City Industrial Park (Satyavedu / Tada), Tirupati Dist., AP
                   </p>
                   <div className="mt-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
-                    <div className="text-sm font-black text-emerald-800">₹13,608 / Month Net In-Hand</div>
+                    <div className="text-sm font-black text-emerald-800">₹13,608 – ₹16,177 / Month</div>
                     <div className="text-[11px] font-semibold text-emerald-700">+ OT ₹63/hr • PF + ESIC + Canteen • Zero Fees</div>
                   </div>
                   <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">

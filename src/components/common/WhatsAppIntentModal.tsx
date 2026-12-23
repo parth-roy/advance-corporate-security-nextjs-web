@@ -223,7 +223,7 @@ I am contacting the *24×7 Central Control Room*:
 Kindly attend to this request promptly. Thank you!`;
   };
 
-  const handleOpenWhatsApp = () => {
+  const handleOpenWhatsApp = async () => {
     // Quick validation for name and phone
     const newErrors: { name?: string; phone?: string } = {};
     if (!contactName.trim()) {
@@ -280,11 +280,16 @@ Kindly attend to this request promptly. Thank you!`;
         ? facPremises
         : "";
 
-    // 1. Fire-and-forget sync to Google Sheets "WhatsApp Messages" tab + backend
+    // 1. Persist directly into MongoDB (+ Google Sheets + instant alert to +91 93314 88999)
+    let savedLeadId = "";
     try {
-      fetch("/api/whatsapp-log", {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const logRes = await fetch("/api/whatsapp-log", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        signal: controller.signal,
         body: JSON.stringify({
           type: "whatsapp_message",
           name: contactName.trim(),
@@ -299,11 +304,20 @@ Kindly attend to this request promptly. Thank you!`;
           city: currentCity.name,
           source: "WhatsApp Intent Modal",
         }),
-      }).catch((err) => console.warn("WhatsApp log notice:", err));
-    } catch {}
+      });
+      clearTimeout(timeoutId);
+      if (logRes.ok) {
+        const logJson = await logRes.json().catch(() => null);
+        savedLeadId = logJson?.data?.leadId || "";
+      }
+    } catch (err) {
+      console.warn("WhatsApp log notice:", err);
+    }
 
-    const text = getWhatsAppMessage();
-    const whatsappDigits = regionConfig.primaryPhone.replace(/\D/g, "");
+    const baseText = getWhatsAppMessage();
+    const text = savedLeadId ? `[Ref: ${savedLeadId}]\n${baseText}` : baseText;
+    // Always notify +91 93314 88999 instantly for WhatsApp Intent Modal inquiries
+    const whatsappDigits = "919331488999";
     const url = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`;
     if (typeof window !== "undefined") {
       window.open(url, "_blank", "noopener,noreferrer");

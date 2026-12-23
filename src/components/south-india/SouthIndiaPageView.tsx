@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CheckCircle2, Award, MapPin, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import {
   buildBreadcrumbSchema,
@@ -64,8 +65,34 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
     url: pageUrl,
   };
 
+  const primaryCorridor = page.corridors.slice(0, 3).join(", ");
+  const operationalMetrics = [
+    {
+      label: "Mobilization SLA",
+      value: isBengaluru ? "12–24 Hours" : "24–48 Hours",
+    },
+    {
+      label: "Statutory Shield",
+      value: "EPF 13% • ESIC / WC",
+    },
+    {
+      label: "Batch Scale",
+      value: "5 to 500+ Staff",
+    },
+    {
+      label: "South Desk",
+      value: siteConfig.karnatakaPhone,
+    },
+  ];
+
+  const trustBullets = [
+    `100% CLRA, EPF (13%), ESIC (3.25% / WC) & ${page.rateCard.regionLabel} Minimum Wage compliance with monthly ECR proof`,
+    `Local field supervisors & standby reliever bench covering ${primaryCorridor}`,
+    "Direct employer-of-record payroll — zero agency fee or deposit charged to workers",
+  ];
+
   return (
-    <>
+    <div className="pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbSchema(breadcrumbs)) }}
@@ -99,16 +126,16 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
         />
       )}
 
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-navy-dark via-navy to-navy-light text-white py-12 md:py-16">
-        <div className="container-acs">
+      {/* ── SECTION 1: Above-the-Fold Hero + Instant 4-Field Lead Form (ITI pSEO Clone) ── */}
+      <section className="bg-gradient-to-br from-navy-dark via-navy to-navy-light text-white py-10 md:py-14 relative overflow-hidden">
+        <div className="container-acs relative z-10">
           <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-gray-300">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-300">
               {breadcrumbs.map((crumb, i) => (
-                <li key={crumb.url} className="flex items-center gap-2">
+                <li key={crumb.url} className="flex items-center gap-1.5">
                   {i < breadcrumbs.length - 1 ? (
                     <>
-                      <Link href={crumb.url} className="hover:text-gold transition-colors">
+                      <Link href={crumb.url} className="hover:text-sky-300 transition">
                         {crumb.name}
                       </Link>
                       <span aria-hidden="true">/</span>
@@ -123,44 +150,81 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
             </ol>
           </nav>
 
-          <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-bold mb-3">
-            {page.eyebrow}
-          </span>
-          <h1 className="font-roboto font-black text-white text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4 max-w-4xl">
-            {page.h1}
-          </h1>
-          <p className="text-gray-200 text-sm sm:text-base max-w-3xl leading-relaxed mb-6">
-            {page.heroSubtitle}
-          </p>
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="badge-sky text-xs font-bold">
+                  {page.rateCard.regionLabel} • Direct B2B Staffing
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-emerald-300">
+                  {page.eyebrow}
+                </span>
+              </div>
 
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={`tel:${siteConfig.karnatakaPhone.replace(/[^+\d]/g, "")}`}
-              className="btn-primary text-xs sm:text-sm px-5 py-2.5"
-            >
-              Call South Desk: {siteConfig.karnatakaPhone}
-            </a>
-            <a
-              href="#rate-card"
-              className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-navy-dark font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors"
-            >
-              Download 2026 Rate Card (PDF)
-            </a>
-            {isBengaluru && (
-              <a
-                href={siteConfig.gbp.karnataka}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
-              >
-                Verified Bengaluru GBP →
-              </a>
-            )}
+              <h1 className="text-white font-roboto font-black text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                {page.h1}
+              </h1>
+
+              {/* 3-Bullet Trust Strip */}
+              <ul className="space-y-2 pt-1">
+                {trustBullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5 text-sm sm:text-base text-sky-100 font-medium">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* 4 Operational Metric Tiles */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                {operationalMetrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-3"
+                  >
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-0.5">
+                      {m.label}
+                    </div>
+                    <div className="text-xs font-bold text-white leading-snug">{m.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Instant 4-Field Quote Form Right Above the Fold */}
+            <div className="lg:col-span-5" id="instant-quote">
+              <SouthIndiaQuoteForm
+                hubName={page.hubDisplayName}
+                defaultService={page.defaultService}
+                corridorLabel={primaryCorridor}
+                phone={siteConfig.karnatakaPhone}
+                rateCardPdfUrl={page.rateCard.pdfUrl}
+                rateCardPdfName={page.rateCard.pdfFileName}
+                rateCardRegionLabel={page.rateCard.regionLabel}
+                variant="hero"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Sector-Matched Brochure Client Strip */}
+      {/* ── SECTION 2: Direct Procurement Summary / AI-Overview Block ── */}
+      <section className="py-6 bg-sky-50/80 border-b border-sky-200/80">
+        <div className="container-acs">
+          <div className="bg-white rounded-2xl border border-sky-200 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center gap-4">
+            <div className="shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">
+                <Award className="w-3.5 h-3.5 text-gold" /> Procurement Summary
+              </span>
+            </div>
+            <p className="text-slate-800 text-sm sm:text-base leading-relaxed font-medium">
+              {page.heroSubtitle}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 3: Sector-Matched Brochure Client Strip ── */}
       <section className="py-5 bg-slate-50 border-b border-slate-200">
         <div className="container-acs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -192,29 +256,31 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
         </div>
       </section>
 
-      {/* Main Content + Sticky Quote Sidebar */}
+      {/* ── SECTION 4: Main Content & Compliance Matrix ── */}
       <section className="section-py bg-white">
-        <div className="container-acs">
+        <div className="container-acs space-y-12">
+          {/* Multi-Area Industrial Park Deployment Cards */}
+          <div className="rounded-2xl border border-sky-200 bg-sky-50/40 p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <MapPin className="w-4 h-4 text-sky-700" />
+              <h2 className="font-roboto font-black text-navy text-lg sm:text-xl">
+                Industrial Parks, SEZs &amp; Corridors Covered
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {page.corridors.map((c) => (
+                <span
+                  key={c}
+                  className="px-3 py-1.5 rounded-full bg-white border border-sky-200 text-xs font-semibold text-navy shadow-2xs"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <article className="lg:col-span-8 space-y-10">
-              {/* Target Corridors */}
-              <div className="rounded-2xl border border-sky-200 bg-sky-50/50 p-5">
-                <h2 className="font-roboto font-bold text-navy text-sm uppercase tracking-wider mb-3">
-                  Industrial Parks, SEZs &amp; Corridors Covered
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  {page.corridors.map((c) => (
-                    <span
-                      key={c}
-                      className="px-3 py-1 rounded-full bg-white border border-sky-200 text-xs font-semibold text-navy"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Long-form Grounded B2B Sections */}
               {page.sections.map((section) => (
                 <div key={section.heading} className="space-y-3">
                   <h2 className="font-roboto font-black text-navy text-2xl leading-snug">
@@ -261,7 +327,7 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
                           <p className="text-xs text-slate-600 leading-relaxed">{cluster.desc}</p>
                         </div>
                         <span className="mt-3 text-xs font-bold text-sky-700">
-                          Explore Details →
+                          Instant Quote Page →
                         </span>
                       </Link>
                     ))}
@@ -320,35 +386,25 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
                   ))}
                 </div>
               </div>
-
-              {/* Cross-Links */}
-              {page.relatedLinks && page.relatedLinks.length > 0 && (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                  <h3 className="font-roboto font-bold text-navy text-sm uppercase tracking-wider mb-3">
-                    Related Regional Resources
-                  </h3>
-                  <div className="flex flex-wrap gap-2.5 text-xs font-bold">
-                    {page.relatedLinks.map((rl) => (
-                      <Link
-                        key={rl.href}
-                        href={rl.href}
-                        className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-navy transition-colors"
-                      >
-                        {rl.label} →
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
             </article>
 
-            {/* Sticky Sidebar */}
-            <aside className="lg:col-span-4 space-y-5">
-              <SouthIndiaQuoteForm
-                hubName={page.hubDisplayName}
-                defaultService={page.defaultService}
-                phone={siteConfig.karnatakaPhone}
-              />
+            {/* Right Sticky Verification & Cross-Link Column */}
+            <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 space-y-2.5 text-xs text-slate-700">
+                <div className="flex items-center gap-2 font-black text-emerald-800 text-sm">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Direct Compliance Guarantee</span>
+                </div>
+                <p className="leading-relaxed">
+                  Every monthly billing pack includes UAN-linked EPF ECR challans, TRRN proof, ESIC / WC receipts, and bank salary transfers.
+                </p>
+                <a
+                  href="#instant-quote"
+                  className="inline-flex items-center gap-1 font-bold text-navy hover:text-sky-700 pt-1"
+                >
+                  Jump to Instant Quote Form ↑
+                </a>
+              </div>
 
               {isBengaluru && (
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5 text-xs text-slate-700">
@@ -368,21 +424,38 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
                   </a>
                 </div>
               )}
+
+              {page.relatedLinks && page.relatedLinks.length > 0 && (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                  <h3 className="font-roboto font-bold text-navy text-xs uppercase tracking-wider mb-3">
+                    Related Regional Resources
+                  </h3>
+                  <div className="flex flex-col gap-2 text-xs font-bold">
+                    {page.relatedLinks.map((rl) => (
+                      <Link
+                        key={rl.href}
+                        href={rl.href}
+                        className="px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-sky-400 text-navy transition-colors"
+                      >
+                        {rl.label} →
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </aside>
           </div>
 
           {/* Gated Rate Card Lead Magnet */}
-          <div className="mt-14">
-            <RateCardLeadMagnet
-              regionLabel={page.rateCard.regionLabel}
-              pdfUrl={page.rateCard.pdfUrl}
-              pdfFileName={page.rateCard.pdfFileName}
-              hubName={page.hubDisplayName}
-              phone={siteConfig.karnatakaPhone}
-            />
-          </div>
+          <RateCardLeadMagnet
+            regionLabel={page.rateCard.regionLabel}
+            pdfUrl={page.rateCard.pdfUrl}
+            pdfFileName={page.rateCard.pdfFileName}
+            hubName={page.hubDisplayName}
+            phone={siteConfig.karnatakaPhone}
+          />
         </div>
       </section>
-    </>
+    </div>
   );
 }

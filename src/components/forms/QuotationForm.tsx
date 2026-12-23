@@ -1116,14 +1116,22 @@ export function EnterpriseQuotationForm() {
             {/* CTAs */}
             <div className="space-y-2.5">
               <a
-                href={`https://wa.me/${waDigits}?text=${encodeURIComponent(
-                  `Hello ACS Team, I just submitted a quotation request for ${submittedLead.serviceType} on your website (Company: ${submittedLead.companyName}). Please connect with me at ${submittedLead.phone}.`
+                href={`https://wa.me/919331488999?text=${encodeURIComponent(
+                  `Hello ACS Team, I just submitted a quotation request [${submittedLead.id || "NEW"}] for ${submittedLead.serviceType} (Company: ${submittedLead.companyName}). Please connect with me at ${submittedLead.phone}.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("b2b_whatsapp_click", {
+                    category: "b2b_conversion",
+                    leadId: submittedLead.id,
+                    service: submittedLead.serviceType,
+                    source: "quotation_success_wa_alert",
+                  })
+                }
                 className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-md"
               >
-                💬 Chat with Our Team on WhatsApp
+                💬 Instant WhatsApp Alert (+91 93314 88999)
               </a>
 
               <a

@@ -60,6 +60,11 @@ export default function SouthIndiaJobView({ job }: { job: SouthIndiaJobData }) {
       "@type": "Country",
       name: "IN",
     },
+    ...(job.slug === "sri-city-female-packing-worker"
+      ? { totalJobOpenings: 100 }
+      : job.slug === "bengaluru-loader-unloader-warehouse"
+      ? { totalJobOpenings: 28 }
+      : {}),
   };
 
   return (

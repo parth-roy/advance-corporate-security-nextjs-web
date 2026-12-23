@@ -75,26 +75,36 @@ export async function POST(req: NextRequest) {
       submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST",
     });
 
-    // 2. Forward to Backend (non-blocking)
+    // 2. Persist directly to Backend MongoDB (with public API fallback)
     const backendUrl = process.env.BACKEND_INTERNAL_URL || "http://localhost:4000";
-    fetch(`${backendUrl}/api/whatsapp-log`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        "X-Forwarded-For": clientIp,
-      },
-      body: JSON.stringify(body),
-    }).catch(() => {
-      // Graceful fallback if backend is offline
+    let backendData: Record<string, unknown> | null = null;
+    try {
+      const res = await fetch(`${backendUrl}/api/whatsapp-log`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "X-Forwarded-For": clientIp,
+        },
+        body: JSON.stringify(body),
+      });
+      if (res.ok) {
+        const json = await res.json().catch(() => null);
+        backendData = json?.data || null;
+      }
+    } catch {
       try {
-        fetch(`${siteConfig.apiUrl}/api/whatsapp-log`, {
+        const fbRes = await fetch(`${siteConfig.apiUrl}/api/whatsapp-log`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(body),
-        }).catch(() => {});
+        });
+        if (fbRes.ok) {
+          const json = await fbRes.json().catch(() => null);
+          backendData = json?.data || null;
+        }
       } catch {}
-    });
+    }
 
     return NextResponse.json({
       success: true,
@@ -103,6 +113,8 @@ export async function POST(req: NextRequest) {
         name: cleanName,
         phone: cleanPhone,
         deploymentLocation: cleanLocation,
+        notifyPhone: "+91 93314 88999",
+        ...(backendData || {}),
       },
     });
   } catch (err: unknown) {
