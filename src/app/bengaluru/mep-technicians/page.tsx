@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
-import { SOUTH_INDIA_PAGES } from "@/lib/data/south-india-hubs";
+import { BENGALURU_SEO_SERVICES } from "@/lib/data/bengaluru-seo-services";
 import SouthIndiaPageView from "@/components/south-india/SouthIndiaPageView";
 
-const page = SOUTH_INDIA_PAGES["blr-ifm"];
+const page = BENGALURU_SEO_SERVICES["mep-technicians"];
 
 export const metadata: Metadata = {
   title: { absolute: page.metaTitle },

@@ -1576,9 +1576,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Bengaluru Urban",
     wageZone: "Zone 1",
     totalArea: "40+ Square Kilometers (10,000+ Manufacturing Units)",
-    heroHeadline: "Integrated Industrial Workforce, CNC Machine Operators & PSARA Security for Peenya",
+    heroHeadline: "Integrated Industrial Workforce, CNC Machine Operators & Soft IFM for Peenya",
     overview:
-      "Peenya is South Asia largest small-to-medium manufacturing estate, housing precision engineering, CNC tooling, aerospace machining, and electroplating. ACS delivers union-mitigated contract labor, licensed HT/LT electricians, machine fitters, and 24x7 enterprise security.",
+      "Peenya is South Asia largest small-to-medium manufacturing estate, housing precision engineering, CNC tooling, aerospace machining, and electroplating. ACS delivers compliant contract labor, licensed HT/LT electricians, machine fitters, and mechanized industrial housekeeping.",
     proximities: [
       {
         destination: "Bengaluru City Railway Station (SBC)",
@@ -1741,9 +1741,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Tumakuru",
     wageZone: "Zone 2",
     totalArea: "8,484 Acres (India Largest Planned Industrial Corridor Node)",
-    heroHeadline: "Bulk Factory Labor, Industrial Electricians & PSARA Security for Vasanthanarasapura",
+    heroHeadline: "Bulk Factory Labor, Industrial Electricians & Soft IFM for Vasanthanarasapura",
     overview:
-      "Vasanthanarasapura is an 8,484-acre mega manufacturing node under the Chennai-Bengaluru Industrial Corridor (CBIC) and National Industrial Corridor Development Corporation (NICDC). Houses a Japan Industrial Township (JIT), machine tool parks, and mega food parks. ACS provides bulk blue-collar staffing, logistics gangs, and security.",
+      "Vasanthanarasapura is an 8,484-acre mega manufacturing node under the Chennai-Bengaluru Industrial Corridor (CBIC) and National Industrial Corridor Development Corporation (NICDC). Houses a Japan Industrial Township (JIT), machine tool parks, and mega food parks. ACS provides bulk blue-collar staffing, logistics gangs, and facility maintenance.",
     proximities: [
       {
         destination: "Bengaluru City Core / Peenya",
@@ -1814,9 +1814,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Ramanagara",
     wageZone: "Zone 2",
     totalArea: "3,400+ Acres across Bidadi Phases 1–2 & Harohalli Phases 1–4",
-    heroHeadline: "JIT Assembly Helpers, Wastewater ETP Techs & Plant Security for Bidadi & Harohalli",
+    heroHeadline: "JIT Assembly Helpers, Wastewater ETP Techs & Soft IFM for Bidadi & Harohalli",
     overview:
-      "Located along the Bengaluru-Mysuru Expressway (NH-275) and Kanakapura corridor, Bidadi and Harohalli form South Bengaluru's premier manufacturing belt anchored by Toyota Kirloskar Motor (TKM), Bosch, Coca-Cola, and precision polymer suppliers. ACS delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, housekeeping, and PSARA security.",
+      "Located along the Bengaluru-Mysuru Expressway (NH-275) and Kanakapura corridor, Bidadi and Harohalli form South Bengaluru's premier manufacturing belt anchored by Toyota Kirloskar Motor (TKM), Bosch, Coca-Cola, and precision polymer suppliers. ACS delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, and mechanized industrial housekeeping.",
     proximities: [
       {
         destination: "Bengaluru City Core / Kengeri",
@@ -1887,9 +1887,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Bengaluru Urban",
     wageZone: "Zone 1",
     totalArea: "2,200+ Acres (Bommasandra Phases 1–4, Jigani Industrial Layout)",
-    heroHeadline: "Biopharma Facility Services, Heavy Machinery Rigging & Security for Bommasandra-Jigani",
+    heroHeadline: "Biopharma Facility Services, Heavy Machinery Rigging & MEP for Bommasandra-Jigani",
     overview:
-      "Bommasandra-Jigani is an established industrial powerhouse hosting biopharma leaders (Biocon), granite and marble processing, medical electronics, and heavy sheet metal. ACS provides biopharma cleanroom janitorial services, heavy machinery rigging crews, ETP operators, and PSARA security.",
+      "Bommasandra-Jigani is an established industrial powerhouse hosting biopharma leaders (Biocon), granite and marble processing, medical electronics, and heavy sheet metal. ACS provides biopharma cleanroom janitorial services, heavy machinery rigging crews, ETP operators, and licensed MEP technicians.",
     proximities: [
       {
         destination: "Electronic City Tech Park",
@@ -2033,9 +2033,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Dharwad",
     wageZone: "Zone 2",
     totalArea: "6,042 Acres (Bengaluru-Mumbai Industrial Corridor Anchor Node)",
-    heroHeadline: "Commercial Vehicle Labor, Foundry Riggers & Enterprise Guarding for Dharwad BMIC",
+    heroHeadline: "Commercial Vehicle Labor, Foundry Riggers & Soft IFM for Dharwad BMIC",
     overview:
-      "Dharwad is the primary anchor node of the Bengaluru-Mumbai Industrial Corridor (BMIC) in Karnataka, home to Tata Motors Commercial Vehicles, Marcopolo bus body building, and heavy engineering foundries. ACS provides bulk blue-collar workers, machinery riggers, and PSARA security.",
+      "Dharwad is the primary anchor node of the Bengaluru-Mumbai Industrial Corridor (BMIC) in Karnataka, home to Tata Motors Commercial Vehicles, Marcopolo bus body building, and heavy engineering foundries. ACS provides bulk blue-collar workers, machinery riggers, and industrial housekeeping crews.",
     proximities: [
       {
         destination: "Hubballi Airport / Railway Junction",

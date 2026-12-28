@@ -334,6 +334,38 @@ const nextConfig: NextConfig = {
       { source: "/india", destination: "/location", permanent: true },
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
 
+      // Canonical Bengaluru SEO consolidation (301 Permanent)
+      {
+        source: "/bengaluru/warehouse-loaders-hamali-staffing",
+        destination: "/bengaluru/loading-unloading-hamali",
+        permanent: true,
+      },
+      {
+        source: "/bengaluru/warehouse-loaders-hamali-staffing/",
+        destination: "/bengaluru/loading-unloading-hamali",
+        permanent: true,
+      },
+      {
+        source: "/bengaluru/factory-manpower-devanahalli-aerospace-electronics",
+        destination: "/bengaluru/devanahalli-kiadb-aerospace",
+        permanent: true,
+      },
+      {
+        source: "/bengaluru/factory-manpower-devanahalli-aerospace-electronics/",
+        destination: "/bengaluru/devanahalli-kiadb-aerospace",
+        permanent: true,
+      },
+      {
+        source: "/bengaluru/soft-ifm-mechanized-housekeeping-mep",
+        destination: "/bengaluru/housekeeping-services",
+        permanent: true,
+      },
+      {
+        source: "/bengaluru/soft-ifm-mechanized-housekeeping-mep/",
+        destination: "/bengaluru/housekeeping-services",
+        permanent: true,
+      },
+
       // 301 Redirect legacy domain advancecorporate.in → advancecorporatesecurity.com
       {
         source: "/:path*",

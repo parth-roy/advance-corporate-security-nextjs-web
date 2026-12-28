@@ -454,6 +454,16 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
             hubName={page.hubDisplayName}
             phone={siteConfig.karnatakaPhone}
           />
+
+          {/* Separate Candidate Utility Link (Kept Strictly Below B2B Funnels) */}
+          <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+            <span>
+              This page is for B2B employers, plant heads &amp; procurement teams.
+            </span>
+            <Link href="/jobs" className="font-semibold text-slate-700 hover:text-navy underline">
+              Job seeker? View direct-payroll openings at /jobs →
+            </Link>
+          </div>
         </div>
       </section>
     </div>

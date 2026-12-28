@@ -169,7 +169,7 @@ export const SOUTH_INDIA_JOBS: SouthIndiaJobData[] = [
     ],
     relatedB2BLink: {
       label: "For Warehouses: Hire Loaders & Hamali Crews in Bengaluru",
-      href: "/bengaluru/warehouse-loaders-hamali-staffing",
+      href: "/bengaluru/loading-unloading-hamali",
     },
   },
   {
