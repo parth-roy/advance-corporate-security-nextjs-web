@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X, Download, ExternalLink, FileText, ShieldCheck } from "lucide-react";
+import { useCity } from "@/context/CityContext";
 
 interface PdfViewerModalProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ export default function PdfViewerModal({
   pdfUrl = "/downloads/ACS-Company-Brochure.pdf",
   fileName = "ACS-Company-Brochure.pdf",
 }: PdfViewerModalProps) {
+  const { regionConfig } = useCity();
   const [mounted, setMounted] = useState(false);
   const triggerElementRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -244,7 +246,7 @@ export default function PdfViewerModal({
             <span className="truncate">Advance Corporate Security — Pan-India Workforce &amp; Facility Operations</span>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden sm:inline">Tel: +91 94770 06681</span>
+            <span suppressHydrationWarning className="hidden sm:inline">Tel: {regionConfig.primaryPhone}</span>
             <a
               href={pdfUrl}
               download={fileName}

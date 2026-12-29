@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ShieldCheck, CheckCircle2, Send, Download } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { GLOBAL_WHATSAPP_DIGITS } from "@/lib/contactPolicy";
 
 interface SouthIndiaQuoteFormProps {
   hubName: string;
@@ -32,8 +33,6 @@ export default function SouthIndiaQuoteForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState<{ leadId: string; owner: string } | null>(null);
-
-  const waDigits = phone.replace(/\D/g, "");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,7 +95,7 @@ export default function SouthIndiaQuoteForm({
     }
   };
 
-  const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+  const waHref = `https://wa.me/${GLOBAL_WHATSAPP_DIGITS}?text=${encodeURIComponent(
     `Hello ACS ${hubName} Desk${submitted ? ` [Ref: ${submitted.leadId}]` : ""}, I need an instant quotation.\nCompany: ${company || "—"}\nService: ${defaultService}\nHeadcount: ${headcount}\nPhone: ${mobile || "—"}`
   )}`;
 

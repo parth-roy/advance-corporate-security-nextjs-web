@@ -9,6 +9,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { STATE_COMPLIANCE_DATA } from "@/lib/compliance";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
@@ -359,12 +360,10 @@ export default function StatutoryCompliancePage() {
             <Link href="/contact" className="btn-secondary text-sm px-6 py-3.5">
               Download Compliance Kit
             </Link>
-            <a
-              href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+            <RegionalPhoneLink
+              prefix="📞 Compliance Helpdesk: "
               className="text-white font-medium text-sm hover:text-sky flex items-center gap-2"
-            >
-              📞 Compliance Helpdesk: {siteConfig.phone}
-            </a>
+            />
           </div>
 
           {/* Credential highlights */}
@@ -1136,7 +1135,7 @@ export default function StatutoryCompliancePage() {
             </a>
           </div>
           <p className="text-gray-400 text-xs mt-6 leading-relaxed">
-            Compliance Helpdesk: {siteConfig.phoneDisplay} &nbsp;|&nbsp;{" "}
+            Compliance Helpdesk: <RegionalPhoneLink variant="display" /> &nbsp;|&nbsp;{" "}
             <strong className="text-gray-200">{siteConfig.offices[0].shortLabel}:</strong> {siteConfig.offices[0].fullAddress}
             {" "}&nbsp;|&nbsp;{" "}
             <strong className="text-gray-200">{siteConfig.offices[1].shortLabel}:</strong> {siteConfig.offices[1].fullAddress}

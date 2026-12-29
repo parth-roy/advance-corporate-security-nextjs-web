@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
 import ClientMarquee from "@/components/common/ClientMarquee";
@@ -202,9 +203,7 @@ export default function ProcurementCenterPage() {
             <Link href="/procurement/agency-comparison" className="btn-secondary text-xs sm:text-sm px-5 py-3 border-white/30 text-slate-200 hover:text-white hover:bg-white/10">
               ⚖️ Agency Comparison Matrix
             </Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="text-white font-medium text-xs sm:text-sm hover:text-sky flex items-center gap-2">
-              📞 Direct B2G Procurement Desk: {siteConfig.phone}
-            </a>
+            <RegionalPhoneLink prefix="📞 Direct B2G Procurement Desk: " className="text-white font-medium text-xs sm:text-sm hover:text-sky flex items-center gap-2" />
           </div>
 
           {/* Quick Credential Highlights */}
@@ -992,7 +991,7 @@ export default function ProcurementCenterPage() {
             </a>
           </div>
           <p className="text-gray-400 text-xs mt-6 leading-relaxed">
-            Direct Helpline: {siteConfig.phoneDisplay} | <strong className="text-gray-200">{siteConfig.offices[0].shortLabel}:</strong> {siteConfig.offices[0].fullAddress} | <strong className="text-gray-200">{siteConfig.offices[1].shortLabel}:</strong> {siteConfig.offices[1].fullAddress}
+            Direct Helpline: <RegionalPhoneLink variant="display" /> | <strong className="text-gray-200">{siteConfig.offices[0].shortLabel}:</strong> {siteConfig.offices[0].fullAddress} | <strong className="text-gray-200">{siteConfig.offices[1].shortLabel}:</strong> {siteConfig.offices[1].fullAddress}
           </p>
         </div>
       </section>

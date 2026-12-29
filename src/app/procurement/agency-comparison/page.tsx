@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd, buildWebPageSchema } from "@/lib/schema";
 import ProcurementChecklist from "@/components/procurement/ProcurementChecklist";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
@@ -784,13 +785,10 @@ export default function AgencyComparisonPage() {
             >
               How to Read a Cost Sheet
             </Link>
-            <a
-              href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+            <RegionalPhoneLink
+              prefix="Call Operations: "
               className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center gap-2 shadow-lg"
-            >
-              <PhoneCall size={16} />
-              <span>Call Operations: {siteConfig.phone}</span>
-            </a>
+            />
           </div>
 
           <div className="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-wrap justify-center gap-6">

@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { ACS_SERVICE_CATEGORIES } from "@/lib/services";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import ClientMarquee from "@/components/common/ClientMarquee";
@@ -118,7 +119,7 @@ export default function ServicesHubPage() {
           <p className="text-gray-300 mb-6 max-w-lg mx-auto text-sm">Get a free consultation. Our team responds within 24 hours.</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/contact" className="btn-primary">Request Security Audit</Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary">📞 {siteConfig.phone}</a>
+            <RegionalPhoneLink prefix="📞 " className="btn-secondary" />
           </div>
         </div>
       </section>

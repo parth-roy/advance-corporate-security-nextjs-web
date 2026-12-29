@@ -39,7 +39,7 @@ export function buildOrganizationSchema() {
         description: siteConfig.description,
         foundingDate: String(siteConfig.foundedYear),
         email: siteConfig.email,
-        telephone: "+91-93399-88999",
+        telephone: "+91-93314-88999",
         taxID: siteConfig.gstin,
         founder: {
           "@type": "Person",
@@ -120,7 +120,7 @@ export function buildOrganizationSchema() {
           {
             "@type": "LocalBusiness",
             name: "Advance Corporate Security — Kolkata Head Office",
-            telephone: "+91-93399-88999",
+            telephone: "+91-93314-88999",
             email: siteConfig.email,
             address: {
               "@type": "PostalAddress",
@@ -162,29 +162,29 @@ export function buildOrganizationSchema() {
           {
             "@type": "ContactPoint",
             telephone: "+91 93314 88999",
-            contactType: "regional operations & sales (Karnataka)",
-            areaServed: ["Karnataka", "Bengaluru", "IN"],
-            availableLanguage: ["en", "kn", "hi"],
+            contactType: "customer service & WhatsApp (Pan-India & Non-WB)",
+            areaServed: ["IN"],
+            availableLanguage: ["en", "hi", "kn", "ta", "te"],
           },
           {
             "@type": "ContactPoint",
             telephone: "+91 93399 88999",
-            contactType: "customer service",
-            areaServed: "IN",
+            contactType: "regional operations (West Bengal only)",
+            areaServed: ["West Bengal"],
             availableLanguage: ["en", "hi", "bn"],
           },
           {
             "@type": "ContactPoint",
             telephone: "+91 79801 47044",
-            contactType: "operations support",
-            areaServed: "IN",
+            contactType: "operations support (West Bengal only)",
+            areaServed: ["West Bengal"],
             availableLanguage: ["en", "hi", "bn"],
           },
           {
             "@type": "ContactPoint",
             telephone: "+91 94770 06681",
-            contactType: "emergency service",
-            areaServed: "IN",
+            contactType: "emergency service (West Bengal only)",
+            areaServed: ["West Bengal"],
             availableLanguage: ["en", "hi", "bn"],
           },
           {
@@ -1130,7 +1130,7 @@ export function buildKarnatakaStateHubGraphSchema() {
           {
             "@type": "LocalBusiness",
             name: "Advance Corporate Security — Kolkata Head Office",
-            telephone: "+91-93399-88999",
+            telephone: "+91-93314-88999",
             email: siteConfig.email,
             address: {
               "@type": "PostalAddress",

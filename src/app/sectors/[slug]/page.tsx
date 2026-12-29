@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { ACS_INDUSTRIES, getIndustryBySlug } from "@/lib/industries";
 import { getServiceBySlug } from "@/lib/services";
 import { buildBreadcrumbSchema, serializeJsonLd } from "@/lib/schema";
@@ -137,9 +138,7 @@ export default async function SectorDetailPage({
             <Link href={primaryCta.href} className="btn-primary text-xs sm:text-sm px-7 py-3.5 shadow-lg">
               {primaryCta.label}
             </Link>
-            <a href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`} className="btn-secondary text-xs sm:text-sm px-6 py-3.5">
-              📞 Call Operations: {siteConfig.phone}
-            </a>
+            <RegionalPhoneLink prefix="📞 Call Operations: " className="btn-secondary text-xs sm:text-sm px-6 py-3.5" />
           </div>
         </div>
       </section>

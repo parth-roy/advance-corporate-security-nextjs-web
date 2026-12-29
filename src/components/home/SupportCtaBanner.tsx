@@ -16,7 +16,7 @@ import { useCity } from "@/context/CityContext";
 export default function SupportCtaBanner() {
   const { regionConfig } = useCity();
   const primaryPhone = regionConfig.primaryPhone;
-  const secondaryPhone = regionConfig.phones[1] || "+91 79801 47044";
+  const secondaryPhone = regionConfig.phones[1] || null;
   return (
     <section
       className="relative bg-[#012154] text-white py-12 sm:py-16 overflow-hidden"
@@ -78,14 +78,18 @@ export default function SupportCtaBanner() {
               >
                 {primaryPhone}
               </a>
-              <span className="text-white/40">|</span>
-              <a
-                href={`tel:${secondaryPhone.replace(/[^+\d]/g, "")}`}
-                suppressHydrationWarning
-                className="hover:text-sky-300 transition-colors"
-              >
-                {secondaryPhone}
-              </a>
+              {secondaryPhone && (
+                <>
+                  <span className="text-white/40">|</span>
+                  <a
+                    href={`tel:${secondaryPhone.replace(/[^+\d]/g, "")}`}
+                    suppressHydrationWarning
+                    className="hover:text-sky-300 transition-colors"
+                  >
+                    {secondaryPhone}
+                  </a>
+                </>
+              )}
             </div>
           </div>
         </div>

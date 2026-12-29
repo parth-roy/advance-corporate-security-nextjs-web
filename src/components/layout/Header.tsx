@@ -415,18 +415,35 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Right item: Bengaluru Regional Desk + Command Hub & Multi-State PSARA */}
+          {/* Right item: Dynamic Regional Desk (WB shows full WB + Bengaluru Desk; Outside WB shows ONLY +91 93314 88999) */}
           <div className="flex items-center shrink-0 ml-3 sm:ml-4">
             <span className="text-white/95 font-medium text-[11px] sm:text-xs">
-              <a
-                href={`tel:${siteConfig.karnatakaPhone.replace(/[^+\d]/g, "")}`}
-                className="hidden lg:inline hover:text-sky-300 transition-colors"
-              >
-                Bengaluru Desk: {siteConfig.karnatakaPhone}
-              </a>
-              <span className="hidden lg:inline text-white/30 mx-1.5">|</span>
-              <span suppressHydrationWarning className="hidden xl:inline">24x7 Command Hub: {primaryPhone} | GeM SAC 998525</span>
-              <span suppressHydrationWarning className="xl:hidden">Command Hub: {primaryPhone}</span>
+              {regionConfig.isWestBengal ? (
+                <>
+                  <a
+                    href={`tel:${siteConfig.nationalPhone.replace(/[^+\d]/g, "")}`}
+                    className="hidden lg:inline hover:text-sky-300 transition-colors"
+                  >
+                    Bengaluru Desk: {siteConfig.nationalPhone}
+                  </a>
+                  <span className="hidden lg:inline text-white/30 mx-1.5">|</span>
+                  <span suppressHydrationWarning className="hidden xl:inline">
+                    24x7 Command Hub: {primaryPhone} | GeM SAC 998525
+                  </span>
+                  <span suppressHydrationWarning className="xl:hidden">
+                    Command Hub: {primaryPhone}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span suppressHydrationWarning className="hidden xl:inline">
+                    24x7 National Helpline: {siteConfig.nationalPhone} | GeM SAC 998525
+                  </span>
+                  <span suppressHydrationWarning className="xl:hidden">
+                    Helpline: {siteConfig.nationalPhone}
+                  </span>
+                </>
+              )}
             </span>
           </div>
         </div>
@@ -545,7 +562,7 @@ export default function Header() {
                 className="w-3.5 h-3.5 object-contain shrink-0 group-hover:scale-110 transition-transform"
               />
               <span suppressHydrationWarning className="max-w-[70px] sm:max-w-[110px] truncate font-semibold text-slate-800">
-                {currentCity?.name || "Kolkata"}
+                {currentCity?.name || "India"}
               </span>
               <svg
                 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-sky-600 shrink-0 transition-transform group-hover:translate-y-0.5"
@@ -782,7 +799,7 @@ export default function Header() {
                   className="w-4 h-4 object-contain shrink-0"
                 />
                 <span className="text-xs text-slate-600 font-medium">Hub:</span>
-                <span suppressHydrationWarning className="text-xs font-bold text-navy">{currentCity?.name || "Kolkata"}</span>
+                <span suppressHydrationWarning className="text-xs font-bold text-navy">{currentCity?.name || "India"}</span>
               </div>
               <button
                 type="button"

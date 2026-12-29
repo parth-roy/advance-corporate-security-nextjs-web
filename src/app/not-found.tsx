@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 
 export default function NotFound() {
   return (
@@ -59,12 +60,10 @@ export default function NotFound() {
           >
             Return to Homepage →
           </Link>
-          <a
-            href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+          <RegionalPhoneLink
+            prefix="Call Support: "
             className="w-full sm:w-auto btn-primary font-bold px-7 py-3 rounded-xl transition-colors shadow-md text-sm"
-          >
-            Call Support: {siteConfig.phone}
-          </a>
+          />
         </div>
       </div>
     </div>

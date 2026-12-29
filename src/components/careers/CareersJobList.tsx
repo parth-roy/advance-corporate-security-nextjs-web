@@ -557,7 +557,7 @@ export default function CareersJobList() {
                     📞 Call Now
                   </a>
                   <a
-                    href={`https://wa.me/${(activeJob.contactPhone || "+919331488999").replace(/\D/g, "")}?text=${encodeURIComponent(`Hello ACS Hiring Desk, I want to apply for ${activeJob.title} at ${activeJob.city}.`)}`}
+                    href={`https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent(`Hello ACS Hiring Desk, I want to apply for ${activeJob.title} at ${activeJob.city}.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors"

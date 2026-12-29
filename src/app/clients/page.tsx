@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { ACS_CLIENTS } from "@/lib/clients";
 import ClientMarquee from "@/components/common/ClientMarquee";
 import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd } from "@/lib/schema";
@@ -199,9 +200,10 @@ export default function ClientsPage() {
             <Link href="/contact" className="btn-primary text-sm px-6 py-3">
               Request Site Assessment
             </Link>
-            <a href="tel:+919477006681" className="btn-secondary text-sm px-6 py-3">
-              Call: +91 94770 06681
-            </a>
+            <RegionalPhoneLink
+              prefix="Call: "
+              className="btn-secondary text-sm px-6 py-3"
+            />
           </div>
         </div>
       </section>

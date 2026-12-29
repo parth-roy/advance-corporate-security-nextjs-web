@@ -22,7 +22,7 @@ const DEPARTMENTS = [
 
 export default function CareersForm() {
   const { regionConfig } = useCity();
-  const waDigits = regionConfig.primaryPhone.replace(/\D/g, "");
+  const waDigits = regionConfig.whatsappDigits;
   const [formData, setFormData] = useState({
     name: "",
     phone: "",

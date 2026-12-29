@@ -422,7 +422,7 @@ export default function QuotePage() {
               {[
                 {
                   q: "How quickly will I receive the security guard quotation?",
-                  a: "ACS guarantees a detailed, PSARA-compliant quotation within 24 hours of form submission on all working days. For urgent or emergency deployments, please call our hotline directly at +91 93399 88999 for same-day pricing.",
+                  a: "ACS guarantees a detailed, PSARA-compliant quotation within 24 hours of form submission on all working days. For urgent or emergency deployments, please call our hotline directly at +91 93314 88999 (West Bengal HQ: +91 93399 88999) for same-day pricing.",
                 },
                 {
                   q: "Does the quote include statutory costs like PF, ESIC, and bonus?",

@@ -209,7 +209,7 @@ export default function KolkataHubPage() {
               Call Kolkata HQ: {siteConfig.phone}
             </a>
             <a
-              href={`https://wa.me/${siteConfig.phone.replace(/\D/g, "")}?text=${encodeURIComponent("Hello ACS Kolkata HQ, I need a B2B quote for security / manpower / IFM in West Bengal.")}`}
+              href={`https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent("Hello ACS Kolkata HQ, I need a B2B quote for security / manpower / IFM in West Bengal.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors"

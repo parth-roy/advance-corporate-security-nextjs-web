@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { PhoneCall, MessageSquare, CheckCircle2, Send, Sparkles } from "lucide-react";
 import { useCity } from "@/context/CityContext";
-import { getRegionalPhone, isKarnatakaRegion } from "@/lib/config";
+import { getRegionalPhone, GLOBAL_WHATSAPP_DIGITS } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 
 interface QuickCallbackStripProps {
@@ -30,9 +30,8 @@ export default function QuickCallbackStrip({
   const { currentCity, regionConfig } = useCity();
   const activeCity = defaultCity || currentCity.name;
   const activeState = defaultState || currentCity.state;
-  const isKA = isKarnatakaRegion(activeState) || isKarnatakaRegion(activeCity);
-  const regionalPhone = isKA ? getRegionalPhone("karnataka") : regionConfig.primaryPhone;
-  const waDigits = regionalPhone.replace(/\D/g, "");
+  const regionalPhone = defaultState || defaultCity ? getRegionalPhone(activeState || activeCity) : regionConfig.primaryPhone;
+  const waDigits = GLOBAL_WHATSAPP_DIGITS;
   const telHref = `tel:${regionalPhone.replace(/[^+\d]/g, "")}`;
 
   const [name, setName] = useState("");

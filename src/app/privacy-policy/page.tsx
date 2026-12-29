@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -103,7 +104,7 @@ export default function PrivacyPolicyPage() {
                 </p>
               ))}
               <p>Email: <a href={`mailto:${siteConfig.email}`} className="text-sky hover:underline">{siteConfig.email}</a></p>
-              <p>Phone: {siteConfig.phone}</p>
+              <p>Phone: <RegionalPhoneLink className="underline hover:text-navy" /></p>
             </div>
           </div>
         </div>

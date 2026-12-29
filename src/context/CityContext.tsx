@@ -34,10 +34,10 @@ export interface CityContextValue {
 const CityContext = createContext<CityContextValue | null>(null);
 
 export const DEFAULT_CITY: ACSCity = {
-  name: "Kolkata",
-  slug: "kolkata",
-  state: "West Bengal",
-  stateSlug: "west-bengal",
+  name: "India",
+  slug: "india",
+  state: "India",
+  stateSlug: "india",
   tier: 1,
 };
 
@@ -46,6 +46,70 @@ const DEFAULT_REGION_CONFIG = getRegionalExperience(DEFAULT_CITY);
 const SESSION_CITY_KEY = "acs_session_city";
 const STORAGE_CITY_KEY = "acs_user_city";
 const COOKIE_CITY_KEY = "acs_city";
+const COOKIE_SOURCE_KEY = "acs_city_source";
+
+const WB_CORRIDOR_SLUGS = new Set([
+  "dankuni-hooghly-industrial-belt",
+  "haldia-petrochemical-port-industrial-zone",
+  "durgapur-asansol-heavy-industrial-belt",
+  "kolkata-it-data-center-corridor-sector-v-new-town",
+]);
+
+const NON_WB_CORRIDOR_MAP: Record<string, ACSCity> = {
+  bhubaneswar: { name: "Bhubaneswar", slug: "bhubaneswar", state: "Odisha", stateSlug: "odisha", tier: 2 },
+  jamshedpur: { name: "Jamshedpur", slug: "jamshedpur", state: "Jharkhand", stateSlug: "jharkhand", tier: 2 },
+  ranchi: { name: "Ranchi", slug: "ranchi", state: "Jharkhand", stateSlug: "jharkhand", tier: 2 },
+  guwahati: { name: "Guwahati", slug: "guwahati", state: "Assam", stateSlug: "assam", tier: 2 },
+  "pune-chakan-talegaon-auto-axis": { name: "Pune", slug: "pune", state: "Maharashtra", stateSlug: "maharashtra", tier: 1 },
+  "mumbai-thane-raigad-jnpt-corridor": { name: "Mumbai", slug: "mumbai", state: "Maharashtra", stateSlug: "maharashtra", tier: 1 },
+  "aurangabad-auric-dmic-corridor": { name: "Aurangabad", slug: "aurangabad", state: "Maharashtra", stateSlug: "maharashtra", tier: 2 },
+  "nagpur-vidarbha-heavy-logistics-corridor": { name: "Nagpur", slug: "nagpur", state: "Maharashtra", stateSlug: "maharashtra", tier: 2 },
+  "nashik-ambad-precision-engineering-corridor": { name: "Nashik", slug: "nashik", state: "Maharashtra", stateSlug: "maharashtra", tier: 2 },
+  "bengaluru-tumakuru-mega-manufacturing-axis": { name: "Bengaluru", slug: "bengaluru", state: "Karnataka", stateSlug: "karnataka", tier: 1 },
+  "bengaluru-airport-kolar-aerospace-corridor": { name: "Bengaluru", slug: "bengaluru", state: "Karnataka", stateSlug: "karnataka", tier: 1 },
+  "mysuru-bidadi-auto-precision-corridor": { name: "Mysuru", slug: "mysuru", state: "Karnataka", stateSlug: "karnataka", tier: 2 },
+  "bmic-dharwad-belagavi-economic-node": { name: "Dharwad", slug: "dharwad", state: "Karnataka", stateSlug: "karnataka", tier: 2 },
+  "ballari-chitradurga-steel-minerals-belt": { name: "Ballari", slug: "ballari", state: "Karnataka", stateSlug: "karnataka", tier: 2 },
+};
+
+const WB_PARK_SLUGS = new Set([
+  "esr-uluberia",
+  "sfa-dankuni",
+  "transindia-dankuni",
+  "panagarh-industrial-park",
+  "vidyasagar-industrial-park",
+  "bantala-leather-complex",
+  "falta-sez",
+  "barjora-industrial-park",
+]);
+
+const NON_WB_PARK_MAP: Record<string, ACSCity> = {
+  "chakan-midc": { name: "Pune", slug: "pune", state: "Maharashtra", stateSlug: "maharashtra", tier: 1 },
+  "butibori-five-star-midc": { name: "Nagpur", slug: "nagpur", state: "Maharashtra", stateSlug: "maharashtra", tier: 2 },
+  "auric-shendra-bidkin": { name: "Aurangabad", slug: "aurangabad", state: "Maharashtra", stateSlug: "maharashtra", tier: 2 },
+  "taloja-midc": { name: "Navi Mumbai", slug: "navi-mumbai", state: "Maharashtra", stateSlug: "maharashtra", tier: 1 },
+  "ranjangaon-five-star-midc": { name: "Pune", slug: "pune", state: "Maharashtra", stateSlug: "maharashtra", tier: 1 },
+  "kagal-five-star-midc": { name: "Kolhapur", slug: "kolhapur", state: "Maharashtra", stateSlug: "maharashtra", tier: 2 },
+  "hinjawadi-infotech-park": { name: "Pune", slug: "pune", state: "Maharashtra", stateSlug: "maharashtra", tier: 1 },
+  "tarapur-midc": { name: "Thane", slug: "thane", state: "Maharashtra", stateSlug: "maharashtra", tier: 2 },
+  "peenya-industrial-area": { name: "Bengaluru", slug: "bengaluru", state: "Karnataka", stateSlug: "karnataka", tier: 1 },
+  "devanahalli-aerospace-park": { name: "Bengaluru", slug: "bengaluru", state: "Karnataka", stateSlug: "karnataka", tier: 1 },
+  "vasanthanarasapura-industrial-park": { name: "Tumakuru", slug: "tumakuru", state: "Karnataka", stateSlug: "karnataka", tier: 2 },
+  "bidadi-industrial-area": { name: "Bengaluru", slug: "bengaluru", state: "Karnataka", stateSlug: "karnataka", tier: 1 },
+  "bommasandra-jigani-complex": { name: "Bengaluru", slug: "bengaluru", state: "Karnataka", stateSlug: "karnataka", tier: 1 },
+  "narasapura-industrial-area": { name: "Kolar", slug: "kolar", state: "Karnataka", stateSlug: "karnataka", tier: 2 },
+  "dharwad-bmic-mega-cluster": { name: "Dharwad", slug: "dharwad", state: "Karnataka", stateSlug: "karnataka", tier: 2 },
+  "baikampady-industrial-area": { name: "Mangaluru", slug: "mangaluru", state: "Karnataka", stateSlug: "karnataka", tier: 2 },
+  "sri-city-industrial-park": { name: "Sri City", slug: "sri-city", state: "Andhra Pradesh", stateSlug: "andhra-pradesh", tier: 2 },
+};
+
+const KOLKATA_WB_CITY: ACSCity = {
+  name: "Kolkata",
+  slug: "kolkata",
+  state: "West Bengal",
+  stateSlug: "west-bengal",
+  tier: 1,
+};
 
 // O(1) map for instantaneous lookup across all cities
 const CITY_SLUG_MAP = new Map<string, ACSCity>();
@@ -105,6 +169,95 @@ export function extractCityFromUrl(pathname: string | null): ACSCity | null {
   if (!pathname || typeof pathname !== "string") return null;
   const segments = pathname.split("/").filter(Boolean);
   if (segments.length === 0) return null;
+
+  // Dedicated regional hubs & clusters (ensures stale cookies NEVER leak wrong phone)
+  if (
+    segments[0] === "bengaluru" ||
+    segments[0] === "bengaluru-manpower-facility-management"
+  ) {
+    return (
+      CITY_SLUG_MAP.get("bengaluru") || {
+        name: "Bengaluru",
+        slug: "bengaluru",
+        state: "Karnataka",
+        stateSlug: "karnataka",
+        tier: 1,
+      }
+    );
+  }
+
+  if (
+    segments[0] === "chennai" ||
+    segments[0] === "chennai-sri-city-industrial-manpower"
+  ) {
+    return (
+      CITY_SLUG_MAP.get("chennai") || {
+        name: "Chennai",
+        slug: "chennai",
+        state: "Tamil Nadu",
+        stateSlug: "tamil-nadu",
+        tier: 1,
+      }
+    );
+  }
+
+  if (segments[0] === "sri-city") {
+    return {
+      name: "Sri City",
+      slug: "sri-city",
+      state: "Andhra Pradesh",
+      stateSlug: "andhra-pradesh",
+      tier: 2,
+    };
+  }
+
+  if (
+    segments[0] === "hyderabad" ||
+    segments[0] === "hyderabad-manpower-facility-management"
+  ) {
+    return (
+      CITY_SLUG_MAP.get("hyderabad") || {
+        name: "Hyderabad",
+        slug: "hyderabad",
+        state: "Telangana",
+        stateSlug: "telangana",
+        tier: 1,
+      }
+    );
+  }
+
+  if (segments[0] === "kolkata-security-manpower-services") {
+    return KOLKATA_WB_CITY;
+  }
+
+  // Pattern: /corridors/[slug]
+  if (segments[0] === "corridors" && segments[1]) {
+    const slug = segments[1].toLowerCase();
+    if (WB_CORRIDOR_SLUGS.has(slug)) return KOLKATA_WB_CITY;
+    if (NON_WB_CORRIDOR_MAP[slug]) return NON_WB_CORRIDOR_MAP[slug];
+  }
+
+  // Pattern: /industrial-parks/[slug]
+  if (segments[0] === "industrial-parks" && segments[1]) {
+    const slug = segments[1].toLowerCase();
+    if (WB_PARK_SLUGS.has(slug)) return KOLKATA_WB_CITY;
+    if (NON_WB_PARK_MAP[slug]) return NON_WB_PARK_MAP[slug];
+  }
+
+  // Pattern: /jobs or /jobs/[slug] (South India worker acquisition pages)
+  if (segments[0] === "jobs") {
+    const sub = (segments[1] || "").toLowerCase();
+    if (sub.includes("sri-city")) {
+      return { name: "Sri City", slug: "sri-city", state: "Andhra Pradesh", stateSlug: "andhra-pradesh", tier: 2 };
+    }
+    if (sub.includes("chennai")) {
+      return CITY_SLUG_MAP.get("chennai") || { name: "Chennai", slug: "chennai", state: "Tamil Nadu", stateSlug: "tamil-nadu", tier: 1 };
+    }
+    if (sub.includes("hyderabad")) {
+      return CITY_SLUG_MAP.get("hyderabad") || { name: "Hyderabad", slug: "hyderabad", state: "Telangana", stateSlug: "telangana", tier: 1 };
+    }
+    return CITY_SLUG_MAP.get("bengaluru") || { name: "Bengaluru", slug: "bengaluru", state: "Karnataka", stateSlug: "karnataka", tier: 1 };
+  }
 
   // Pattern: /services/[slug]/[city]
   if (segments[0] === "services" && segments.length >= 3 && segments[2]) {
@@ -220,7 +373,7 @@ export function resolveCityConfig(
 
   return {
     name: formattedName,
-    slug: slug || "kolkata",
+    slug: slug || "india",
     state: rawStateName || "India",
     stateSlug: (rawStateName || "india").toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     tier: 3,
@@ -258,10 +411,10 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
       };
     } else {
       cityObj = {
-        name: cityInput.name || "Kolkata",
-        slug: cityInput.slug || "kolkata",
-        state: cityInput.state || "West Bengal",
-        stateSlug: cityInput.stateSlug || "west-bengal",
+        name: cityInput.name || "India",
+        slug: cityInput.slug || "india",
+        state: cityInput.state || "India",
+        stateSlug: cityInput.stateSlug || "india",
         tier: cityInput.tier || 1,
       };
     }
@@ -270,6 +423,7 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
     if (
       currentCityRef.current &&
       currentCityRef.current.slug === cityObj.slug &&
+      currentCityRef.current.stateSlug === cityObj.stateSlug &&
       currentCityRef.current.name.toLowerCase() === cityObj.name.toLowerCase()
     ) {
       return;
@@ -283,8 +437,19 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
         if (isManual) {
           sessionStorage.setItem(SESSION_CITY_KEY, JSON.stringify(cityObj));
           localStorage.setItem(STORAGE_CITY_KEY, JSON.stringify(cityObj));
+          document.cookie = `${COOKIE_SOURCE_KEY}=manual; path=/; max-age=2592000; SameSite=Lax`;
+          document.cookie = `${COOKIE_CITY_KEY}=${encodeURIComponent(cityObj.slug)}; path=/; max-age=2592000; SameSite=Lax`;
+        } else {
+          // Auto-detected / URL city: do NOT overwrite an existing manual cookie source
+          const existingSource = document.cookie
+            .split("; ")
+            .find((row) => row.startsWith(`${COOKIE_SOURCE_KEY}=`))
+            ?.split("=")[1];
+          if (existingSource !== "manual") {
+            document.cookie = `${COOKIE_SOURCE_KEY}=auto; path=/; max-age=3600; SameSite=Lax`;
+            document.cookie = `${COOKIE_CITY_KEY}=${encodeURIComponent(cityObj.slug)}; path=/; max-age=3600; SameSite=Lax`;
+          }
         }
-        document.cookie = `${COOKIE_CITY_KEY}=${encodeURIComponent(cityObj.slug)}; path=/; max-age=2592000; SameSite=Lax`;
         window.dispatchEvent(
           new CustomEvent("acs:city_change", { detail: cityObj })
         );
@@ -422,42 +587,6 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
 
   // On first load, reload, or new session: automatically detect location and city precisely
   useEffect(() => {
-    // 1. If URL has a city (e.g. /services/security-guard/mumbai), that specific city route takes precedence
-    const urlCity = extractCityFromUrl(window.location.pathname);
-    if (urlCity) {
-      setCity(urlCity, false);
-      setHasDetected(true);
-      return;
-    }
-
-    // 2. Check if user already manually selected a city in this session or local storage
-    try {
-      const sessionRaw = sessionStorage.getItem(SESSION_CITY_KEY);
-      if (sessionRaw) {
-        const parsed = JSON.parse(sessionRaw);
-        if (parsed?.name && parsed?.slug) {
-          setCity(parsed, false);
-          setHasDetected(true);
-          return;
-        }
-      }
-      const cookieMatch = document.cookie
-        .split("; ")
-        .find((row) => row.startsWith(`${COOKIE_CITY_KEY}=`));
-      if (cookieMatch) {
-        const cookieSlug = decodeURIComponent(cookieMatch.split("=")[1] || "");
-        const cookieCity = resolveCityConfig(cookieSlug);
-        if (cookieCity) {
-          setCity(cookieCity, false);
-          setHasDetected(true);
-          return;
-        }
-      }
-    } catch {}
-
-    // 3. If no manual session lock, automatically detect live location and city precisely
-    detectLocation(false);
-
     const handleCustomChange = (e: Event) => {
       const customEvent = e as CustomEvent<ACSCity>;
       if (
@@ -467,8 +596,46 @@ export function CityProvider({ children }: { children: React.ReactNode }) {
         setCity(customEvent.detail, false);
       }
     };
-
     window.addEventListener("acs:city_change", handleCustomChange);
+
+    // 1. If URL has a city/state (e.g. /bengaluru/*, /services/security-guard/mumbai), that route takes precedence
+    const urlCity = extractCityFromUrl(window.location.pathname);
+    if (urlCity) {
+      setCity(urlCity, false);
+      setHasDetected(true);
+      return () => window.removeEventListener("acs:city_change", handleCustomChange);
+    }
+
+    // 2. Check if user already manually selected a city in this session or via manual cookie
+    try {
+      const sessionRaw = sessionStorage.getItem(SESSION_CITY_KEY);
+      if (sessionRaw) {
+        const parsed = JSON.parse(sessionRaw);
+        if (parsed?.name && parsed?.slug) {
+          setCity(parsed, false);
+          setHasDetected(true);
+          return () => window.removeEventListener("acs:city_change", handleCustomChange);
+        }
+      }
+      const cookieParts = document.cookie.split("; ");
+      const cookieSource = cookieParts
+        .find((row) => row.startsWith(`${COOKIE_SOURCE_KEY}=`))
+        ?.split("=")[1];
+      const cookieMatch = cookieParts.find((row) => row.startsWith(`${COOKIE_CITY_KEY}=`));
+      if (cookieMatch && cookieSource === "manual") {
+        const cookieSlug = decodeURIComponent(cookieMatch.split("=")[1] || "");
+        const cookieCity = resolveCityConfig(cookieSlug);
+        if (cookieCity) {
+          setCity(cookieCity, false);
+          setHasDetected(true);
+          return () => window.removeEventListener("acs:city_change", handleCustomChange);
+        }
+      }
+    } catch {}
+
+    // 3. No manual lock -> detect live location (Cloudflare edge / IP / granted GPS)
+    detectLocation(false);
+
     return () =>
       window.removeEventListener("acs:city_change", handleCustomChange);
   }, [detectLocation, setCity]);

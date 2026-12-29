@@ -24,8 +24,8 @@ interface FormErrors {
 
 export default function ContactForm() {
   const { currentCity, regionConfig } = useCity();
-  const waDigits = regionConfig.primaryPhone.replace(/\D/g, "");
-  const assistPhone = regionConfig.regionId === "karnataka" ? regionConfig.primaryPhone : "+91 94770 06681";
+  const waDigits = regionConfig.whatsappDigits;
+  const assistPhone = regionConfig.primaryPhone;
   const assistTel = assistPhone.replace(/[^+\d]/g, "");
 
   const [formData, setFormData] = useState<FormData>({
@@ -251,8 +251,8 @@ export default function ContactForm() {
       setToast({
         type: "error",
         message: isTimeout
-          ? "Request timed out. Please check your connection or call +91 94770 06681."
-          : "Network error connecting to ACS server. Please call us directly at +91 94770 06681.",
+          ? `Request timed out. Please check your connection or call ${assistPhone}.`
+          : `Network error connecting to ACS server. Please call us directly at ${assistPhone}.`,
       });
     } finally {
       setIsSubmitting(false);

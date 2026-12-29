@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd } from "@/lib/schema";
 import { SRI_CITY_URGENT_JOBS } from "@/lib/anshJobsSeed";
 import CareersForm from "@/components/careers/CareersForm";
@@ -475,18 +476,10 @@ export default function CareersPage() {
                     </svg>
                     +91 93314 88999 (Sri City &amp; South Hiring)
                   </a>
-                  {siteConfig.phones.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone.replace(/[^+\d]/g, "")}`}
-                      className="flex items-center gap-2.5 text-navy hover:text-sky font-semibold transition-colors"
-                    >
-                      <svg className="w-4 h-4 text-sky shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                      </svg>
-                      {phone}
-                    </a>
-                  ))}
+                  <RegionalPhoneLink
+                    variant="list"
+                    className="flex items-center gap-2.5 text-navy hover:text-sky font-semibold transition-colors"
+                  />
                   <a
                     href={`https://wa.me/919331488999?text=${encodeURIComponent("Hello ACS HR, I want to inquire about urgent job openings at Sri City / ACS.")}`}
                     target="_blank"
@@ -519,7 +512,7 @@ export default function CareersPage() {
                   Army, Navy, Air Force, and Paramilitary veterans receive priority supervisory placement, enhanced allowances, and choice of central government / PSU postings.
                 </p>
                 <div className="text-xs text-sky font-semibold">
-                  Direct Veteran Desk: +91 93399 88999
+                  <RegionalPhoneLink prefix="Direct Veteran Desk: " />
                 </div>
               </div>
             </div>

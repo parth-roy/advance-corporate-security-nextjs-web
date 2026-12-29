@@ -7,6 +7,20 @@
 
 import { ACS_SERVICES } from "./services";
 import { ACS_CITIES } from "./cities";
+import {
+  GLOBAL_WHATSAPP_PHONE,
+  GLOBAL_WHATSAPP_DIGITS,
+  NATIONAL_PRIMARY_PHONE,
+  NATIONAL_PHONES,
+  NATIONAL_PHONE_DISPLAY,
+  WB_PRIMARY_PHONE,
+  WB_PHONES,
+  WB_PHONE_DISPLAY,
+  isStrictlyWestBengal,
+  getContactPolicy,
+  buildWhatsAppUrl,
+  phoneToTelHref,
+} from "./contactPolicy";
 
 export const siteConfig = {
   // --- Brand Identity ---
@@ -86,15 +100,16 @@ export const siteConfig = {
       geo: { lat: 12.9141, lng: 77.6387 },
     },
   ] as const,
-  phone: "+91 93399 88999",
-  karnatakaPhone: "+91 93314 88999",
-  phones: [
-    "+91 93399 88999",
-    "+91 79801 47044",
-    "+91 94770 06681",
-  ],
-  phoneDisplay: "+91 93399 88999 / +91 79801 47044 / +91 94770 06681",
-  karnatakaPhoneDisplay: "+91 93314 88999 / +91 93399 88999 / +91 79801 47044 / +91 94770 06681",
+  phone: WB_PRIMARY_PHONE,
+  nationalPhone: NATIONAL_PRIMARY_PHONE,
+  karnatakaPhone: NATIONAL_PRIMARY_PHONE,
+  whatsapp: GLOBAL_WHATSAPP_PHONE,
+  whatsappDigits: GLOBAL_WHATSAPP_DIGITS,
+  phones: WB_PHONES,
+  nationalPhones: NATIONAL_PHONES,
+  phoneDisplay: WB_PHONE_DISPLAY,
+  nationalPhoneDisplay: NATIONAL_PHONE_DISPLAY,
+  karnatakaPhoneDisplay: NATIONAL_PHONE_DISPLAY,
   email: "admin@advancecorporatesecurity.com",
   adminEmail: "admin@advancecorporatesecurity.com",
 
@@ -145,31 +160,50 @@ export const siteConfig = {
 
 export type SiteConfig = typeof siteConfig;
 
+export {
+  GLOBAL_WHATSAPP_PHONE,
+  GLOBAL_WHATSAPP_DIGITS,
+  NATIONAL_PRIMARY_PHONE,
+  NATIONAL_PHONES,
+  NATIONAL_PHONE_DISPLAY,
+  WB_PRIMARY_PHONE,
+  WB_PHONES,
+  WB_PHONE_DISPLAY,
+  isStrictlyWestBengal,
+  getContactPolicy,
+  buildWhatsAppUrl,
+  phoneToTelHref,
+};
+
 export function isKarnatakaRegion(stateOrCity?: string | null): boolean {
   if (!stateOrCity) return false;
   const s = stateOrCity.toLowerCase().trim();
   return s === "karnataka" || s.includes("karnataka") || s === "bengaluru" || s === "bangalore";
 }
 
+export function isWestBengalRegion(stateOrCity?: string | null): boolean {
+  return isStrictlyWestBengal(stateOrCity);
+}
+
+/**
+ * STRICT CALL NUMBER ROUTING:
+ * - West Bengal ONLY → +91 93399 88999
+ * - Everywhere else (all other states, UTs, Pan-India, unknown) → +91 93314 88999
+ */
 export function getRegionalPhone(stateOrCity?: string | null): string {
-  return isKarnatakaRegion(stateOrCity) ? siteConfig.karnatakaPhone : siteConfig.phone;
+  return getContactPolicy(stateOrCity).primaryPhone;
 }
 
 export function getRegionalPhones(stateOrCity?: string | null): readonly string[] {
-  if (isKarnatakaRegion(stateOrCity)) {
-    return [siteConfig.karnatakaPhone, ...siteConfig.phones];
-  }
-  return siteConfig.phones;
+  return getContactPolicy(stateOrCity).phones;
 }
 
 export function getRegionalPhoneDisplay(stateOrCity?: string | null): string {
-  return isKarnatakaRegion(stateOrCity)
-    ? siteConfig.karnatakaPhoneDisplay
-    : siteConfig.phoneDisplay;
+  return getContactPolicy(stateOrCity).phoneDisplay;
 }
 
 export function getRegionalGbpUrl(stateOrCity?: string | null): string {
-  return isKarnatakaRegion(stateOrCity)
-    ? siteConfig.gbp.karnataka
-    : siteConfig.gbp.westBengal;
+  return isStrictlyWestBengal(stateOrCity)
+    ? siteConfig.gbp.westBengal
+    : siteConfig.gbp.karnataka;
 }

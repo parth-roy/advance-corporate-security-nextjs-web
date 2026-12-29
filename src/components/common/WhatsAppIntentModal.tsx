@@ -11,6 +11,7 @@ import React, { useState, useEffect } from "react";
 import { X, Shield, Building2, Users, PhoneCall, Check } from "lucide-react";
 import { useCity } from "@/context/CityContext";
 import { trackEvent } from "@/lib/analytics";
+import { GLOBAL_WHATSAPP_DIGITS } from "@/lib/contactPolicy";
 
 export interface IntentItem {
   id: "SECURITY" | "FACILITY" | "MANPOWER" | "SUPPORT";
@@ -317,7 +318,7 @@ Kindly attend to this request promptly. Thank you!`;
     const baseText = getWhatsAppMessage();
     const text = savedLeadId ? `[Ref: ${savedLeadId}]\n${baseText}` : baseText;
     // Always notify +91 93314 88999 instantly for WhatsApp Intent Modal inquiries
-    const whatsappDigits = "919331488999";
+    const whatsappDigits = GLOBAL_WHATSAPP_DIGITS;
     const url = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`;
     if (typeof window !== "undefined") {
       window.open(url, "_blank", "noopener,noreferrer");

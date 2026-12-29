@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, GLOBAL_WHATSAPP_DIGITS } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, serializeJsonLd, buildWebPageSchema } from "@/lib/schema";
 import IndustrialSecurityLeadForm from "@/components/forms/IndustrialSecurityLeadForm";
 import ClientMarquee from "@/components/common/ClientMarquee";
@@ -150,26 +151,13 @@ export default function IndustrialSecurityLandingPage() {
 
           {/* Right: Direct Emergency Contact & WhatsApp CTA */}
           <div className="flex items-center gap-2 sm:gap-4">
-            <a
-              href="tel:+919477006681"
-              className="flex items-center gap-1.5 text-xs sm:text-sm font-roboto font-bold text-slate-200 hover:text-white transition-colors"
-            >
-              <Phone size={14} className="text-sky animate-pulse" />
-              <span className="hidden sm:inline text-slate-400 font-normal">24×7 Operations:</span>
-              <span className="text-sky-300 font-mono">+91 94770 06681</span>
-            </a>
-
-            <span className="text-slate-700 hidden sm:inline">|</span>
+            <RegionalPhoneLink
+              prefix="24×7 Operations: "
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-roboto font-bold text-slate-200 hover:text-white transition-colors font-mono"
+            />
 
             <a
-              href="tel:+919339988999"
-              className="hidden lg:flex items-center gap-1 text-xs font-mono font-bold text-slate-300 hover:text-white transition-colors"
-            >
-              <span>+91 93399 88999</span>
-            </a>
-
-            <a
-              href={`https://wa.me/919477006681?text=${whatsappMessage}`}
+              href={`https://wa.me/${GLOBAL_WHATSAPP_DIGITS}?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-all shadow-sm"
@@ -251,16 +239,13 @@ export default function IndustrialSecurityLandingPage() {
 
               {/* Direct Call / Contact Action Bar */}
               <div className="pt-4 flex flex-wrap items-center gap-4">
-                <a
-                  href="tel:+919477006681"
+                <RegionalPhoneLink
+                  prefix="Call Operations Director: "
                   className="px-6 py-3.5 rounded-xl bg-sky hover:bg-sky-dark text-white font-bold text-xs sm:text-sm transition-all shadow-xl flex items-center gap-2 hover:scale-105"
-                >
-                  <Phone size={15} />
-                  <span>Call Operations Director: +91 94770 06681</span>
-                </a>
+                />
 
                 <a
-                  href={`https://wa.me/919477006681?text=${whatsappMessage}`}
+                  href={`https://wa.me/${GLOBAL_WHATSAPP_DIGITS}?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md flex items-center gap-2"
@@ -530,15 +515,12 @@ export default function IndustrialSecurityLandingPage() {
             >
               Request Plant Security Survey
             </a>
-            <a
-              href="tel:+919477006681"
+            <RegionalPhoneLink
+              prefix="Call Hotline: "
               className="px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center gap-2 shadow-lg"
-            >
-              <Phone size={16} />
-              <span>Call Hotline: +91 94770 06681</span>
-            </a>
+            />
             <a
-              href={`https://wa.me/919477006681?text=${whatsappMessage}`}
+              href={`https://wa.me/${GLOBAL_WHATSAPP_DIGITS}?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition-colors flex items-center gap-2"
@@ -555,7 +537,7 @@ export default function IndustrialSecurityLandingPage() {
             </div>
             <div className="flex flex-wrap justify-center gap-6">
               <span>Email: {siteConfig.email}</span>
-              <span>Helpline: +91 93399 88999 / +91 94770 06681</span>
+              <RegionalPhoneLink variant="display" prefix="Helpline: " />
             </div>
           </div>
         </div>
@@ -563,15 +545,12 @@ export default function IndustrialSecurityLandingPage() {
 
       {/* ── STICKY BOTTOM MOBILE CONVERSION BAR ── */}
       <div className="fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 p-2.5 sm:hidden flex items-center gap-2">
-        <a
-          href="tel:+919477006681"
+        <RegionalPhoneLink
+          prefix="Call "
           className="flex-1 py-3 rounded-xl bg-sky text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
-        >
-          <Phone size={14} />
-          <span>Call +91 94770 06681</span>
-        </a>
+        />
         <a
-          href={`https://wa.me/919477006681?text=${whatsappMessage}`}
+          href={`https://wa.me/${GLOBAL_WHATSAPP_DIGITS}?text=${whatsappMessage}`}
           target="_blank"
           rel="noopener noreferrer"
           className="py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"

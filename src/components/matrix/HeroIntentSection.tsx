@@ -31,7 +31,7 @@ export default function HeroIntentSection({
   citySlug,
   districtName,
   stateName = 'West Bengal',
-  primaryPhone = '+91 93399 88999',
+  primaryPhone = '+91 93314 88999',
   industryName,
   industrySlug,
   wageZone,

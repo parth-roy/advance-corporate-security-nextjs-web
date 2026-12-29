@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, buildWebPageSchema, serializeJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -97,7 +98,7 @@ export default function TermsOfServicePage() {
                   <strong className="text-navy">{office.label}:</strong> {office.fullAddress}
                 </p>
               ))}
-              <p>Phone: {siteConfig.phone}</p>
+              <p>Phone: <RegionalPhoneLink className="underline hover:text-navy" /></p>
               <p>Email: <a href={`mailto:${siteConfig.email}`} className="text-sky hover:underline">{siteConfig.email}</a></p>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -367,12 +368,10 @@ export default function TendersPage() {
             <Link href="/procurement" className="btn-secondary text-sm px-6 py-3.5">
               Full Procurement Center →
             </Link>
-            <a
-              href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+            <RegionalPhoneLink
+              prefix="📞 B2G Bid Desk: "
               className="text-white font-medium text-sm hover:text-sky transition-colors flex items-center gap-2"
-            >
-              📞 B2G Bid Desk: {siteConfig.phone}
-            </a>
+            />
           </div>
 
           {/* Quick stats strip */}
@@ -728,12 +727,10 @@ export default function TendersPage() {
               <div className="mt-8 p-4 bg-white border border-slate-200 rounded-xl text-xs text-slate-600 space-y-2">
                 <p className="flex items-center gap-2">
                   <span className="text-gold">📞</span>
-                  <a
-                    href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+                  <RegionalPhoneLink
+                    variant="display"
                     className="hover:text-navy font-medium transition-colors"
-                  >
-                    {siteConfig.phoneDisplay}
-                  </a>
+                  />
                 </p>
                 <p className="flex items-center gap-2">
                   <span className="text-gold">✉️</span>
@@ -966,12 +963,10 @@ export default function TendersPage() {
           </div>
           <p className="text-gray-400 text-xs mt-6 leading-relaxed">
             Direct Helpline:{" "}
-            <a
-              href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+            <RegionalPhoneLink
+              variant="display"
               className="hover:text-white transition-colors"
-            >
-              {siteConfig.phoneDisplay}
-            </a>{" "}
+            />{" "}
             | <strong className="text-gray-200">{siteConfig.offices[0].shortLabel}:</strong> {siteConfig.offices[0].fullAddress}{" "}
             | <strong className="text-gray-200">{siteConfig.offices[1].shortLabel}:</strong> {siteConfig.offices[1].fullAddress}
           </p>

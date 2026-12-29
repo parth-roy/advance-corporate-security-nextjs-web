@@ -18,7 +18,7 @@ import {
   Award,
   Zap,
 } from "lucide-react";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, getRegionalPhone, getRegionalPhoneDisplay } from "@/lib/config";
 import { getAllCorridors, getCorridorBySlug } from "@/lib/corridors";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 
@@ -89,7 +89,7 @@ export default async function CorridorDetailPage({ params }: PageProps) {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      telephone: siteConfig.phone,
+      telephone: getRegionalPhone(corridor.state),
     },
     areaServed: {
       "@type": "AdministrativeArea",
@@ -383,7 +383,7 @@ export default async function CorridorDetailPage({ params }: PageProps) {
                 <div className="space-y-4 mb-6 text-xs">
                   <div className="flex items-center gap-3 text-slate-300">
                     <Phone className="w-4 h-4 text-sky shrink-0" />
-                    <span>{siteConfig.phoneDisplay}</span>
+                    <span>{getRegionalPhoneDisplay(corridor.state)}</span>
                   </div>
                   <div className="flex items-center gap-3 text-slate-300">
                     <Clock className="w-4 h-4 text-amber-300 shrink-0" />

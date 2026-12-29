@@ -5,7 +5,8 @@
 // ACS — Floating Contact Badges (MetroMitra Architecture)
 // Floating Call & WhatsApp badges on right side for desktop,
 // sticky bottom quick-action bar for mobile.
-// Primary Contact: tel:+917980147044
+// Primary Contact: Dynamic (WB only → +91 93399 88999; Everywhere else → +91 93314 88999)
+// WhatsApp Desk: ALWAYS +91 93314 88999 globally
 // ============================================================
 
 import React, { useState, useEffect } from "react";

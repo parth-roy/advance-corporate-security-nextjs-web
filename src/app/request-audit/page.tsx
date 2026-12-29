@@ -8,6 +8,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import AuditRequestForm from "@/components/forms/AuditRequestForm";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
@@ -192,12 +193,8 @@ export default function RequestAuditPage() {
                 </p>
                 <div className="space-y-2 text-xs font-mono">
                   <p className="flex items-center justify-between bg-white/10 px-3 py-2 rounded-lg">
-                    <span className="text-slate-300 font-sans">HQ Desk:</span>
-                    <span className="font-bold text-white">+91 93399 88999</span>
-                  </p>
-                  <p className="flex items-center justify-between bg-white/10 px-3 py-2 rounded-lg">
-                    <span className="text-slate-300 font-sans">Operations:</span>
-                    <span className="font-bold text-white">+91 79801 47044</span>
+                    <span className="text-slate-300 font-sans">Direct Desk:</span>
+                    <RegionalPhoneLink variant="text" className="font-bold text-white" />
                   </p>
                 </div>
               </div>

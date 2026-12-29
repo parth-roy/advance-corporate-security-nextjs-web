@@ -212,7 +212,7 @@ export function EnterpriseQuotationForm() {
 
   const { currentCity, regionConfig } = useCity();
   const primaryPhone = regionConfig.primaryPhone;
-  const waDigits = primaryPhone.replace(/\D/g, "");
+  const waDigits = regionConfig.whatsappDigits;
   const telHref = `tel:${primaryPhone.replace(/[^+\d]/g, "")}`;
   const lastAutoLocationRef = useRef<string>("");
 
@@ -1180,7 +1180,7 @@ export function FreeSiteAuditForm() {
 
   const { currentCity, regionConfig } = useCity();
   const auditPrimaryPhone = regionConfig.primaryPhone;
-  const auditWaDigits = auditPrimaryPhone.replace(/\D/g, "");
+  const auditWaDigits = regionConfig.whatsappDigits;
   const lastAutoCityRef = useRef<string>("");
 
   useEffect(() => {

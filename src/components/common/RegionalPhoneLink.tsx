@@ -2,12 +2,13 @@
 
 import React from "react";
 import { useCity } from "@/context/CityContext";
+import { buildWhatsAppUrl, phoneToTelHref } from "@/lib/contactPolicy";
 
 interface RegionalPhoneLinkProps {
   className?: string;
   prefix?: string;
   suffix?: string;
-  variant?: "inline" | "list" | "card" | "whatsapp";
+  variant?: "inline" | "list" | "card" | "whatsapp" | "display" | "text";
   whatsappText?: string;
 }
 
@@ -20,13 +21,32 @@ export function RegionalPhoneLink({
 }: RegionalPhoneLinkProps) {
   const { regionConfig } = useCity();
   const primaryPhone = regionConfig.primaryPhone;
-  const telHref = `tel:${primaryPhone.replace(/[^+\d]/g, "")}`;
+  const telHref = phoneToTelHref(primaryPhone);
+
+  if (variant === "display") {
+    return (
+      <span suppressHydrationWarning className={className}>
+        {prefix}
+        {regionConfig.phones.join(" / ")}
+        {suffix}
+      </span>
+    );
+  }
+
+  if (variant === "text") {
+    return (
+      <span suppressHydrationWarning className={className}>
+        {prefix}
+        {primaryPhone}
+        {suffix}
+      </span>
+    );
+  }
 
   if (variant === "whatsapp") {
-    const waDigits = primaryPhone.replace(/\D/g, "");
     return (
       <a
-        href={`https://wa.me/${waDigits}?text=${encodeURIComponent(whatsappText)}`}
+        href={buildWhatsAppUrl(whatsappText)}
         target="_blank"
         rel="noopener noreferrer"
         className={className}

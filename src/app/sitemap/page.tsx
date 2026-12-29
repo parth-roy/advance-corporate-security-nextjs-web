@@ -33,6 +33,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { ACS_CITIES } from "@/lib/cities";
 import { ACS_SERVICES } from "@/lib/services";
 import { ACS_INDUSTRIES } from "@/lib/industries";
@@ -1412,13 +1413,10 @@ export default function HtmlSitemapPage() {
                 © {new Date().getFullYear()} {siteConfig.name} ({siteConfig.shortName}). All rights reserved. GSTIN: {siteConfig.gstin}.
               </div>
               <div className="flex items-center gap-4 font-medium">
-                <a
-                  href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, "")}`}
+                <RegionalPhoneLink
+                  prefix="24/7 Operations: "
                   className="text-slate-700 hover:text-sky-700 transition-colors flex items-center gap-1"
-                >
-                  <Phone className="w-3 h-3 text-sky-600" />
-                  <span>24/7 Operations: {siteConfig.phone}</span>
-                </a>
+                />
                 <Link
                   href="/quote"
                   className="px-3 py-1 rounded bg-[#0b1f3f] text-white hover:bg-[#1a3660] transition-colors"

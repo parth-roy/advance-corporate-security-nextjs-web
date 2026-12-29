@@ -229,6 +229,10 @@ async function detectCityFromIp(
     const matched = matchAcsCity([cfCity], cfRegion);
     if (matched) return { city: matched, provider: "cloudflare_headers" };
   }
+  if (cfRegion) {
+    const matchedByRegion = matchAcsCity([], cfRegion);
+    if (matchedByRegion) return { city: matchedByRegion, provider: "cloudflare_region" };
+  }
 
   const isLocalhost =
     !clientIp ||
@@ -459,19 +463,37 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // Default Fallback
-    const defaultCity = ACS_CITIES.find((c) => c.slug === "kolkata") || ACS_CITIES[0];
+    // Neutral non-WB fallback — prevents failed IP lookups from leaking WB call numbers
+    const fallbackCity: ACSCity = {
+      name: "India",
+      slug: "india",
+      state: "India",
+      stateSlug: "india",
+      tier: 3,
+    };
     return NextResponse.json({
       success: true,
-      city: defaultCity,
+      city: fallbackCity,
       provider: "default",
       mode: "fallback",
+      isWestBengal: false,
     });
   } catch (error: unknown) {
     console.error("Geocode API error:", error);
-    const defaultCity = ACS_CITIES.find((c) => c.slug === "kolkata") || ACS_CITIES[0];
+    const fallbackCity: ACSCity = {
+      name: "India",
+      slug: "india",
+      state: "India",
+      stateSlug: "india",
+      tier: 3,
+    };
     return NextResponse.json(
-      { success: false, city: defaultCity, error: error instanceof Error ? error.message : "Unknown error" },
+      {
+        success: false,
+        city: fallbackCity,
+        isWestBengal: false,
+        error: error instanceof Error ? error.message : "Unknown error",
+      },
       { status: 500 }
     );
   }

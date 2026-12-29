@@ -503,16 +503,10 @@ export default async function ServicePage({
                 <div className="mt-4 pt-4 border-t border-white/10 text-center">
                   <span className="text-xs text-gray-400">Call Us 24×7:</span>
                   <div className="mt-1 space-y-1">
-                    {siteConfig.phones.map((p) => (
-                      <a
-                        key={p}
-                        href={`tel:${p.replace(/[^+\d]/g, "")}`}
-                        className="block text-sm font-bold text-sky hover:underline"
-                        aria-label={`Call ${p}`}
-                      >
-                        {p}
-                      </a>
-                    ))}
+                    <RegionalPhoneLink
+                      variant="list"
+                      className="block text-sm font-bold text-sky hover:underline"
+                    />
                   </div>
                 </div>
               </div>

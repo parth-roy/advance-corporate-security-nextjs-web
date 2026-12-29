@@ -459,7 +459,7 @@ export function ItiFunnelActionSuite(rawProps: ItiLeadContextProps) {
   };
 
   const whatsappText = `Hi ACS team, we need ITI ${props.tradeName} manpower in ${props.cityName} (${props.industrialZone}) for 24x7 shifts. Please share compliance details & commercial quote.`;
-  const whatsappUrl = `https://wa.me/${opsPhone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappText)}`;
+  const whatsappUrl = `https://wa.me/${siteConfig.whatsappDigits}?text=${encodeURIComponent(whatsappText)}`;
 
   const logWhatsAppClick = () => {
     try {

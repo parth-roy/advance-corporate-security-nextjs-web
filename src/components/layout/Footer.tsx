@@ -131,14 +131,23 @@ export default function Footer() {
                     {office.fullAddress}
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    {office.phone && (
-                      <a
-                        href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 hover:text-navy transition-colors"
-                      >
-                        Direct Desk: {office.phone}
-                      </a>
-                    )}
+                    {(() => {
+                      const officePhone =
+                        office.id === "west-bengal-hq"
+                          ? regionConfig.isWestBengal
+                            ? office.phone
+                            : siteConfig.nationalPhone
+                          : siteConfig.nationalPhone;
+                      return (
+                        <a
+                          href={`tel:${officePhone.replace(/[^+\d]/g, "")}`}
+                          suppressHydrationWarning
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 hover:text-navy transition-colors"
+                        >
+                          Direct Desk: {officePhone}
+                        </a>
+                      );
+                    })()}
                     <a
                       href={office.gbpUrl}
                       target="_blank"

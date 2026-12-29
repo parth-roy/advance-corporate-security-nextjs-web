@@ -8,10 +8,11 @@ interface JobWhatsAppApplyBarProps {
   phone?: string;
 }
 
-export function buildWorkerWaUrl(roleName: string, cityLabel: string, phone = "+91 93314 88999"): string {
-  const waDigits = phone.replace(/\D/g, "");
+import { GLOBAL_WHATSAPP_PHONE, GLOBAL_WHATSAPP_DIGITS } from "@/lib/contactPolicy";
+
+export function buildWorkerWaUrl(roleName: string, cityLabel: string, _phone: string = GLOBAL_WHATSAPP_PHONE): string {
   const message = `Hi ACS, I am applying for ${roleName} in ${cityLabel}. Name: ___ | Age: ___ | Aadhaar Ready: Yes`;
-  return `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${GLOBAL_WHATSAPP_DIGITS}?text=${encodeURIComponent(message)}`;
 }
 
 export function WorkerWhatsAppButton({

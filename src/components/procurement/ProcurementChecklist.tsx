@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AlertCircle, ShieldCheck, Download, Printer, RotateCcw, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useCity } from "@/context/CityContext";
 
 interface ChecklistItem {
   id: string;
@@ -120,6 +121,7 @@ const CHECKLIST_ITEMS: ChecklistItem[] = [
 ];
 
 export default function ProcurementChecklist() {
+  const { regionConfig } = useCity();
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({
     "psara-form-v": true,
     "epf-ecr-trrn": true,
@@ -213,7 +215,7 @@ export default function ProcurementChecklist() {
       "------------------------------------------------------------------",
       "Statutory Advisory by Advance Corporate Security (ACS)",
       "PSARA Form-V Licensed • ISO 9001:2015 Certified",
-      "Official Hotline: +91 93399 88999 | Email: admin@advancecorporatesecurity.com",
+      `Official Hotline: ${regionConfig.primaryPhone} | WhatsApp: ${regionConfig.whatsappPhone} | Email: admin@advancecorporatesecurity.com`,
       "Web: https://advancecorporatesecurity.com/procurement/agency-comparison",
       "==================================================================",
     ];

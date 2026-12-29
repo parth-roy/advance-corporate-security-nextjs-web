@@ -19,7 +19,7 @@ export default function DeploymentSLASection({
   nearestHQ,
   deploymentSlaHours,
   policeJurisdiction,
-  phone = '+91 93399 88999',
+  phone = '+91 93314 88999',
   email = 'admin@advancecorporatesecurity.com',
 }: DeploymentSLASectionProps) {
   return (

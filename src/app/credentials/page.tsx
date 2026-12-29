@@ -8,6 +8,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import { ShieldCheck, FileCheck2, Award, Building2, CheckCircle2, Download, ExternalLink, Scale, FileText, Lock, Clock, Users, ShieldAlert, ArrowRight } from "lucide-react";
 import { CredentialViewerCard } from "@/components/credentials/CredentialModalViewer";
@@ -496,7 +497,9 @@ export default function CredentialsPage() {
               </div>
               <div className="mt-4 pt-3 border-t border-slate-200/80 text-[11px] font-bold text-navy flex items-center justify-between">
                 <span>Contractual SLA Guarantee:</span>
-                <span className="text-emerald-700 font-mono">24×7 Integrated Command &amp; Response Hub: +91 94770 06681</span>
+                <span className="text-emerald-700 font-mono">
+                  24×7 Integrated Command &amp; Response Hub: <RegionalPhoneLink variant="text" />
+                </span>
               </div>
             </div>
           </div>
@@ -529,7 +532,7 @@ export default function CredentialsPage() {
                     href="/contact"
                     className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition"
                   >
-                    Contact Legal Desk (+91 93399 88999)
+                    Contact Legal Desk (<RegionalPhoneLink variant="text" />)
                   </Link>
                 </div>
               </div>

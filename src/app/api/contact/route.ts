@@ -7,7 +7,7 @@
 // ============================================================
 
 import { NextRequest, NextResponse } from "next/server";
-import { siteConfig } from "@/lib/config";
+import { siteConfig, getContactPolicy } from "@/lib/config";
 import { syncToGoogleSheetsBackground } from "@/lib/sheetsSync";
 
 // In-memory sliding window rate limiter (OWASP API04:2023 mitigation)
@@ -62,7 +62,7 @@ function assignLeadOwner(params: {
       name: "S. K. Mukherjee",
       title: "Senior Institutional Bids & GeM Procurement Officer",
       email: "tenders@advancecorporatesecurity.com",
-      phone: "+91 94770 06681",
+      phone: getContactPolicy(params.city).primaryPhone,
       desk: "Government & PSU Institutional Tender Desk",
     };
   }
@@ -131,7 +131,7 @@ function assignLeadOwner(params: {
       name: "Prashant Deshmukh",
       title: "Regional MIDC & Technical Manpower Lead (Maharashtra)",
       email: "maharashtra.desk@advancecorporatesecurity.com",
-      phone: "+91 94770 06681",
+      phone: "+91 93314 88999",
       desk: "Maharashtra MIDC & Data Center Operations Desk (MMR / Pune)",
     };
   }
@@ -154,7 +154,7 @@ function assignLeadOwner(params: {
       name: "Amitabh Roy",
       title: "Regional Commercial Accounts & Operations Lead (Delhi NCR)",
       email: "delhi.desk@advancecorporatesecurity.com",
-      phone: "+91 98310 12345",
+      phone: "+91 93314 88999",
       desk: "Northern Region Commercial Procurement Desk",
     };
   }
@@ -172,7 +172,7 @@ function assignLeadOwner(params: {
       name: "Ananya Roy",
       title: "Head of Corporate Facility Management & Contracts",
       email: "facility@advancecorporatesecurity.com",
-      phone: "+91 94770 06681",
+      phone: getContactPolicy(params.city).primaryPhone,
       desk: "Corporate Facility & Housekeeping Solutions Desk",
     };
   }
@@ -202,18 +202,28 @@ function assignLeadOwner(params: {
       name: "Subhajit Chatterjee",
       title: "Head of ITI Technical Workforce & PM-SETU Deployments",
       email: "iti.technical@advancecorporatesecurity.com",
-      phone: "+91 94770 06681",
+      phone: getContactPolicy(params.city).primaryPhone,
       desk: "ITI & PM-SETU Technical Staffing Desk (Pan-India)",
     };
   }
 
-  // 7. Default: West Bengal & Eastern Industrial Corridors (Kolkata, Dankuni, Uluberia, Haldia)
+  // 7. Strict fallback: West Bengal HQ Desk ONLY if WB; National Operations Desk (+91 93314 88999) otherwise
+  const policy = getContactPolicy(params.city);
+  if (policy.isWestBengal) {
+    return {
+      name: "Debabrata Sen",
+      title: "Senior Lead – Enterprise Accounts & Regional Procurement",
+      email: "enterprise.east@advancecorporatesecurity.com",
+      phone: policy.primaryPhone,
+      desk: "Eastern Industrial & West Bengal Regional Operations Desk",
+    };
+  }
   return {
-    name: "Debabrata Sen",
-    title: "Senior Lead – Enterprise Accounts & Regional Procurement",
-    email: "enterprise.east@advancecorporatesecurity.com",
-    phone: "+91 94770 06681",
-    desk: "Eastern Industrial & West Bengal Regional Operations Desk",
+    name: "National Operations Desk",
+    title: "Regional Operations & Industrial Staffing Lead",
+    email: "admin@advancecorporatesecurity.com",
+    phone: policy.primaryPhone,
+    desk: "National & South Operations Desk (+91 93314 88999)",
   };
 }
 
@@ -229,7 +239,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          message: "Too many submission attempts. Please wait a minute or call our 24×7 hotline at +91 94770 06681.",
+          message: "Too many submission attempts. Please wait a minute or call our 24×7 hotline at +91 93314 88999.",
         },
         { status: 429 }
       );
@@ -552,7 +562,7 @@ export async function POST(req: NextRequest) {
   } catch (err: unknown) {
     console.error("[API/contact] Internal error:", err);
     return NextResponse.json(
-      { success: false, message: "Unable to send message right now. Please call us directly at +91 93399 88999." },
+      { success: false, message: "Unable to send message right now. Please call us directly at +91 93314 88999." },
       { status: 500 }
     );
   }

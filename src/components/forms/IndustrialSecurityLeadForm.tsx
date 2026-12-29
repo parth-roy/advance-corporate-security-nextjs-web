@@ -44,7 +44,7 @@ const PRIORITY_OPTIONS = [
 
 export default function IndustrialSecurityLeadForm() {
   const { regionConfig } = useCity();
-  const hotlinePhone = regionConfig.regionId === "karnataka" ? regionConfig.primaryPhone : "+91 94770 06681";
+  const hotlinePhone = regionConfig.primaryPhone;
   const hotlineTel = hotlinePhone.replace(/[^+\d]/g, "");
   const [formData, setFormData] = useState<IndustrialLeadState>(INITIAL_STATE);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -160,7 +160,7 @@ Priority Defense Pillars: ${formData.priorities.join(", ")}`,
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Unable to submit your proposal request. Please call our 24×7 hotline at +91 94770 06681."
+          : `Unable to submit your proposal request. Please call our 24×7 hotline at ${hotlinePhone}.`
       );
     } finally {
       setIsSubmitting(false);
@@ -241,11 +241,11 @@ Priority Defense Pillars: ${formData.priorities.join(", ")}`,
 
         <div className="pt-2">
           <a
-            href="tel:+919477006681"
+            href={`tel:${hotlineTel}`}
             className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all"
           >
             <Phone size={16} />
-            <span>Need Urgent 24-Hour Deployment? Call +91 94770 06681</span>
+            <span suppressHydrationWarning>Need Urgent 24-Hour Deployment? Call {hotlinePhone}</span>
           </a>
         </div>
       </div>

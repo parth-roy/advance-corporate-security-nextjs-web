@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { GLOBAL_WHATSAPP_DIGITS } from "@/lib/contactPolicy";
 
 interface RateCardLeadMagnetProps {
   regionLabel: string;
@@ -25,8 +26,6 @@ export default function RateCardLeadMagnet({
   const [submitting, setSubmitting] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState("");
-
-  const waDigits = phone.replace(/\D/g, "");
 
   const triggerDownload = () => {
     const a = document.createElement("a");
@@ -77,7 +76,7 @@ export default function RateCardLeadMagnet({
     }
   };
 
-  const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+  const waUrl = `https://wa.me/${GLOBAL_WHATSAPP_DIGITS}?text=${encodeURIComponent(
     `Hi ACS ${hubName} Team, I just downloaded the 2026 ${regionLabel} Rate Card.\nName: ${name}\nCompany: ${company}\nPhone: ${mobile}\nHeadcount Needed: ${headcount}`
   )}`;
 

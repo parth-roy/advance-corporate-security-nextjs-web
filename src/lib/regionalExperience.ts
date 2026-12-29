@@ -10,6 +10,7 @@ import { KA_WAGES_ZONE_1, KA_CURRENT_PERIOD } from "./ka-wages";
 import { MH_WAGES_ZONE_I, MH_WAGES_ENG_ZONE_I, MH_CURRENT_PERIOD } from "./mh-wages";
 import { NCR_WAGES_DELHI, NCR_CURRENT_PERIOD } from "./ncr-wages";
 import { getItiLocationBySlug, getItiLocationsByState } from "./data/iti-locations";
+import { getContactPolicy } from "./contactPolicy";
 
 export type RegionId =
   | "delhi-ncr"
@@ -51,8 +52,11 @@ export interface RegionalExperienceConfig {
   regionLabel: string;
   commandDeskTitle: string;
   primaryOfficeId: "west-bengal-hq" | "karnataka-bengaluru";
+  isWestBengal: boolean;
   primaryPhone: string;
   phones: string[];
+  whatsappPhone: string;
+  whatsappDigits: string;
   psaraStatusBadge: string;
   psaraNote: string;
   mobilizationSla: string;
@@ -181,7 +185,10 @@ export function resolveRegionId(city: Pick<ACSCity, "slug" | "stateSlug">): Regi
   return "pan-india";
 }
 
-type RegionalExperienceBase = Omit<RegionalExperienceConfig, "primaryPhone" | "phones">;
+type RegionalExperienceBase = Omit<
+  RegionalExperienceConfig,
+  "isWestBengal" | "primaryPhone" | "phones" | "whatsappPhone" | "whatsappDigits"
+>;
 
 function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
   const regionId = resolveRegionId(city);
@@ -802,13 +809,17 @@ function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
 
 export function getRegionalExperience(city: ACSCity): RegionalExperienceConfig {
   const base = getRegionalExperienceBase(city);
-  const isKA = base.regionId === "karnataka";
+  // STRICT RULE:
+  //   - Call numbers: West Bengal ONLY gets WB numbers; EVERYWHERE else gets +91 93314 88999
+  //   - WhatsApp: ALWAYS +91 93314 88999 globally
+  const policy = getContactPolicy(city.stateSlug || city.state, city.slug || city.name);
   return {
     ...base,
-    primaryPhone: isKA ? "+91 93314 88999" : "+91 93399 88999",
-    phones: isKA
-      ? ["+91 93314 88999", "+91 93399 88999", "+91 79801 47044", "+91 94770 06681"]
-      : ["+91 93399 88999", "+91 79801 47044", "+91 94770 06681"],
+    isWestBengal: policy.isWestBengal,
+    primaryPhone: policy.primaryPhone,
+    phones: [...policy.phones],
+    whatsappPhone: policy.whatsappPhone,
+    whatsappDigits: policy.whatsappDigits,
   };
 }
 

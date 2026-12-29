@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/config";
+import { RegionalPhoneLink } from "@/components/common/RegionalPhoneLink";
 import { buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
 import { ShieldCheck, Sparkles, Wrench, Bug, Trees, Building2, CheckCircle2, ArrowRight, Layers, FileCheck, PhoneCall, Award } from "lucide-react";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
@@ -166,12 +167,10 @@ export default function IntegratedFacilityManagementPage() {
               >
                 <span>Book Facility Assessment &amp; Survey →</span>
               </Link>
-              <a
-                href={`tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`}
+              <RegionalPhoneLink
+                prefix="📞 Direct IFM Desk: "
                 className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition backdrop-blur-xs border border-white/20"
-              >
-                📞 Direct IFM Desk: {siteConfig.phone}
-              </a>
+              />
             </div>
 
             <div className="flex flex-wrap gap-4 text-xs font-bold text-slate-300">
