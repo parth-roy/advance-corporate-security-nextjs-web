@@ -182,7 +182,7 @@ export default function HeroSection() {
                 title="Switch active operational city"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>{currentCity.name}, {currentCity.state} • {regionConfig.mobilizationSla} SLA</span>
+                <span>{currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`} • {regionConfig.mobilizationSla} SLA</span>
               </button>
             </div>
 

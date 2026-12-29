@@ -228,7 +228,7 @@ export const ACS_INSIGHTS: InsightArticle[] = [
           ],
           keyTakeaways: [
             "Verify individual UAN-seeded ECR lines — not only summary TRRN payment screenshots — for every guard, cleaner, loader, and factory helper.",
-            "Demand active state-by-state PSARA certificates (West Bengal, Delhi NCR, Maharashtra, Odisha, Jharkhand) before gate mobilization.",
+            "Demand active state-by-state PSARA certificates (West Bengal, Jharkhand, or relevant state partner) before gate mobilization.",
             "Benchmark vendor quotes against current WB Zone A/B & Central Labour Commissioner minimum wage ceilings; predatory sub-statutory pricing is the #1 audit red flag.",
           ],
         },

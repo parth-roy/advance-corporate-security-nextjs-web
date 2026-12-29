@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { CLIENTS_ROW_1, CLIENTS_ROW_2, ACSClient } from "@/lib/clients";
+import { useCity } from "@/context/CityContext";
 
 interface ClientMarqueeProps {
   showHeading?: boolean;
@@ -54,6 +55,9 @@ export default function ClientMarquee({
   showTrustBadges = true,
   pyClass,
 }: ClientMarqueeProps) {
+  const { currentCity } = useCity();
+  const stateSlug = (currentCity?.stateSlug || "").toLowerCase();
+  const showPsaraBadge = stateSlug === "west-bengal" || stateSlug === "jharkhand";
   // Seamless loop with doubled array (moves -50%)
   const row1Items = [...CLIENTS_ROW_1, ...CLIENTS_ROW_1];
   const row2Items = [...CLIENTS_ROW_2, ...CLIENTS_ROW_2];
@@ -126,8 +130,9 @@ export default function ClientMarquee({
           {/* Trust Badges Strip */}
           {showTrustBadges && (
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-6 text-xs text-gray-600 font-medium">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-gray-200 shadow-2xs">
-                <span className="text-gold font-bold">✓</span> PSARA Licensed (Multi-State)
+              <span suppressHydrationWarning className="inline-flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-gray-200 shadow-2xs">
+                <span className="text-gold font-bold">✓</span>{" "}
+                {showPsaraBadge ? "PSARA Licensed (WB & Jharkhand)" : "GeM & PSU Empanelled"}
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-gray-200 shadow-2xs">
                 <span className="text-sky font-bold">✓</span> ISO 9001:2015 Certified

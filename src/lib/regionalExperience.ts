@@ -204,9 +204,9 @@ function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
         regionLabel: "Delhi NCR & Northern Industrial Belt",
         commandDeskTitle: "Delhi NCR Command & Operations Desk",
         primaryOfficeId: "west-bengal-hq",
-        psaraStatusBadge: "Direct PSARA Form-V (Delhi NCR)",
+        psaraStatusBadge: "Direct Manpower & Soft IFM (Delhi NCR)",
         psaraNote:
-          "Direct Delhi Police Controlling Authority PSARA Form-V license with full EPF, ESIC, CLRA & NCR Minimum Wage compliance across Delhi, Gurugram, Manesar, Noida & Faridabad.",
+          "Direct ACS employer-of-record EPF, ESIC, OSH/CLRA & NCR Minimum Wage compliance across Delhi, Gurugram, Manesar, Noida & Faridabad. Guarding services outside WB/Jharkhand operate strictly via compliant partner frameworks.",
         mobilizationSla: "24–48 Hours",
         trustStripLabel: "Delhi NCR • Okhla, Manesar, Noida & PSU Track",
         heroLocationSummary: `Direct PSARA Form-V licensed security in ${cityName} & ${stateName}, plus mechanized Soft IFM and CLRA-compliant industrial manpower across Okhla, IMT Manesar, Gurugram, Noida SEZ & Faridabad.`,
@@ -219,7 +219,7 @@ function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
         competitiveBeltHeadline: "Deep NCR, Auto-Belt & Industrial Estate Command",
         competitiveBeltDetail: `Dedicated field supervision across ${cityName}, Okhla Ph I–III, Bawana, IMT Manesar, Udyog Vihar, Noida Phase-II, Greater Noida & Faridabad delivering < 4-hour on-site escalation.`,
         corridorHeading: `${cityName}, Okhla, Manesar & Noida Command Corridors`,
-        corridorDescription: `Backed by active standby teams in Delhi NCR and direct Delhi Police PSARA Form-V licensing, ACS mobilizes verified security, Soft IFM housekeeping, and warehouse/factory manpower across ${cityName} and NCR within 24–48 hours.`,
+        corridorDescription: `Backed by active standby teams in Delhi NCR and full statutory payroll compliance, ACS mobilizes verified Soft IFM housekeeping, MEP technicians, and warehouse/factory manpower across ${cityName} and NCR within 24–48 hours.`,
         svgCenterHub: "DELHI NCR",
         svgCenterSub: "PSARA COMMAND",
         svgSpokes: [
@@ -277,7 +277,7 @@ function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
           "Active standby guard pools and field supervision across Delhi NCR (Okhla, Bawana, Gurugram, IMT Manesar, Noida & Faridabad) for 24–48 hr deployment.",
         footerBarHeading: "Delhi NCR & Northern Industrial Corridors & Manufacturing Hubs",
         footerBarSubtext:
-          "Direct PSARA guarding, warehouse loading & technical MEP mobilization across Delhi, Gurugram, Noida & Faridabad",
+          "Warehouse loading, factory staffing, Soft IFM & technical MEP mobilization across Delhi, Gurugram, Noida & Faridabad",
         footerStateBadge: { label: "Delhi NCR Hubs", href: "/location/state/delhi" },
         footerLinks: [
           { label: "Delhi Industrial Core", href: "/location/delhi", variant: "corridor" },
@@ -308,14 +308,14 @@ function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
         primaryOfficeId: "karnataka-bengaluru",
         psaraStatusBadge: "HSR Layout Bengaluru Regional Office",
         psaraNote: `Coordinated directly from our Karnataka Regional Office in HSR Layout (Bengaluru — 560102), adhering to Notification No. KAE 411 LWA 2023, KLWF (₹50/₹100), EPF (13%) & ESIC/Workmen's Comp.`,
-        mobilizationSla: "12–24 Hours",
+        mobilizationSla: "24–48 Hours",
         trustStripLabel: "Bengaluru Regional HQ • 31 KA Districts & 80+ KIADB Parks",
-        heroLocationSummary: `Managed directly from our HSR Layout, Bengaluru Regional Office — deploying verified security, mechanized IT/industrial IFM & 5–500+ KIADB factory/warehouse workers across ${cityName} & all 31 Karnataka districts.`,
+        heroLocationSummary: `Managed directly from our HSR Layout, Bengaluru Regional Office — deploying verified Blue-Collar Manpower, mechanized IT/industrial Soft IFM & 5–500+ KIADB factory/warehouse workers across ${cityName} & all 31 Karnataka districts.`,
         wageShield: {
-          code: "KA KAE 411 LWA 2023 (2026–27)",
+          code: "KA KAE 411 LWA 2023 (22 May 2026)",
           title: "Karnataka Unified Statutory Wage Parity",
-          detail: `Transparent Zone 1 Bengaluru (₹${KA_WAGES_ZONE_1.unskilled.monthly.toLocaleString("en-IN")}+ Unskilled / ₹${KA_WAGES_ZONE_1.skilled.monthly.toLocaleString("en-IN")}+ Skilled incl. VDA) & Zone 2/3 billing eliminating attrition & union disruptions.`,
-          href: "/procurement/security-minimum-wages-karnataka",
+          detail: `Transparent Zone 1 Greater Bengaluru (₹${KA_WAGES_ZONE_1.unskilled.monthly.toLocaleString("en-IN")}+ Unskilled / ₹${KA_WAGES_ZONE_1.skilled.monthly.toLocaleString("en-IN")}+ Skilled incl. VDA) & Zone 2/3 billing under the 22 May 2026 notification (under High Court challenge; no stay reported as of 8 December 2026).`,
+          href: "/procurement/minimum-wages-karnataka",
         },
         competitiveBeltHeadline: "Deep Bengaluru, KIADB & 31-District Field Command",
         competitiveBeltDetail: `Direct HSR Layout Bengaluru Regional Office supervision across ${cityName}, Peenya, Hoskote, Bommasandra, Jigani, Bidadi, Narasapura & Mysuru delivering < 4-hour on-site escalation.`,
@@ -754,7 +754,7 @@ function getRegionalExperienceBase(city: ACSCity): RegionalExperienceBase {
           },
           {
             name: "Delhi NCR – Manesar – Noida Hub",
-            hub: "Direct PSARA Form-V Operations",
+            hub: "Northern Industrial Operations",
             sla: "24–48 Hours",
             scope: "Auto & Electronics Plants, Corporate Offices, 3PL Hubs & Armed Security",
             href: "/location/delhi",
@@ -821,6 +821,14 @@ export function getRegionalExperience(city: ACSCity): RegionalExperienceConfig {
     whatsappPhone: policy.whatsappPhone,
     whatsappDigits: policy.whatsappDigits,
   };
+}
+
+/** Format city + state cleanly — prevents "India, India" when neutral default is active */
+export function formatCityState(city?: Pick<ACSCity, "name" | "state"> | null): string {
+  const name = (city?.name || "India").trim();
+  const state = (city?.state || "").trim();
+  if (!state || name.toLowerCase() === state.toLowerCase()) return name;
+  return `${name}, ${state}`;
 }
 
 /** Build a valid service×city URL when city is active, falling back safely */

@@ -233,7 +233,7 @@ export default function BengaluruMoneyPageView({
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/procurement/security-minimum-wages-karnataka"
+              href="/procurement/minimum-wages-karnataka"
               className="text-xs sm:text-sm font-bold text-sky-700 hover:text-navy underline"
             >
               View Karnataka Minimum Wages &amp; Compliance Calculator →

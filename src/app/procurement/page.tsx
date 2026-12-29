@@ -385,7 +385,7 @@ export default function ProcurementCenterPage() {
                   <td className="p-4 font-bold text-navy">PSARA License (Form V)</td>
                   <td className="p-4">Private Security Agencies (Regulation) Act 2005 / Home Dept.</td>
                   <td className="p-4 text-xs">Mandatory statutory permit. Operating without PSARA is a non-bailable offense.</td>
-                  <td className="p-4 text-emerald-700 font-bold">✓ Direct Form-V (WB, Delhi, JH) &amp; Partner Network</td>
+                  <td className="p-4 text-emerald-700 font-bold">✓ Direct Form-V (WB &amp; Jharkhand)</td>
                 </tr>
                 <tr className="hover:bg-slate-50/80">
                   <td className="p-4 font-bold text-navy">EPF Registration &amp; ECR</td>
@@ -917,7 +917,7 @@ export default function ProcurementCenterPage() {
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-500">Zone 1, 2 &amp; 3 Calculator</span>
                 <Link
-                  href="/procurement/security-minimum-wages-karnataka"
+                  href="/procurement/minimum-wages-karnataka"
                   className="inline-flex items-center gap-1 text-xs font-bold text-indigo-800 hover:text-indigo-950 group"
                 >
                   <span>View Rates</span>

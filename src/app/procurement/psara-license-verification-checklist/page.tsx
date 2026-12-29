@@ -237,7 +237,7 @@ export default function PsaraVerificationChecklistPage() {
                 Inspect ACS&apos;s Verified Statutory Credentials
               </h3>
               <p className="text-sky-200 text-xs sm:text-sm leading-relaxed mb-6">
-                Advance Corporate Security maintains an active, public statutory document repository. Procurement committees can verify our State PSARA licenses (West Bengal, Delhi NCR, Jharkhand), ISO 9001:2015 certificates, EPFO establishment codes, and GeM seller empanelment.
+                Advance Corporate Security maintains an active, public statutory document repository. Procurement committees can verify our State PSARA licenses (West Bengal &amp; Jharkhand), ISO 9001:2015 certificates, EPFO establishment codes, and GeM seller empanelment.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link

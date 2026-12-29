@@ -55,15 +55,6 @@ const CREDENTIAL_GROUPS = [
         description: "Authorised to recruit, train, and deploy armed and unarmed security guards across all commercial, industrial, and institutional premises in West Bengal.",
       },
       {
-        id: "psara-delhi",
-        title: "PSARA Form-V License (Delhi NCR)",
-        issuer: "Controlling Authority, Delhi Police Licensing Unit",
-        reference: "Valid under PSARA Act 2005",
-        status: "Active & Certified",
-        scope: "National Capital Territory of Delhi",
-        description: "Authorised for executive guarding, corporate IT park security, and surveillance operations across the NCR corridor.",
-      },
-      {
         id: "psara-jharkhand",
         title: "PSARA Form-V License (Jharkhand)",
         issuer: "Controlling Authority, Home Department, Govt. of Jharkhand",
@@ -188,7 +179,7 @@ const credentialsFaqs = [
   {
     question: "How can enterprise procurement committees verify ACS's PSARA license?",
     answer:
-      "Enterprise clients can verify our license on the official Government of India PSARA portal (psara.gov.in) under the Controlling Authority for West Bengal, Delhi, or Jharkhand. Hard copies of Form-V licenses are provided in our Enterprise Vendor Onboarding Pack.",
+      "Enterprise clients can verify our license on the official Government of India PSARA portal (psara.gov.in) under the Controlling Authority for West Bengal or Jharkhand. Hard copies of Form-V licenses are provided in our Enterprise Vendor Onboarding Pack.",
   },
   {
     question: "Does ACS maintain a clean track record with EPFO and ESIC?",

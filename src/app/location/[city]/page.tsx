@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const cityData = getCityBySlug(citySlug);
   if (!cityData) return {};
   const { name: cityName, state: stateName } = cityData;
-  const isDirectPsaraState = ["West Bengal", "Delhi", "Jharkhand"].includes(stateName);
+  const isDirectPsaraState = ["West Bengal", "Jharkhand"].includes(stateName);
   const isKarnataka = cityData.stateSlug === "karnataka";
   const localPhone = getRegionalPhone(cityData.stateSlug);
   const title = isDirectPsaraState
@@ -88,7 +88,7 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
   const cityData = getCityBySlug(citySlug);
   if (!cityData) notFound();
   const { name: cityName, state: stateName, stateSlug, tier = 2 } = cityData;
-  const isDirectPsaraState = ["West Bengal", "Delhi", "Jharkhand"].includes(stateName);
+  const isDirectPsaraState = ["West Bengal", "Jharkhand"].includes(stateName);
   const localPhone = getRegionalPhone(stateSlug);
 
   const faqs = generateCityHubFaqs(cityName, stateName);

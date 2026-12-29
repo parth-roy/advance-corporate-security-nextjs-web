@@ -687,7 +687,7 @@ export default async function ServiceCityPage({
                   ✅ All ACS personnel deployed in <strong>{cityName} ({kaProfile?.district || "Karnataka"})</strong> adhere to the <strong>Karnataka Consolidated Minimum Wages Notification No. KAE 411 LWA 2023</strong> ({KA_CURRENT_PERIOD}): Zone {kaWageZone} Unskilled <strong>₹{getKAMonthlyWage(kaWageZone, "unskilled").toLocaleString("en-IN")}/mo</strong>, Semi-Skilled <strong>₹{getKAMonthlyWage(kaWageZone, "semiSkilled").toLocaleString("en-IN")}/mo</strong>, Skilled <strong>₹{getKAMonthlyWage(kaWageZone, "skilled").toLocaleString("en-IN")}/mo</strong>, plus 13% EPF, 3.25% ESIC (or Workmen Comp 2% for wages &gt; ₹21,000), 8.33% Bonus, 4.81% Gratuity &amp; KLWF (₹50/₹100).
                 </p>
                 <p className="text-slate-600">
-                  🛡️ <strong>Single-Window &amp; Peenya Union Mitigation:</strong> ACS deploys pre-verified, non-unionized industrial labor gangs with biometric gate access integrated into KIADB and electronic manufacturing clusters.
+                  🛡️ <strong>Single-Window &amp; Peenya Industrial Staffing:</strong> ACS deploys pre-verified industrial labor gangs with biometric gate access integrated into KIADB and electronic manufacturing clusters.
                 </p>
                 {kaProfile && (
                   <p className="text-slate-500">

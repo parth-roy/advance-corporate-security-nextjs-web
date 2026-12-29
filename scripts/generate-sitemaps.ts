@@ -56,8 +56,7 @@ function generateUrlXml(
   const items = entries
     .map(
       (e) => `  <url>
-    <loc>${e.loc}</loc>
-    <lastmod>${e.lastmod || TODAY}</lastmod>
+    <loc>${e.loc}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ""}
     <changefreq>${e.changefreq || "monthly"}</changefreq>
     <priority>${e.priority || "0.8"}</priority>
   </url>`
@@ -70,19 +69,26 @@ ${items}
 </urlset>`;
 }
 
-function generateIndexXml(sitemaps: string[]) {
-  const items = sitemaps
-    .map(
-      (s) => `  <sitemap>
+async function generateIndexXml(sitemaps: string[]) {
+  const items = await Promise.all(
+    sitemaps.map(async (s) => {
+      let lastmod = TODAY;
+      try {
+        const stat = await fs.stat(path.join(PUBLIC_DIR, s));
+        lastmod = stat.mtime.toISOString().split("T")[0];
+      } catch {
+        // Dynamic sitemap route (e.g. sitemap-talent.xml) served at runtime
+      }
+      return `  <sitemap>
     <loc>${BASE_URL}/${s}</loc>
-    <lastmod>${TODAY}</lastmod>
-  </sitemap>`
-    )
-    .join("\n");
+    <lastmod>${lastmod}</lastmod>
+  </sitemap>`;
+    })
+  );
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${items}
+${items.join("\n")}
 </sitemapindex>`;
 }
 
@@ -119,7 +125,7 @@ async function main() {
     { loc: `${BASE_URL}/procurement/how-to-read-a-manpower-cost-sheet`, priority: "0.90", changefreq: "monthly" },
     { loc: `${BASE_URL}/procurement/security-minimum-wages-west-bengal`, priority: "0.90", changefreq: "monthly" },
     { loc: `${BASE_URL}/procurement/security-minimum-wages-maharashtra`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/security-minimum-wages-karnataka`, priority: "0.90", changefreq: "monthly" },
+    { loc: `${BASE_URL}/procurement/minimum-wages-karnataka`, priority: "0.90", changefreq: "monthly" },
     { loc: `${BASE_URL}/procurement/workforce-capacity-and-payroll-model`, priority: "0.90", changefreq: "monthly" },
     { loc: `${BASE_URL}/sitemap`, priority: "0.95", changefreq: "weekly" },
     { loc: `${BASE_URL}/lp/industrial-security`, priority: "0.85", changefreq: "monthly" },
@@ -376,7 +382,17 @@ async function main() {
     `✅ sitemap-maharashtra.xml generated (${mhUrls.length} URLs across ${mhCities.length} MH hubs / ${indexableMhCities.length} quality-gated service hubs)`
   );
 
-  // 11c. Karnataka Priority State Sitemap (Money Pages + City Hubs + non-combo Service×City URLs)
+  // 6 guard/security services blocked in Karnataka (PSARA held in WB & Jharkhand only)
+  const KA_BLOCKED_GUARD_SLUGS = new Set([
+    "security-guard",
+    "armed-guard",
+    "night-patrol",
+    "executive-protection",
+    "event-security",
+    "industrial-security",
+  ]);
+
+  // 11c. Karnataka Priority State Sitemap (Money Pages + City Hubs + non-combo, non-guard Service×City URLs)
   const kaUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
   for (const moneySlug of BENGALURU_MONEY_PAGE_SLUGS) {
     kaUrls.push({
@@ -394,6 +410,7 @@ async function main() {
   }
   for (const s of ACS_SERVICES) {
     if (BLUE_COLLAR_COMBO_SLUGS.has(s.slug)) continue;
+    if (KA_BLOCKED_GUARD_SLUGS.has(s.slug)) continue;
     for (const city of indexableKaCities) {
       kaUrls.push({
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
@@ -430,6 +447,7 @@ async function main() {
 
   const kaMatrixUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
   for (const s of coreMatrixServices) {
+    if (KA_BLOCKED_GUARD_SLUGS.has(s.slug)) continue;
     for (const city of coreIndustrialKaCities) {
       for (const ind of coreB2BIndustries) {
         kaMatrixUrls.push({
@@ -651,6 +669,7 @@ async function main() {
     { loc: `${BASE_URL}/bengaluru/hsr-layout-orr-bellandur`, priority: "0.90", changefreq: "weekly" },
     { loc: `${BASE_URL}/bengaluru/electronic-city-bommanahalli`, priority: "0.90", changefreq: "weekly" },
     { loc: `${BASE_URL}/bengaluru/devanahalli-kiadb-aerospace`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/bengaluru/bidadi-harohalli`, priority: "0.90", changefreq: "weekly" },
     { loc: `${BASE_URL}/chennai-sri-city-industrial-manpower`, priority: "0.95", changefreq: "weekly" },
     { loc: `${BASE_URL}/sri-city/female-packing-factory-manpower-supplier`, priority: "0.90", changefreq: "weekly" },
     { loc: `${BASE_URL}/chennai/manufacturing-ev-auto-manpower-oragadam-sriperumbudur`, priority: "0.90", changefreq: "weekly" },
@@ -678,6 +697,7 @@ async function main() {
   const sitemapFiles = [
     "sitemap-south-india.xml",
     "sitemap-jobs.xml",
+    "sitemap-talent.xml",
     "sitemap-iti-pillars.xml",
     "sitemap-iti-wb.xml",
     "sitemap-iti-ka.xml",
@@ -707,7 +727,7 @@ async function main() {
     "sitemap-states.xml",
     "sitemap-core.xml",
   ];
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap.xml"), generateIndexXml(sitemapFiles), "utf8");
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap.xml"), await generateIndexXml(sitemapFiles), "utf8");
   console.log(`✅ sitemap.xml (master index) generated referencing ${sitemapFiles.length} child sitemaps`);
 
   const totalUnique =

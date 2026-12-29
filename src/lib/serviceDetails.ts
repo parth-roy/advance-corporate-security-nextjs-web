@@ -103,7 +103,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
       { tier: 'Administrative', metric: 'Monthly Incident & Patrol Analytics Report', target: 'By 3rd of Month', escalation: 'Operations Director review prior to client billing' }
     ],
     complianceShield: [
-      { regulation: 'PSARA Act 2005', standard: 'State Controlling Authority Form-V License', coverage: '100% Licensed across West Bengal, Delhi NCR & partner states' },
+      { regulation: 'PSARA Act 2005', standard: 'State Controlling Authority Form-V License', coverage: 'Direct Form-V in West Bengal & Jharkhand; partner frameworks elsewhere' },
       { regulation: 'EPF & MP Act 1952', standard: '13.00% Statutory Employer Remittance', coverage: 'Zero Section 7A default liability; monthly verifiable TRRN receipts provided' },
       { regulation: 'ESI Act 1948', standard: '3.25% Gross Contribution', coverage: 'Pehchan biometric insurance cards active from Day 1 of deployment' },
       { regulation: 'Payment of Wages Act', standard: 'Direct Bank NEFT by 7th of Every Month', coverage: 'Zero cash salary leakage; 100% bank transfer proof supplied with invoices' }

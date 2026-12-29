@@ -26,7 +26,7 @@ export default function DynamicHomeFaqs() {
           </h2>
           <div className="divider-sky mx-auto" />
           <p suppressHydrationWarning className="text-gray-600 mt-2 text-sm sm:text-base">
-            Everything you need to know about PSARA licensing, ISO certification, statutory compliance, and deployments in {currentCity.name}, {currentCity.state}.
+            Everything you need to know about statutory compliance, ISO certification, manpower &amp; facility deployments in {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}.
           </p>
         </div>
 

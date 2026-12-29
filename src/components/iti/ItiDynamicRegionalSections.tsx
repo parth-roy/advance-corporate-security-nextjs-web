@@ -48,7 +48,7 @@ export function ItiActiveHubHeroStrip({
             className="inline-flex items-center gap-1.5 font-bold text-gold"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Live Region: {currentCity.name}, {currentCity.state}
+            Live Region: {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}
           </span>
           <button
             type="button"
@@ -123,7 +123,7 @@ export function ItiDynamicTradeHubDirectory({
               2026–27 State Skilled Wage Benchmarks for {tradeName}
             </h2>
             <p suppressHydrationWarning className="text-slate-600 text-sm sm:text-base mt-1">
-              Prioritized for <strong className="text-navy">{currentCity.name}, {currentCity.state}</strong> — indicative Base + VDA prior to EPF (13%), ESIC (3.25% / WC 2%), Bonus (8.33%) &amp; Gratuity (4.81%).
+              Prioritized for <strong className="text-navy">{currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}</strong> — indicative Base + VDA prior to EPF (13%), ESIC (3.25% / WC 2%), Bonus (8.33%) &amp; Gratuity (4.81%).
             </p>
           </div>
           <button
@@ -282,7 +282,7 @@ export function ItiPillarRegionalShowcase() {
             State ITI Manpower Hubs — Starting With <span className="text-sky">{currentCity.state}</span>
           </h2>
           <p suppressHydrationWarning className="text-slate-600 text-sm sm:text-base mt-1">
-            Live desk for <strong className="text-navy">{currentCity.name}, {currentCity.state}</strong>: {regionConfig.commandDeskTitle} (SLA: {regionConfig.mobilizationSla}).
+            Live desk for <strong className="text-navy">{currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}</strong>: {regionConfig.commandDeskTitle} (SLA: {regionConfig.mobilizationSla}).
           </p>
         </div>
 
@@ -412,7 +412,7 @@ export function ItiDynamicWageIndexSpotlight() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-gold font-bold text-xs uppercase tracking-wider">
           <ShieldCheck className="w-4 h-4" />
-          Live Statutory Snapshot for {currentCity.name}, {currentCity.state}
+          Live Statutory Snapshot for {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}
         </div>
         <button
           type="button"

@@ -14,9 +14,10 @@ import SouthIndiaQuoteForm from "./SouthIndiaQuoteForm";
 
 interface SouthIndiaPageViewProps {
   page: SouthIndiaPageData;
+  skipDefaultGraph?: boolean;
 }
 
-export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
+export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: SouthIndiaPageViewProps) {
   const pageUrl = `${siteConfig.url}${page.path}`;
   const breadcrumbs = [
     { name: "Home", url: siteConfig.url },
@@ -69,7 +70,7 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
   const operationalMetrics = [
     {
       label: "Mobilization SLA",
-      value: isBengaluru ? "12–24 Hours" : "24–48 Hours",
+      value: "24–48 Hours",
     },
     {
       label: "Statutory Shield",
@@ -86,17 +87,19 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
   ];
 
   const trustBullets = [
-    `100% CLRA, EPF (13%), ESIC (3.25% / WC) & ${page.rateCard.regionLabel} Minimum Wage compliance with monthly ECR proof`,
+    `100% OSH Code, EPF (13%), ESIC (3.25% / WC) & ${page.rateCard.regionLabel} Minimum Wage compliance with monthly ECR proof`,
     `Local field supervisors & standby reliever bench covering ${primaryCorridor}`,
     "Direct employer-of-record payroll — zero agency fee or deposit charged to workers",
   ];
 
   return (
     <div className="pb-16">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbSchema(breadcrumbs)) }}
-      />
+      {!skipDefaultGraph && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildBreadcrumbSchema(breadcrumbs)) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -109,16 +112,18 @@ export default function SouthIndiaPageView({ page }: SouthIndiaPageViewProps) {
           ),
         }}
       />
-      {localBusinessSchema && (
+      {!skipDefaultGraph && localBusinessSchema && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(localBusinessSchema) }}
         />
       )}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceSchema) }}
-      />
+      {!skipDefaultGraph && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceSchema) }}
+        />
+      )}
       {faqSchema && (
         <script
           type="application/ld+json"

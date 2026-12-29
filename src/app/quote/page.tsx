@@ -42,7 +42,7 @@ const trustSignals = [
       </svg>
     ),
     label: "PSARA Licensed",
-    sublabel: "West Bengal, Delhi & Jharkhand",
+    sublabel: "West Bengal & Jharkhand",
   },
   {
     icon: (

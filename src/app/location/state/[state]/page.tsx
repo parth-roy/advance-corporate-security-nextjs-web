@@ -183,7 +183,7 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
                 <Link href="/services/contract-staffing-compliance-karnataka" className="btn-secondary">
                   🛡️ CLRA &amp; PF/ESIC Compliance
                 </Link>
-                <Link href="/procurement/security-minimum-wages-karnataka" className="btn-secondary">
+                <Link href="/procurement/minimum-wages-karnataka" className="btn-secondary">
                   📊 Karnataka Minimum Wages 2026–27
                 </Link>
                 <Link href="/locations/karnataka/iti-manpower" className="btn-secondary">
@@ -627,7 +627,7 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
                     </p>
                   </div>
                   <Link
-                    href="/procurement/security-minimum-wages-karnataka"
+                    href="/procurement/minimum-wages-karnataka"
                     className="btn-primary text-xs shrink-0 whitespace-nowrap"
                   >
                     View Karnataka Wage Rate Card →

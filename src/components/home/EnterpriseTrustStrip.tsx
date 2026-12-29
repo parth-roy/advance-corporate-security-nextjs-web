@@ -61,7 +61,7 @@ export default function EnterpriseTrustStrip() {
               </span>
             </div>
             <p suppressHydrationWarning className="text-xs sm:text-[13px] font-bold text-[#0d2458] leading-snug">
-              Serving {currentCity.name}, {currentCity.state} Enterprises, PSUs &amp; Industrial Parks
+              Serving {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`} Enterprises, PSUs &amp; Industrial Parks
             </p>
           </div>
 

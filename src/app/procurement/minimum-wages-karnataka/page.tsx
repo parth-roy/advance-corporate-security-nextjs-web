@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description:
     "Official Karnataka Consolidated Notification No. KAE 411 LWA 2023 minimum wage guidelines for security, aerospace, IT parks, and KIADB industrial workforce. Calculate EPF, ESIC, and KLWF statutory burdens. Direct Karnataka Procurement Helpline: +91 93314 88999.",
   alternates: {
-    canonical: `${siteConfig.url}/procurement/security-minimum-wages-karnataka`,
+    canonical: `${siteConfig.url}/procurement/minimum-wages-karnataka`,
   },
 };
 
@@ -158,7 +158,7 @@ export default function KarnatakaMinimumWagePage() {
               Deploying industrial labor in Karnataka hubs like <strong>Peenya Industrial Area</strong>, <strong>Bidadi</strong>, <strong>Narasapura</strong>, and <strong>Vasanthanarasapura (Tumakuru)</strong> requires strict alignment with local industrial associations (PIA) and KIADB single-window regulations.
             </p>
             <p className="text-gray-700 text-sm leading-relaxed">
-              ACS maintains regional recruitment centers, verified biometric time-and-attendance terminals, and strict non-unionized deployment protocols ensuring uninterrupted manufacturing shifts and zero production loss.
+              ACS maintains regional recruitment centers, verified biometric time-and-attendance terminals, and transparent deployment protocols ensuring uninterrupted manufacturing shifts and zero production loss.
             </p>
           </div>
 

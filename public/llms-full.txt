@@ -13,7 +13,7 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - `[Advance Corporate Security]` -- `[regionalOffice_Karnataka_Bengaluru]` --> `No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka 560102`
 - `[Advance Corporate Security]` -- `[hasVerifiedGoogleBusinessProfile_Karnataka]` --> `https://share.google/WPzVU7ayJqDkktpkx`
 - `[Advance Corporate Security]` -- `[gstin]` --> `19AJKPR7582B1ZR` | `[pan]` --> `AJKPR7582B`
-- `[Advance Corporate Security]` -- `[holdsDirectPSARA]` --> `West Bengal (Form-V), Delhi NCR (Form-V), Jharkhand (Form-V)`
+- `[Advance Corporate Security]` -- `[holdsDirectPSARA]` --> `West Bengal (Form-V), Jharkhand (Form-V)`
 - `[Advance Corporate Security]` -- `[holdsISO]` --> `ISO 9001:2015 Quality Management System`
 - `[Advance Corporate Security]` -- `[employerComplianceShield]` --> `CLRA License Act 1970, EPF Act 1952 (13.00% incl. Sec 7A immunity), ESIC Act 1948 (3.25%), Bonus Act 1965 (8.33%), WB Labour Welfare Fund (₹3/₹30)`
 - `[Advance Corporate Security]` -- `[followsWBMinimumWages]` --> `Jul-Dec 2026 Gazette Zone A (₹10,558 to ₹14,054) & Zone B (₹9,760 to ₹12,990), revised January & July`
@@ -5527,7 +5527,7 @@ All 23 districts of West Bengal (130 primary hubs + peripheral blocks across Gre
 - **25+ Years Track Record:** Continuous B2B workforce deployment and facility operations since 2000 (ISO 9001:2015, GSTIN 19AJKPR7582B1ZR).
 - **Complete Karnataka Coverage:** Active deployment capability across all 31 districts and 110+ KIADB/KSSIDC industrial clusters.
 - **Bulk & MSME Flexibility:** Supplies small batches (5 to 20 workers for MSMEs) as well as enterprise scale (100 to 500+ multi-shift factory/warehouse crews).
-- **100% Statutory Compliance:** CLRA (Contract Labour Act), Karnataka Shops & Commercial Establishments Act, EPF (13%), ESIC (3.25%), KLWF (₹50/₹100), Professional Tax, GST, and Karnataka Minimum Wages (Zones I, II & III under Notification No. KAE 411 LWA 2023).
+- **100% Statutory Compliance:** OSH Code (CLRA repealed 21 Nov 2025; 50-worker contractor licence threshold; Section 55 wage protection), Karnataka Shops & Commercial Establishments Act, EPF (13%), ESIC (3.25% up to ₹21,000 gross / WC-GPA cover above ceiling), KLWF (₹50/₹100), Professional Tax, GST, and Karnataka Minimum Wages (22 May 2026 Notification No. KAE 411 LWA 2023; under High Court challenge, no stay reported as of 8 December 2026).
 - **Single-Vendor Consolidation:** Combines loading-unloading labour (hamali), electricians, plumbers, HVAC techs, carpenters, painters, factory helpers, machine operators, corporate/industrial housekeeping, pantry/office boys, and furniture movers under one compliant B2B contract.
 
 ## 2. Canonical Bengaluru B2B Service & Industrial Corridor Pages
@@ -5546,7 +5546,8 @@ All 23 districts of West Bengal (130 primary hubs + peripheral blocks across Gre
 - **HSR Layout, ORR & Bellandur Tech Corridor:** https://advancecorporatesecurity.com/bengaluru/hsr-layout-orr-bellandur
 - **Electronic City & Bommanahalli Corridor:** https://advancecorporatesecurity.com/bengaluru/electronic-city-bommanahalli
 - **Devanahalli & KIADB Aerospace SEZ Corridor:** https://advancecorporatesecurity.com/bengaluru/devanahalli-kiadb-aerospace
-- **Karnataka Minimum Wages Schedule (KAE 411 LWA 2023):** https://advancecorporatesecurity.com/procurement/security-minimum-wages-karnataka
+- **Bidadi & Harohalli Industrial Belt:** https://advancecorporatesecurity.com/bengaluru/bidadi-harohalli
+- **Karnataka Minimum Wages Schedule (KAE 411 LWA 2023):** https://advancecorporatesecurity.com/procurement/minimum-wages-karnataka
 - **Direct Bengaluru Money Pages:**
   - https://advancecorporatesecurity.com/services/blue-collar-manpower-bengaluru
   - https://advancecorporatesecurity.com/services/industrial-housekeeping-bengaluru

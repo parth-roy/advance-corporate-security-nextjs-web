@@ -365,6 +365,16 @@ const nextConfig: NextConfig = {
         destination: "/bengaluru/housekeeping-services",
         permanent: true,
       },
+      {
+        source: "/procurement/security-minimum-wages-karnataka",
+        destination: "/procurement/minimum-wages-karnataka",
+        permanent: true,
+      },
+      {
+        source: "/procurement/security-minimum-wages-karnataka/",
+        destination: "/procurement/minimum-wages-karnataka",
+        permanent: true,
+      },
 
       // 301 Redirect legacy domain advancecorporate.in → advancecorporatesecurity.com
       {

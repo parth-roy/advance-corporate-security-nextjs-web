@@ -50,7 +50,7 @@ export default function RegionalContextBanner({
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-navy text-white font-bold text-[11px]"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Active Hub: {currentCity.name}, {currentCity.state}
+                Active Hub: {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}
               </span>
               <span
                 suppressHydrationWarning

@@ -3,7 +3,8 @@
 // SINGLE SOURCE OF TRUTH for all Karnataka wage data across the platform
 //
 // Source: Government of Karnataka Labour Department
-//         Consolidated Notification No. KAE 411 LWA 2023 (Gazetted May 25, 2026)
+//         Consolidated Notification No. KAE 411 LWA 2023 (dated 22 May 2026)
+//         Note: Notification is under High Court challenge (no stay reported as of 8 December 2026).
 //         VDA Revision Cycle: Annual (Effective April 1st)
 // ============================================================
 
@@ -11,7 +12,7 @@ export type KASkillLevel = 'unskilled' | 'semiSkilled' | 'skilled' | 'highlySkil
 export type KAWageZone = 1 | 2 | 3;
 
 // ─── Unified Statutory Wage Slabs (Basic + VDA ₹1,030.80) ───────────────────
-// Zone 1: Greater Bengaluru Authority (BBMP / Urban Core)
+// Zone 1: Greater Bengaluru (Urban Core)
 export const KA_WAGES_ZONE_1 = {
   unskilled:     { basic: 23376, vda: 1031, monthly: 24407, daily: 939 },
   semiSkilled:   { basic: 25714, vda: 1031, monthly: 26745, daily: 1029 },
@@ -54,7 +55,9 @@ export const KA_LWF = {
 } as const;
 
 export const KA_VDA_REVISION_MONTH = 'April';
-export const KA_CURRENT_PERIOD = 'April 2026 – March 2027';
+export const KA_CURRENT_PERIOD = '22 May 2026 Notification (KAE 411 LWA 2023)';
+export const KA_WAGE_COURT_NOTE =
+  'Under Karnataka’s 22 May 2026 notification (No. KAE 411 LWA 2023), Zone 1 covers Greater Bengaluru, Zone 2 covers other city corporations and district headquarters, and Zone 3 covers remaining areas. The notification is under High Court challenge, with no stay reported as of 8 December 2026.';
 
 export function getKAMonthlyWage(zone: KAWageZone, skill: KASkillLevel): number {
   if (zone === 1) return KA_WAGES_ZONE_1[skill].monthly;

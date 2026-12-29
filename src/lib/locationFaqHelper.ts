@@ -54,7 +54,7 @@ export function generateServiceCityFaqs(ctx: FaqContext): FAQ[] {
     // FAQ 1 — PSARA / Licensing (Security) OR ISO (Facility/Manpower)
     isSecurityService ? {
       question: `Are Advance Corporate Security's security guards in ${cityName} PSARA licensed?`,
-      answer: `Yes. All ACS security personnel deployed in ${cityName}, ${stateName} strictly adhere to PSARA guidelines. Guards are background-verified, police-cleared, and trained per Ministry of Home Affairs standards. ACS holds state PSARA Form-V licenses in core operational jurisdictions (West Bengal, Delhi NCR, Jharkhand) and deploys nationwide under compliant partner frameworks.`
+      answer: `All ACS security personnel deployed in ${cityName}, ${stateName} strictly adhere to PSARA guidelines where applicable. Guards are background-verified, police-cleared, and trained per Ministry of Home Affairs standards. ACS holds direct state PSARA Form-V licenses in West Bengal and Jharkhand, and deploys outside those states strictly under compliant statutory partner frameworks.`
     } : {
       question: `Is Advance Corporate Security ISO 9001:2015 certified for ${serviceName} in ${cityName}?`,
       answer: `Yes. ACS is ISO 9001:2015 certified, ensuring that all ${serviceName} delivered in ${cityName}, ${stateName} meet internationally recognized quality management standards. Our service delivery follows documented SOPs with regular internal audits, ensuring consistent quality for every client.`
@@ -163,7 +163,7 @@ export function generateServiceCityFaqs(ctx: FaqContext): FAQ[] {
     });
     baseFaqs.push({
       question: `How does ACS mitigate union and labor supply disruptions in industrial clusters like Peenya, Bidadi, or Narasapura near ${cityName}?`,
-      answer: `ACS operates dedicated regional hiring centers and biometric deployment control across Karnataka industrial hubs. We maintain compliant third-party CLRA payroll, liaison with KIADB single-window cells, and adhere to Peenya Industrial Association (PIA) vendor standards, providing guaranteed attendance and non-unionized shift continuity.`
+      answer: `ACS operates dedicated regional hiring centers and biometric deployment control across Karnataka industrial hubs. We maintain compliant third-party payroll, liaison with KIADB single-window cells, and adhere to Peenya Industrial Association (PIA) vendor standards, providing guaranteed attendance and uninterrupted shift continuity.`
     });
   }
 
@@ -171,7 +171,7 @@ export function generateServiceCityFaqs(ctx: FaqContext): FAQ[] {
 }
 
 export function generateCityHubFaqs(cityName: string, stateName: string): FAQ[] {
-  const isDirectPsaraState = ["West Bengal", "Delhi", "Jharkhand"].includes(stateName);
+  const isDirectPsaraState = ["West Bengal", "Jharkhand"].includes(stateName);
 
   return [
     {

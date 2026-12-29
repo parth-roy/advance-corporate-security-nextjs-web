@@ -50,7 +50,7 @@ const homeFaqs = [
   {
     question: "Is Advance Corporate Security PSARA licensed?",
     answer:
-      "Yes. Advance Corporate Security holds valid PSARA Form-V licenses issued by the State Controlling Authorities in West Bengal (Head Office), Delhi NCR (Licensing Unit), and Jharkhand. All deployed security personnel undergo rigorous background checks, police verification, and structured training aligned with Ministry of Home Affairs standards. For nationwide requirements, ACS operates through verified, fully compliant statutory partner frameworks.",
+      "Advance Corporate Security holds direct PSARA Form-V licenses issued by the State Controlling Authorities in West Bengal (Head Office) and Jharkhand. All deployed security personnel undergo rigorous background checks, police verification, and structured training aligned with Ministry of Home Affairs standards.",
   },
   {
     question: "Is ACS ISO 9001:2015 certified?",

@@ -25,8 +25,8 @@ const KA_RATE_CARD = {
 
 const KA_WAGE_TABLE: SouthIndiaWageTable = {
   title: `Bengaluru Corridor Minimum Wages (${KA_CURRENT_PERIOD})`,
-  note: `Source: Karnataka Labour Department Notification No. KAE 411 LWA 2023. Zone 1 covers Greater Bengaluru (BBMP limits); outer industrial panchayats/taluks fall under Zone 2 or Zone 3 depending on exact factory gate address. Statutory additions: EPF (13.00%), ESIC (3.25% ≤ ₹21,000 gross or WC/GPA cover > ₹21,000), Bonus (8.33%), Gratuity (4.81%), KLWF (₹${KA_LWF.employee}/₹${KA_LWF.employer} annual).`,
-  headers: ["Skill Category", "Zone 1 (BBMP Core)", "Zone 2 (Corp / Dist HQ)", "Zone 3 (Rural / Outer KIADB)"],
+  note: `Source: Karnataka Labour Department 22 May 2026 Notification (No. KAE 411 LWA 2023). Note: Under High Court challenge, with no stay reported as of 8 December 2026. Zone 1 covers Greater Bengaluru; outer industrial panchayats/taluks fall under Zone 2 or Zone 3 depending on exact factory gate address. Statutory additions: EPF (13.00%), ESIC (3.25% ≤ ₹21,000 gross or WC/GPA cover > ₹21,000), Bonus (8.33%), Gratuity (4.81%), KLWF (₹${KA_LWF.employee}/₹${KA_LWF.employer} annual).`,
+  headers: ["Skill Category", "Zone 1 (Greater Bengaluru)", "Zone 2 (Corp / Dist HQ)", "Zone 3 (Rural / Outer KIADB)"],
   rows: [
     ["Unskilled (Helpers / Loaders / HK)", `${fmt(KA_WAGES_ZONE_1.unskilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_2.unskilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_3.unskilled.monthly)}/mo`],
     ["Semi-Skilled (Packers / Operators)", `${fmt(KA_WAGES_ZONE_1.semiSkilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_2.semiSkilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_3.semiSkilled.monthly)}/mo`],
@@ -57,18 +57,18 @@ export const BENGALURU_SEO_CORRIDORS: Record<string, SouthIndiaPageData> = {
     breadcrumbLabel: "Peenya & Nelamangala Corridor",
     metaTitle: "Manpower Supply in Peenya & Nelamangala Bangalore | ACS",
     metaDescription:
-      "Factory manpower, CNC helpers, warehouse loaders & industrial housekeeping across Peenya Phases 1–4, Yeshwantpur, Nelamangala & Dabaspet (NH-48). +91 93314 88999.",
+      "Factory manpower, CNC helpers, warehouse loaders & industrial housekeeping across Peenya Phases 1–4, Yeshwantpur, Nelamangala & Dobbaspet (Dabaspet, NH-48). +91 93314 88999.",
     keywords: [
       "manpower supply peenya bangalore",
       "warehouse loaders nelamangala",
       "contract labour contractor peenya industrial area",
-      "factory helpers dabaspet tumkur road",
+      "factory helpers dobbaspet dabaspet tumkur road",
       "industrial housekeeping peenya",
     ],
     eyebrow: "Tumkur Road (NH-48) Industrial & 3PL Axis • +91 93314 88999",
-    h1: "Manpower, Warehouse Loaders & Industrial IFM in Peenya & Nelamangala",
+    h1: "Manpower, Warehouse Loaders & Industrial IFM in Peenya, Nelamangala & Dobbaspet",
     heroSubtitle:
-      "Serving South Asia's densest MSME manufacturing hub and North-West Bengaluru's mega 3PL logistics belt—deploying verified CNC/machine helpers, container loading crews, industrial electricians, and mechanized housekeeping across Peenya Phases 1–4, Yeshwantpur, Nelamangala, and Dabaspet.",
+      "Serving South Asia's densest MSME manufacturing hub and North-West Bengaluru's mega 3PL logistics belt—deploying verified CNC/machine helpers, container loading crews, industrial electricians, and mechanized housekeeping across Peenya Phases 1–4, Yeshwantpur, Nelamangala, and Dobbaspet (Dabaspet).",
     serviceType: "Factory Manpower, Warehouse Loaders & Industrial Housekeeping (Peenya & Nelamangala)",
     defaultService: "Factory & Warehouse Manpower (Peenya / Nelamangala)",
     corridors: [
@@ -77,7 +77,7 @@ export const BENGALURU_SEO_CORRIDORS: Record<string, SouthIndiaPageData> = {
       "Yeshwantpur",
       "Dasarahalli & Jalahalli",
       "Nelamangala",
-      "Dabaspet (NH-48)",
+      "Dobbaspet / Dabaspet (NH-48)",
     ],
     clientLogos: KA_LOGOS,
     sections: [
@@ -85,12 +85,12 @@ export const BENGALURU_SEO_CORRIDORS: Record<string, SouthIndiaPageData> = {
         heading: "Two Very Different Belts on the Same NH-48 Highway",
         paragraphs: [
           "Drive west up Tumkur Road and operational needs split sharply in 20 kilometers. Inside Peenya Phases 1 to 4, thousands of precision machine shops, hydraulic fabricators, electroplaters, and aerospace sub-contractors need steady CNC/VMC helpers, deburring hands, licensed HT/LT wiremen, and heavy oil-floor cleaning crews who know industrial safety inside out.",
-          "Push past the NICE Road junction toward Nelamangala and Dabaspet, and the skyline switches to massive 3PL fulfillment sheds, FMCG cold rooms, and 20ft/40ft container yards where the #1 metric is truck turnaround speed, scanner-ready pick/pack accuracy, and zero-absenteeism night sorting.",
+          "Push past the NICE Road junction toward Nelamangala and Dobbaspet (Dabaspet), and the skyline switches to massive 3PL fulfillment sheds, FMCG cold rooms, and 20ft/40ft container yards where the #1 metric is truck turnaround speed, scanner-ready pick/pack accuracy, and zero-absenteeism night sorting.",
           "ACS deploys dedicated corridor supervisors along Tumkur Road who recruit locally from Peenya, Rajagopalanagar, Dasarahalli, Madavara, and Nelamangala—eliminating two-hour cross-city commutes so 6 AM and 10 PM shifts actually start on time.",
         ],
         bullets: [
           "Peenya MSME & OEM Units: CNC helpers, press-shop staff, welders, fitters & electricians",
-          "Nelamangala / Dabaspet Logistics: Container loaders (Hamali), pickers, packers & sorters",
+          "Nelamangala / Dobbaspet (Dabaspet) Logistics: Container loaders (Hamali), pickers, packers & sorters",
           "Shop-Floor Soft IFM: Ride-on scrubber operators, swarf clearance & grease degreasing",
           "Complete PF, WC/GPA (or ESIC) & KAE 411 LWA 2023 compliance with monthly ECR proof",
         ],
@@ -196,7 +196,7 @@ export const BENGALURU_SEO_CORRIDORS: Record<string, SouthIndiaPageData> = {
       {
         question: "How quickly can you start a 10–30 worker batch in Jigani or Chandapura?",
         answer:
-          "Standard helper, loader, and housekeeping teams deploy within 12–24 hours of PO approval and KYC confirmation.",
+          "Standard helper, loader, and housekeeping teams deploy within 24–48 hours of PO approval and KYC confirmation.",
       },
     ],
     rateCard: KA_RATE_CARD,
@@ -255,9 +255,9 @@ export const BENGALURU_SEO_CORRIDORS: Record<string, SouthIndiaPageData> = {
         ],
       },
       {
-        heading: "Clear Zone-Wise Wage Compliance Across BBMP & Kolar Border",
+        heading: "Clear Zone-Wise Wage Compliance Across Greater Bengaluru & Kolar Border",
         paragraphs: [
-          "Because Whitefield sits inside Zone 1 (BBMP limits) while outer Malur, Vemagal, and Narasapura plots may fall under Zone 2 or Zone 3 under Notification No. KAE 411 LWA 2023, applying the wrong wage zone either inflates costs unnecessarily or creates statutory underpayment exposure. ACS confirms the exact gate jurisdiction before issuing every commercial quote.",
+          "Because Whitefield sits inside Zone 1 (Greater Bengaluru) while outer Malur, Vemagal, and Narasapura plots may fall under Zone 2 or Zone 3 under Notification No. KAE 411 LWA 2023 (22 May 2026; under High Court challenge, no stay reported as of 8 December 2026), applying the wrong wage zone either inflates costs unnecessarily or creates statutory underpayment exposure. ACS confirms the exact gate jurisdiction before issuing every commercial quote.",
         ],
       },
     ],
@@ -526,7 +526,90 @@ export const BENGALURU_SEO_CORRIDORS: Record<string, SouthIndiaPageData> = {
       { label: "Factory Manpower Supply Bangalore", href: "/bengaluru/factory-manpower" },
       { label: "Contract Labour Contractor in Bangalore", href: "/bengaluru/contract-labour-supply" },
       { label: "Devanahalli Aerospace Park Profile", href: "/industrial-parks/devanahalli-aerospace-park" },
+      { label: "Bidadi & Harohalli Industrial Belt", href: "/bengaluru/bidadi-harohalli" },
       { label: "Whitefield, Hoskote & Malur", href: "/bengaluru/whitefield-hoskote-malur" },
+    ],
+  },
+
+  // 7. Bidadi & Harohalli Industrial Belt (New Corridor Gap Page)
+  "bidadi-harohalli": {
+    key: "blr-cor-bidadi-harohalli",
+    path: "/bengaluru/bidadi-harohalli",
+    region: "karnataka",
+    hubDisplayName: "Bidadi & Harohalli",
+    parentHub: { label: "Bengaluru & Karnataka Hub", path: "/bengaluru-manpower-facility-management" },
+    breadcrumbLabel: "Bidadi & Harohalli Corridor",
+    metaTitle: "Factory Manpower & IFM in Bidadi & Harohalli | ACS",
+    metaDescription:
+      "OSH Code compliant factory manpower, assembly helpers, loaders, Soft IFM & MEP technicians for Bidadi Phases 1–2 & Harohalli Phases 1–4. Call +91 93314 88999.",
+    keywords: [
+      "factory manpower bidadi",
+      "manpower supply harohalli industrial area",
+      "warehouse loaders bidadi ramnagara",
+      "industrial housekeeping bidadi",
+      "contract labour supplier bidadi harohalli",
+    ],
+    eyebrow: "NH-275 Mysuru Expressway & Kanakapura Belt • +91 93314 88999",
+    h1: "Factory Manpower, Warehouse Loaders & Soft IFM in Bidadi & Harohalli",
+    heroSubtitle:
+      "Direct employer-of-record staffing for automotive OEMs, Tier-1 ancillaries, FMCG bottling plants, polymer molding units, and logistics warehouses across Bidadi Phases 1–2, Harohalli Phases 1–4, and Kumbalgodu—managed from our HSR Layout, Bengaluru office with full PF, ESIC/WC, and Zone 2 compliance.",
+    serviceType: "Factory Manpower, Assembly Helpers, Soft IFM & MEP (Bidadi & Harohalli)",
+    defaultService: "Factory Manpower & IFM (Bidadi / Harohalli)",
+    corridors: [
+      "Bidadi Phase 1 & 2",
+      "Harohalli Phases 1–4",
+      "Kumbalgodu",
+      "Ramanagara",
+      "Kanakapura Road Axis",
+      "NH-275 Mysuru Expressway",
+    ],
+    clientLogos: KA_LOGOS,
+    sections: [
+      {
+        heading: "Built for 3-Shift Automotive, Bottling & Precision Polymer Plants",
+        paragraphs: [
+          "Along the Bengaluru–Mysuru Expressway (NH-275) and Kanakapura Road, Bidadi and Harohalli operate on tight takt-time manufacturing schedules—auto-component press shops, beverage filling lines, packaging converters, and cold-chain dispatch docks run continuously across A, B, and C shifts.",
+          "Our HSR Layout operations desk recruits locally from Bidadi town, Ramanagara, Harohalli, Kaggalipura, and Kumbalgodu so shift crews live near the plant gate rather than losing 90 minutes each way through South Bengaluru traffic.",
+        ],
+        bullets: [
+          "JIT Production Helpers, Assembly Operators & Packaging/Bottling Line Staff",
+          "Dock Loaders (Hamali), Raw-Material Handlers & Dispatch Helpers",
+          "Industrial Housekeeping, Floor Degreasing & STP/ETP Utility Operators",
+          "Licensed HT/LT Electricians, Mechanical Fitters, HVAC & DG Set Technicians",
+        ],
+      },
+      {
+        heading: "Zone 2 Wage Clarity & OSH Code Documentation",
+        paragraphs: [
+          "Because Bidadi and Harohalli lie in Ramanagara district outside Greater Bengaluru Zone 1 municipal limits, factory gate addresses must be verified against Zone 2 / Zone 3 rates under Karnataka’s 22 May 2026 Notification No. KAE 411 LWA 2023 (currently under High Court challenge, with no stay reported as of 8 December 2026).",
+          "Every billing pack includes UAN-linked EPF ECR with TRRN proof, ESIC or WC/GPA insurance documentation, signed attendance musters, and bank salary credit proofs—protecting principal employers under Section 55 of the OSH Code.",
+        ],
+      },
+    ],
+    wageTable: KA_WAGE_TABLE,
+    faqs: [
+      {
+        question: "How quickly can ACS deploy factory or warehouse manpower in Bidadi and Harohalli?",
+        answer:
+          "Plan for 24–48 hours for a standard batch of 10 to 50 workers once the PO, shift timings, and site SOPs are confirmed. Call +91 93314 88999 for staggered bulk ramp schedules.",
+      },
+      {
+        question: "Do Bidadi and Harohalli sites fall under Karnataka Zone 2 minimum wages?",
+        answer:
+          "Most plots in Bidadi and Harohalli (Ramanagara district) align with Zone 2 or Zone 3 depending on the exact panchayat/municipal boundary. ACS confirms your gate’s exact zone under the 22 May 2026 notification before quoting.",
+      },
+      {
+        question: "Does ACS supply both production helpers and MEP/ETP technicians at Bidadi?",
+        answer:
+          "Yes. You can consolidate assembly helpers, warehouse loaders, mechanized housekeeping, HT/LT electricians, plumbers, and STP/ETP operators under one compliant vendor contract.",
+      },
+    ],
+    rateCard: KA_RATE_CARD,
+    relatedLinks: [
+      { label: "Factory Manpower Supply Bangalore", href: "/bengaluru/factory-manpower" },
+      { label: "Bidadi KIADB Industrial Park Profile", href: "/industrial-parks/bidadi-industrial-area" },
+      { label: "Contract Labour Contractor in Bangalore", href: "/bengaluru/contract-labour-supply" },
+      { label: "Karnataka Minimum Wages Schedule", href: "/procurement/minimum-wages-karnataka" },
     ],
   },
 };

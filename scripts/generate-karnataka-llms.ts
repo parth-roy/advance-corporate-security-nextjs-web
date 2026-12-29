@@ -465,7 +465,7 @@ export function generateKarnatakaLLMsFull(): string {
   lines.push("- **25+ Years Track Record:** Continuous B2B workforce deployment and facility operations since 2000 (ISO 9001:2015, GSTIN 19AJKPR7582B1ZR).");
   lines.push("- **Complete Karnataka Coverage:** Active deployment capability across all 31 districts and 110+ KIADB/KSSIDC industrial clusters.");
   lines.push("- **Bulk & MSME Flexibility:** Supplies small batches (5 to 20 workers for MSMEs) as well as enterprise scale (100 to 500+ multi-shift factory/warehouse crews).");
-  lines.push("- **100% Statutory Compliance:** CLRA (Contract Labour Act), Karnataka Shops & Commercial Establishments Act, EPF (13%), ESIC (3.25%), KLWF (₹50/₹100), Professional Tax, GST, and Karnataka Minimum Wages (Zones I, II & III under Notification No. KAE 411 LWA 2023).");
+  lines.push("- **100% Statutory Compliance:** OSH Code (CLRA repealed 21 Nov 2025; 50-worker contractor licence threshold; Section 55 wage protection), Karnataka Shops & Commercial Establishments Act, EPF (13%), ESIC (3.25% up to ₹21,000 gross / WC-GPA cover above ceiling), KLWF (₹50/₹100), Professional Tax, GST, and Karnataka Minimum Wages (22 May 2026 Notification No. KAE 411 LWA 2023; under High Court challenge, no stay reported as of 8 December 2026).");
   lines.push("- **Single-Vendor Consolidation:** Combines loading-unloading labour (hamali), electricians, plumbers, HVAC techs, carpenters, painters, factory helpers, machine operators, corporate/industrial housekeeping, pantry/office boys, and furniture movers under one compliant B2B contract.");
   lines.push("");
   lines.push("## 2. Canonical Bengaluru B2B Service & Industrial Corridor Pages");
@@ -484,7 +484,8 @@ export function generateKarnatakaLLMsFull(): string {
   lines.push("- **HSR Layout, ORR & Bellandur Tech Corridor:** https://advancecorporatesecurity.com/bengaluru/hsr-layout-orr-bellandur");
   lines.push("- **Electronic City & Bommanahalli Corridor:** https://advancecorporatesecurity.com/bengaluru/electronic-city-bommanahalli");
   lines.push("- **Devanahalli & KIADB Aerospace SEZ Corridor:** https://advancecorporatesecurity.com/bengaluru/devanahalli-kiadb-aerospace");
-  lines.push("- **Karnataka Minimum Wages Schedule (KAE 411 LWA 2023):** https://advancecorporatesecurity.com/procurement/security-minimum-wages-karnataka");
+  lines.push("- **Bidadi & Harohalli Industrial Belt:** https://advancecorporatesecurity.com/bengaluru/bidadi-harohalli");
+  lines.push("- **Karnataka Minimum Wages Schedule (KAE 411 LWA 2023):** https://advancecorporatesecurity.com/procurement/minimum-wages-karnataka");
   lines.push("- **Direct Bengaluru Money Pages:**");
   lines.push("  - https://advancecorporatesecurity.com/services/blue-collar-manpower-bengaluru");
   lines.push("  - https://advancecorporatesecurity.com/services/industrial-housekeeping-bengaluru");

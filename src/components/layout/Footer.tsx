@@ -1,7 +1,7 @@
 "use client";
 
 // src/components/layout/Footer.tsx
-// Full city grid — all 828+ cities grouped by state + real-time location-reactive footer
+// Full city grid — all 850+ cities grouped by state + real-time location-reactive footer
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo } from "react";
@@ -10,6 +10,11 @@ import { ACS_CITIES, ACS_STATES } from "@/lib/cities";
 import { ACS_SERVICES, ACS_SERVICE_CATEGORIES } from "@/lib/services";
 import { useCity } from "@/context/CityContext";
 import { buildCityServiceHref } from "@/lib/regionalExperience";
+
+function isPsaraFooterAllowed(stateSlug?: string | null): boolean {
+  const s = (stateSlug || "").toLowerCase().trim();
+  return s === "west-bengal" || s === "jharkhand";
+}
 
 const footerLinks = [
   { label: "About Us", href: "/about" },
@@ -35,6 +40,7 @@ const footerLinks = [
 
 export default function Footer() {
   const { currentCity, regionConfig } = useCity();
+  const showPsaraCopy = isPsaraFooterAllowed(currentCity?.stateSlug);
 
   // Prioritize active regional office first while always displaying both WB HQ & Bengaluru Regional Office
   const orderedOffices = useMemo(() => {
@@ -85,8 +91,16 @@ export default function Footer() {
               />
             </div>
           </Link>
-          <p className="text-slate-600 text-sm leading-relaxed mb-5">
-            Advance Corporate Security is India&apos;s trusted <strong className="text-slate-900 font-semibold">security guard company</strong> and <strong className="text-slate-900 font-semibold">B2B blue-collar manpower &amp; facility management partner</strong>. Operating from our <strong className="text-slate-900 font-semibold">West Bengal Registered HQ (Barrackpore)</strong> and <strong className="text-slate-900 font-semibold">Karnataka Regional Office (HSR Layout, Bengaluru)</strong>, deploying PSARA-licensed <strong className="text-slate-900 font-semibold">security guards</strong>, warehouse loading crews, industrial MEP technicians, and certified <strong className="text-slate-900 font-semibold">ISO 9001:2015 facility management</strong> across {ACS_CITIES.length}+ cities since {siteConfig.foundedYear}.
+          <p suppressHydrationWarning className="text-slate-600 text-sm leading-relaxed mb-5">
+            {showPsaraCopy ? (
+              <>
+                Advance Corporate Security is India&apos;s trusted <strong className="text-slate-900 font-semibold">security guard company</strong> and <strong className="text-slate-900 font-semibold">B2B blue-collar manpower &amp; facility management partner</strong>. Operating from our <strong className="text-slate-900 font-semibold">West Bengal Registered HQ (Barrackpore)</strong>, deploying PSARA-licensed <strong className="text-slate-900 font-semibold">security guards</strong>, warehouse loading crews, industrial MEP technicians, and certified <strong className="text-slate-900 font-semibold">ISO 9001:2015 facility management</strong> across {ACS_CITIES.length}+ cities since {siteConfig.foundedYear}.
+              </>
+            ) : (
+              <>
+                Advance Corporate Security (ACS) supplies industrial manpower, warehouse loaders, factory helpers, soft facility services, MEP technicians and direct placement to Karnataka and Pan-India businesses from its HSR Layout, Bengaluru office. Established {siteConfig.foundedYear}; ISO 9001:2015 certified.
+              </>
+            )}
           </p>
           <div className="space-y-2.5 text-sm">
             {regionConfig.phones.map((p) => (
@@ -164,7 +178,7 @@ export default function Footer() {
           </div>
           {/* Trust badges */}
           <div className="flex flex-wrap gap-2 mt-5">
-            <span className="badge-sky text-xs">PSARA Licensed</span>
+            {showPsaraCopy && <span className="badge-sky text-xs">PSARA Licensed</span>}
             <span className="badge-gold text-xs">ISO 9001:2015</span>
             <span className="badge-sky text-xs">ISO Facility Management</span>
           </div>
@@ -232,7 +246,7 @@ export default function Footer() {
             </li>
             {ACS_SERVICES.filter((s) =>
               [
-                "security-guard",
+                ...(showPsaraCopy ? ["security-guard"] : []),
                 "loading-unloading-labour",
                 "warehouse-manpower-supply",
                 "industrial-factory-workers",
@@ -335,17 +349,19 @@ export default function Footer() {
               </h4>
             </div>
             <p suppressHydrationWarning className="text-slate-600 text-xs">
-              Fast-track corporate procurement &amp; statutory facility operations for {currentCity.name}, {currentCity.state}
+              Fast-track corporate procurement &amp; statutory facility operations for {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href={buildCityServiceHref("security-guard", currentCity.slug)}
-              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
-            >
-              Security Guards
-            </Link>
+            {showPsaraCopy && (
+              <Link
+                href={buildCityServiceHref("security-guard", currentCity.slug)}
+                className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
+              >
+                Security Guards
+              </Link>
+            )}
             <Link
               href={buildCityServiceHref("facility-management", currentCity.slug)}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
@@ -356,7 +372,9 @@ export default function Footer() {
               href={`/location/${currentCity.slug}`}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
             >
-              <span suppressHydrationWarning>Security Company in {currentCity.name}</span>
+              <span suppressHydrationWarning>
+                {showPsaraCopy ? `Security Company in ${currentCity.name}` : `Manpower Company in ${currentCity.name}`}
+              </span>
             </Link>
             <Link
               href={buildCityServiceHref("housekeeping", currentCity.slug)}
@@ -370,12 +388,14 @@ export default function Footer() {
             >
               Building Maintenance Company
             </Link>
-            <Link
-              href={buildCityServiceHref("industrial-security", currentCity.slug)}
-              className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
-            >
-              Corporate Security
-            </Link>
+            {showPsaraCopy && (
+              <Link
+                href={buildCityServiceHref("industrial-security", currentCity.slug)}
+                className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
+              >
+                Corporate Security
+              </Link>
+            )}
             <Link
               href={`/quote?city=${currentCity.slug}`}
               className="px-3 py-1.5 rounded-md bg-white hover:bg-gold/10 text-slate-700 hover:text-gold-dark border border-slate-200 hover:border-gold/50 shadow-xs transition-all font-medium"
@@ -481,9 +501,10 @@ export default function Footer() {
       <div className="bg-slate-100/90 border-t border-slate-200">
         <div className="container-acs py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-600">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
-            <p>
+            <p suppressHydrationWarning>
               © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-              {" · "}PSARA Licensed (Multi-State) · ISO 9001:2015 Certified
+              {showPsaraCopy ? " · PSARA Licensed (WB & Jharkhand) · " : " · "}
+              ISO 9001:2015 Certified
             </p>
             <span className="hidden sm:inline text-slate-300">|</span>
             <p>

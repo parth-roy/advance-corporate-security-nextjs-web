@@ -25,8 +25,8 @@ const KA_RATE_CARD = {
 
 const KA_WAGE_TABLE: SouthIndiaWageTable = {
   title: `Bengaluru & Karnataka Statutory Minimum Wages (${KA_CURRENT_PERIOD})`,
-  note: `Per Government of Karnataka Notification No. KAE 411 LWA 2023. Statutory employer contributions include EPF (13.00%), ESIC (3.25% up to ₹21,000 gross or Workmen's Compensation & GPA cover above ₹21,000), Bonus (8.33%), Gratuity (4.81%), and KLWF (Employee ₹${KA_LWF.employee} / Employer ₹${KA_LWF.employer} annually).`,
-  headers: ["Skill Category", "Zone 1 (Bengaluru BBMP)", "Zone 2 (District HQs / Corp)", "Zone 3 (Rural / Greenfield KIADB)"],
+  note: `Per Karnataka’s 22 May 2026 notification (No. KAE 411 LWA 2023). Note: The notification is under High Court challenge, with no stay reported as of 8 December 2026. Statutory employer contributions include EPF (13.00%), ESIC (3.25% up to ₹21,000 gross or Workmen's Compensation & GPA cover above ₹21,000), Bonus (8.33%), Gratuity (4.81%), and KLWF (Employee ₹${KA_LWF.employee} / Employer ₹${KA_LWF.employer} annually).`,
+  headers: ["Skill Category", "Zone 1 (Greater Bengaluru)", "Zone 2 (District HQs / Corp)", "Zone 3 (Rural / Greenfield KIADB)"],
   rows: [
     ["Unskilled (Helpers / Loaders / HK)", `${fmt(KA_WAGES_ZONE_1.unskilled.monthly)}/mo (${fmt(KA_WAGES_ZONE_1.unskilled.daily)}/day)`, `${fmt(KA_WAGES_ZONE_2.unskilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_3.unskilled.monthly)}/mo`],
     ["Semi-Skilled (Packers / Operators)", `${fmt(KA_WAGES_ZONE_1.semiSkilled.monthly)}/mo (${fmt(KA_WAGES_ZONE_1.semiSkilled.daily)}/day)`, `${fmt(KA_WAGES_ZONE_2.semiSkilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_3.semiSkilled.monthly)}/mo`],
@@ -36,12 +36,13 @@ const KA_WAGE_TABLE: SouthIndiaWageTable = {
 };
 
 const BENGALURU_CORRIDOR_LINKS = [
-  { label: "Peenya & Nelamangala Corridor", href: "/bengaluru/peenya-nelamangala" },
+  { label: "Peenya, Nelamangala & Dobbaspet", href: "/bengaluru/peenya-nelamangala" },
   { label: "Bommasandra, Jigani & Chandapura", href: "/bengaluru/bommasandra-jigani-chandapura" },
   { label: "Whitefield, Hoskote & Malur", href: "/bengaluru/whitefield-hoskote-malur" },
   { label: "HSR Layout, ORR & Bellandur", href: "/bengaluru/hsr-layout-orr-bellandur" },
   { label: "Electronic City & Bommanahalli", href: "/bengaluru/electronic-city-bommanahalli" },
   { label: "Devanahalli & KIADB Aerospace SEZ", href: "/bengaluru/devanahalli-kiadb-aerospace" },
+  { label: "Bidadi & Harohalli Industrial Belt", href: "/bengaluru/bidadi-harohalli" },
 ];
 
 export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
@@ -53,9 +54,9 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
     hubDisplayName: "Bengaluru Manpower Supply",
     parentHub: { label: "Bengaluru & Karnataka Hub", path: "/bengaluru-manpower-facility-management" },
     breadcrumbLabel: "Manpower Supply Company in Bangalore",
-    metaTitle: "Manpower Supply Company in Bangalore | Blue-Collar & PF/ESIC | ACS",
+    metaTitle: "Manpower Supply Company in Bangalore | PF & ESIC | ACS",
     metaDescription:
-      "Trusted manpower supply company in Bangalore & blue collar staffing agency since 2000. 100% PF ESIC compliant manpower agency in Bengaluru (5 to 500+ staff). +91 93314 88999.",
+      "Blue-collar manpower in Bangalore for batches of 5 to 500+: helpers, loaders, packers and operators, with PF/ESIC proof. WhatsApp +91 93314 88999.",
     keywords: [
       "manpower supply company in bangalore",
       "blue collar staffing agency bangalore",
@@ -65,14 +66,14 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
       "KAE 411 LWA 2023 compliant staffing",
     ],
     eyebrow: "HSR Layout Regional Office (560102) • 5 to 500+ Staff • +91 93314 88999",
-    h1: "Manpower Supply Company in Bangalore — Blue-Collar Staffing & PF/ESIC Compliance",
+    h1: "Manpower Supply Company in Bangalore: Helpers, Loaders and Operators",
     heroSubtitle:
       "Advance Corporate Security is a blue collar staffing agency in Bangalore and PF ESIC compliant manpower agency serving factories, 3PL warehouses, IT campuses, and MSMEs across Greater Bengaluru. Every deployment runs on direct employer-of-record payroll under Karnataka Notification No. KAE 411 LWA 2023 with full monthly ECR and TRRN documentation.",
     serviceType: "Blue-Collar Manpower Supply & PF/ESIC Compliant Staffing",
     defaultService: "Blue-Collar Manpower Supply (Bangalore)",
     corridors: [
       "Peenya Industrial Area",
-      "Nelamangala & Dabaspet",
+      "Nelamangala & Dobbaspet (Dabaspet)",
       "Bommasandra & Jigani",
       "Chandapura & Electronic City",
       "Whitefield & Hoskote",
@@ -112,7 +113,7 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
       {
         heading: "How Our PF, ESIC & Karnataka Minimum Wage Billing Actually Works",
         paragraphs: [
-          "In Karnataka, Consolidated Notification No. KAE 411 LWA 2023 sets Zone 1 (Greater Bengaluru BBMP) minimum Basic + VDA starting at ₹24,407/month for unskilled staff and scaling up to ₹32,145/month for highly skilled leads. Because Zone 1 gross wages exceed the ₹21,000 ESIC statutory ceiling, many agencies either cut corners on insurance or quote misleadingly low ESIC figures that fall apart during audits.",
+          "In Karnataka, under the 22 May 2026 Notification No. KAE 411 LWA 2023 (currently under High Court challenge, with no stay reported as of 8 December 2026), Zone 1 (Greater Bengaluru) minimum Basic + VDA starts at ₹24,407/month for unskilled staff and scales up to ₹32,145/month for highly skilled leads. Because Zone 1 gross wages exceed the ₹21,000 ESIC statutory ceiling, many agencies either cut corners on insurance or quote misleadingly low ESIC figures that fall apart during audits.",
           "Our cost sheets spell out every line transparently from the start: Basic + VDA, Employer EPF (13.00% capped or actual as chosen), Workmen's Compensation & Group Personal Accident (GPA) coverage when wages cross ₹21,000 (or ESIC at 3.25% wherever applicable in Zone 3 / eligible cases), Statutory Bonus (8.33%), Gratuity provision (4.81%), annual KLWF (₹100 employer / ₹50 employee), leave/reliever allowance, and agency management fee.",
         ],
       },
@@ -120,7 +121,7 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
         heading: "Mobilization Timeline & Day-to-Day Retention Discipline",
         paragraphs: [
           "Sourcing in Bengaluru is only half the job—keeping month-three attrition under control is where real plant productivity is won. Our field mobilizers recruit inside the residential pockets adjacent to your gate (Nelamangala locals for Tumkur Road, Hoskote/Malur locals for Old Madras Road, Chandapura/Attibele locals for Hosur Road) so commute fatigue doesn't push workers off early morning shifts.",
-          "Standard batches of 10 to 50 general workers deploy within 12–24 hours of PO approval and shift-timing sign-off. Larger ramps of 100+ personnel are staged in weekly training-ready cohorts aligned with your line supervisor's induction capacity.",
+          "Standard batches of 10 to 50 general workers deploy within 24–48 hours of PO approval and shift-timing sign-off. Larger ramps of 100+ personnel are staged in weekly training-ready cohorts aligned with your line supervisor's induction capacity.",
         ],
       },
     ],
@@ -169,41 +170,41 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
     hubDisplayName: "Bengaluru Contract Labour",
     parentHub: { label: "Bengaluru & Karnataka Hub", path: "/bengaluru-manpower-facility-management" },
     breadcrumbLabel: "Contract Labour Contractor in Bangalore",
-    metaTitle: "Contract Labour Contractor in Bangalore | CLRA, PF & ESIC | ACS",
+    metaTitle: "Contract Labour Contractor in Bangalore | PF & ESIC | ACS",
     metaDescription:
-      "Registered contract labour contractor in Bangalore for factories, warehouses & infra sites. Full CLRA compliance, muster rolls, bank payroll & KAE 411 wages. +91 93314 88999.",
+      "Contract workers for Bengaluru factories and warehouses, with muster rolls, bank payroll and monthly PF/ESIC proof. Call +91 93314 88999.",
     keywords: [
       "contract labour contractor in bangalore",
-      "CLRA manpower agency bengaluru",
-      "registered labour supplier bangalore",
+      "OSH Code manpower agency bengaluru",
+      "contract staffing supplier bangalore",
       "third party payroll staffing karnataka",
       "contract workers supply bangalore",
     ],
-    eyebrow: "CLRA-Ready Employer of Record • Bengaluru & KIADB • +91 93314 88999",
-    h1: "Contract Labour Contractor in Bangalore — CLRA-Compliant Bulk Staffing",
+    eyebrow: "OSH Code Ready Employer of Record • Bengaluru & KIADB • +91 93314 88999",
+    h1: "Contract Labour Contractor in Bangalore for Factories and Warehouses",
     heroSubtitle:
-      "As a registered contract labour contractor in Bangalore, Advance Corporate Security absorbs statutory payroll risk, attendance governance, and Form-V / ECR compliance so your HR and legal teams stay fully protected across single-site and multi-plant Karnataka operations.",
-    serviceType: "CLRA Contract Labour Supply & Third-Party Workforce Payroll",
-    defaultService: "Contract Labour Supply (CLRA Compliant)",
+      "Advance Corporate Security supplies contract workers for Bengaluru factories and warehouses with transparent muster rolls, direct bank payroll, and monthly PF/ESIC proof—aligned with the OSH Code (50-worker contractor licence threshold).",
+    serviceType: "OSH Code Compliant Contract Labour Supply & Third-Party Workforce Payroll",
+    defaultService: "Contract Labour Supply (OSH Code Aligned)",
     corridors: [
       "Peenya Phases 1–4",
       "Bommasandra & Jigani",
       "Bidadi & Harohalli",
       "Hoskote & Narasapura",
-      "Nelamangala & Dabaspet",
+      "Nelamangala & Dobbaspet (Dabaspet)",
       "Whitefield & Malur",
       "Devanahalli KIADB",
     ],
     clientLogos: KA_LOGOS,
     sections: [
       {
-        heading: "Zero Vicarious Liability Under the Contract Labour (R&A) Act, 1970",
+        heading: "Zero Principal-Employer Wage Risk Under the OSH Code (Section 55)",
         paragraphs: [
-          "Many Bengaluru manufacturing plants and logistics parks get burned not by hourly wage rates, but by missing statutory registers during Labour Department or principal-employer client audits. Under Section 21(4) of the CLRA Act, if a labour contractor fails to pay wages on time or misses PF/ESIC deposits, the liability legally reverts to your company.",
-          "ACS eliminates that exposure through strict process control. Before your first batch joins, our HSR Layout compliance team aligns your Form-III principal-employer registration details, verifies our applicable labour-license thresholds (for 20+ contract workers), issues standardized employment letters, and builds digital muster rolls linked directly to bank-account payroll runs.",
+          "Many Bengaluru manufacturing plants and logistics parks get burned not by hourly wage rates, but by missing statutory registers during Labour Department or principal-employer client audits. The CLRA Act was repealed on 21 November 2025 and replaced by the OSH Code—under Section 55 of the OSH Code, if a contractor pays late or short, the principal employer must pay the wages owed and may recover them from the contractor.",
+          "ACS eliminates that exposure through strict process control. Before your first batch joins, our HSR Layout compliance team verifies applicable contractor-licensing thresholds (50 contract workers under the OSH Code; verify Karnataka state rule forms with counsel), issues standardized employment letters, and builds digital muster rolls linked directly to bank-account payroll runs.",
         ],
         bullets: [
-          "Support with CLRA registers (Muster Roll, Wage Register, Overtime, Fines & Deductions)",
+          "Digital muster rolls, wage registers, overtime records & bank NEFT proofs",
           "Full monthly compliance pack issued before invoice release—no chasing follow-ups",
           "Strict 18+ age verification & Aadhaar/PAN KYC prior to gate entry",
           "Contractual indemnification clauses covering statutory PF, ESIC, Bonus & minimum wages",
@@ -223,7 +224,7 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
         ],
       },
       {
-        heading: "Why Union-Free Operational Calm Matters on Day-to-Day Shifts",
+        heading: "Why Clear Wage Communication Matters on Day-to-Day Shifts",
         paragraphs: [
           "Most shop-floor friction starts with minor, preventable misunderstandings: late overtime reconciliation, unannounced deductions, or absent supervisors who don't speak Kannada, Hindi, or Telugu to the workforce. Our site leads communicate clearly in local languages, post approved wage structures openly, and settle queries within 48 hours so your plant stays focused on output.",
         ],
@@ -232,9 +233,9 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
     wageTable: KA_WAGE_TABLE,
     faqs: [
       {
-        question: "Do we need a CLRA labour license if we hire more than 20 contract workers?",
+        question: "Do we still need a CLRA licence or Form V in Karnataka?",
         answer:
-          "Yes, under the Contract Labour (Regulation & Abolition) Act thresholds applicable in Karnataka, principal employers and contractors align registration and Form-V licensing documentation once contract headcount crosses the statutory threshold. Our compliance desk guides your admin team through every document step.",
+          "The CLRA Act was repealed on 21 November 2025 and replaced by the OSH Code. A contractor now needs a licence from 50 contract workers (not 20). Forms used in Karnataka depend on state rules, so always verify current licensing requirements with your compliance desk.",
       },
       {
         question: "Can ACS take over our existing 40–100 contract workers onto compliant payroll?",
@@ -251,7 +252,7 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
     relatedLinks: [
       { label: "Manpower Supply Company in Bangalore", href: "/bengaluru/manpower-supply" },
       { label: "Factory Manpower Supply Bangalore", href: "/bengaluru/factory-manpower" },
-      { label: "Karnataka Minimum Wages Schedule", href: "/procurement/security-minimum-wages-karnataka" },
+      { label: "Karnataka Minimum Wages Schedule", href: "/procurement/minimum-wages-karnataka" },
       ...BENGALURU_CORRIDOR_LINKS.slice(0, 3),
     ],
   },
@@ -264,9 +265,9 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
     hubDisplayName: "Bengaluru Factory Manpower",
     parentHub: { label: "Bengaluru & Karnataka Hub", path: "/bengaluru-manpower-facility-management" },
     breadcrumbLabel: "Factory Manpower Supply Bangalore",
-    metaTitle: "Factory Manpower Supply Bangalore | Production & Helpers | ACS",
+    metaTitle: "Factory Manpower Supply Bangalore | Helpers & ITI | ACS",
     metaDescription:
-      "Reliable factory manpower supply Bangalore for Peenya, Bommasandra, Jigani, Bidadi, Narasapura & Devanahalli plants. Assembly operators, CNC helpers & ITI trades. +91 93314 88999.",
+      "Production helpers, assembly operators and ITI trades for factories in Peenya, Bommasandra, Bidadi and Devanahalli. Quote: +91 93314 88999.",
     keywords: [
       "factory manpower supply bangalore",
       "production line helpers bengaluru",
@@ -275,7 +276,7 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
       "electronics assembly workers devanahalli",
     ],
     eyebrow: "Manufacturing & OEM Staffing • 3-Shift Ready • +91 93314 88999",
-    h1: "Factory Manpower Supply Bangalore — Production Helpers, Operators & Line Staffing",
+    h1: "Factory Manpower Supply in Bangalore for Production and Assembly Lines",
     heroSubtitle:
       "Keep shift targets on schedule across Peenya, Bommasandra, Jigani, Bidadi, Harohalli, Hoskote, Narasapura, and Devanahalli with screened factory helpers, machine-tending assistants, packaging operators, and ITI tradespeople on 100% compliant ACS payroll.",
     serviceType: "Factory Manpower Supply & Manufacturing Production Staffing",
@@ -352,9 +353,9 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
     hubDisplayName: "Bengaluru Warehouse Manpower",
     parentHub: { label: "Bengaluru & Karnataka Hub", path: "/bengaluru-manpower-facility-management" },
     breadcrumbLabel: "Warehouse Manpower Supply in Bangalore",
-    metaTitle: "Warehouse Manpower Supply in Bangalore | Packing & Helpers | ACS",
+    metaTitle: "Warehouse Manpower in Bangalore | Loaders & Packers | ACS",
     metaDescription:
-      "Bulk warehouse manpower supply in Bangalore: packing and helper manpower, pickers, sorters & dock supervisors for 3PL, e-commerce & cold storage. +91 93314 88999.",
+      "Pickers, packers, helpers and loading crews for 3PL warehouses in Hoskote, Nelamangala and Whitefield. Request a quote on +91 93314 88999.",
     keywords: [
       "warehouse manpower supply in bangalore",
       "packing and helper manpower bangalore",
@@ -363,13 +364,13 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
       "warehouse helpers hoskote nelamangala",
     ],
     eyebrow: "3PL, E-Commerce & Cold Chain • Same-Day to 24-Hr Dispatch • +91 93314 88999",
-    h1: "Warehouse Manpower Supply in Bangalore — Packing, Helper & Fulfillment Crews",
+    h1: "Warehouse Manpower in Bangalore: Pickers, Packers, Helpers and Loaders",
     heroSubtitle:
       "Hit dock-to-stock SLAs and dispatch cut-offs with verified warehouse manpower supply in Bangalore—covering packing and helper manpower, pickers, put-away staff, barcode scanners, reverse-logistics sorters, and shift leads across Nelamangala, Hoskote, Whitefield, Bommasandra, and Chandapura.",
     serviceType: "Warehouse Manpower Supply, Packing & Helper Staffing",
     defaultService: "Warehouse Manpower (Pickers, Packers & Helpers)",
     corridors: [
-      "Nelamangala & Dabaspet",
+      "Nelamangala & Dobbaspet (Dabaspet)",
       "Hoskote & Malur",
       "Whitefield & Soukya Road",
       "Bommasandra & Jigani",
@@ -421,7 +422,7 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
       {
         question: "How quickly can you replace underperforming or absent warehouse helpers?",
         answer:
-          "Multi-headcount sites are backed by corridor-specific standby benches so short-notice replacements arrive within 12–24 hours without pulling your team lead off floor dispatch.",
+          "Multi-headcount sites are backed by corridor-specific standby benches so short-notice replacements arrive within 24–48 hours without pulling your team lead off floor dispatch.",
       },
     ],
     rateCard: KA_RATE_CARD,
@@ -459,7 +460,7 @@ export const BENGALURU_SEO_SERVICES: Record<string, SouthIndiaPageData> = {
     defaultService: "Loading / Unloading (Hamali) Crew",
     corridors: [
       "Peenya & Yeshwantpur",
-      "Nelamangala & Dabaspet",
+      "Nelamangala & Dobbaspet (Dabaspet)",
       "Hoskote & Whitefield",
       "Bommasandra & Jigani",
       "Chandapura & Attibele",

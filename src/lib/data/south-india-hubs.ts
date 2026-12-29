@@ -5,6 +5,7 @@ import {
   KA_WAGES_ZONE_3,
   KA_LWF,
 } from "@/lib/ka-wages";
+import { kaProcurementFaqObjects } from "@/lib/ka-faqs";
 
 export interface SouthIndiaClientLogo {
   name: string;
@@ -83,8 +84,8 @@ const TS_LOGOS: SouthIndiaClientLogo[] = [
 
 const KA_WAGE_TABLE: SouthIndiaWageTable = {
   title: `Karnataka Minimum Wages & Compliance Table (${KA_CURRENT_PERIOD})`,
-  note: `Based on Karnataka Labour Department Notification No. KAE 411 LWA 2023. Employer statutory overheads include EPF (13.00%), ESIC (3.25% up to ₹21,000 gross or WC/GPA cover above ₹21,000), Bonus (8.33%), Gratuity (4.81%), and KLWF (Employee ₹${KA_LWF.employee} / Employer ₹${KA_LWF.employer} annually).`,
-  headers: ["Skill Category", "Zone 1 (Bengaluru BBMP)", "Zone 2 (Mysuru / Hubballi / Mangaluru)", "Zone 3 (Rural / Greenfield KIADB)"],
+  note: `Based on Karnataka’s 22 May 2026 notification (No. KAE 411 LWA 2023). Note: The notification is under High Court challenge, with no stay reported as of 8 December 2026. Employer statutory overheads include EPF (13.00%), ESIC (3.25% up to ₹21,000 gross or WC/GPA cover above ₹21,000), Bonus (8.33%), Gratuity (4.81%), and KLWF (Employee ₹${KA_LWF.employee} / Employer ₹${KA_LWF.employer} annually).`,
+  headers: ["Skill Category", "Zone 1 (Greater Bengaluru)", "Zone 2 (Mysuru / Hubballi / Mangaluru)", "Zone 3 (Rural / Greenfield KIADB)"],
   rows: [
     ["Unskilled (Helpers / Loaders)", `${fmt(KA_WAGES_ZONE_1.unskilled.monthly)}/mo (${fmt(KA_WAGES_ZONE_1.unskilled.daily)}/day)`, `${fmt(KA_WAGES_ZONE_2.unskilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_3.unskilled.monthly)}/mo`],
     ["Semi-Skilled (Packers / Operators)", `${fmt(KA_WAGES_ZONE_1.semiSkilled.monthly)}/mo (${fmt(KA_WAGES_ZONE_1.semiSkilled.daily)}/day)`, `${fmt(KA_WAGES_ZONE_2.semiSkilled.monthly)}/mo`, `${fmt(KA_WAGES_ZONE_3.semiSkilled.monthly)}/mo`],
@@ -149,9 +150,9 @@ export const SOUTH_INDIA_PAGES: Record<string, SouthIndiaPageData> = {
     region: "karnataka",
     hubDisplayName: "Bengaluru & Karnataka",
     breadcrumbLabel: "Bengaluru & Karnataka Hub",
-    metaTitle: "Bengaluru Manpower, Soft IFM & MEP Staffing Agency | ACS",
+    metaTitle: "Bengaluru Manpower & Facility Services for Industry | ACS",
     metaDescription:
-      "HSR Layout Bengaluru office: 100% PF/ESIC compliant blue-collar manpower, warehouse loaders, factory staffing, Soft IFM housekeeping & MEP technicians across Karnataka.",
+      "Industrial manpower, warehouse loaders, factory helpers, housekeeping and MEP technicians from our HSR Layout, Bengaluru office. Call +91 93314 88999.",
     keywords: [
       "manpower outsourcing Bengaluru",
       "blue collar staffing Karnataka",
@@ -161,9 +162,9 @@ export const SOUTH_INDIA_PAGES: Record<string, SouthIndiaPageData> = {
       "MEP technicians Bengaluru IT parks",
     ],
     eyebrow: "Karnataka Regional Office • HSR Layout, Bengaluru (560102) • +91 93314 88999",
-    h1: "Bengaluru & Karnataka Blue-Collar Manpower, Factory Staffing & Soft IFM",
+    h1: "Industrial Manpower and Facility Services in Bengaluru",
     heroSubtitle:
-      "Operating from our HSR Layout 6th Sector office on Outer Ring Road, Advance Corporate Security supplies verified warehouse loaders, factory floor operators, mechanized housekeeping crews, and licensed MEP technicians across Greater Bengaluru and all 31 Karnataka districts under 100% CLRA, EPF, ESIC, and KAE 411 LWA 2023 compliance.",
+      "Advance Corporate Security (ACS) is a manpower outsourcing company with a regional office in HSR Layout, Bengaluru. It supplies warehouse loaders, factory helpers, housekeeping staff, MEP technicians and direct placement to industrial sites across Greater Bengaluru, with monthly PF and ESIC documentation. Established 2000; ISO 9001:2015 certified.",
     serviceType: "Blue-Collar Manpower, Factory Staffing, Soft IFM & MEP Maintenance",
     defaultService: "Blue-Collar Manpower / Factory Staffing",
     corridors: [
@@ -176,7 +177,7 @@ export const SOUTH_INDIA_PAGES: Record<string, SouthIndiaPageData> = {
       "Devanahalli Aerospace SEZ",
       "Bidadi & Harohalli",
       "Hoskote & Narasapura",
-      "Nelamangala & Dabaspet",
+      "Nelamangala & Dobbaspet (Dabaspet)",
       "Doddaballapur",
     ],
     clientLogos: KA_LOGOS,
@@ -185,11 +186,11 @@ export const SOUTH_INDIA_PAGES: Record<string, SouthIndiaPageData> = {
         heading: "Why Bengaluru Plant Heads & Admin Teams Choose a Local HSR Layout Partner",
         paragraphs: [
           "Managing blue-collar attendance in Bengaluru is rarely a sourcing problem on Day 1—it becomes a retention and statutory problem by Month 2. When workers commute from Nelamangala, Hoskote, Chandapura, or Doddaballapur, small delays in salary credit, missing PF/UAN mapping, or absent field supervisors immediately trigger 15–20% shift dropouts.",
-          "Our Karnataka regional desk sits directly on the Outer Ring Road corridor in HSR Layout Sector 6. That means site supervisors run physical morning roll-calls, handle urgent reliever swaps within 12–24 hours, and reconcile muster data before payroll closes—not three states away over email.",
+          "Our Karnataka regional desk sits directly on the Outer Ring Road corridor in HSR Layout Sector 6. That means site supervisors run physical morning roll-calls, handle urgent reliever swaps within 24–48 hours, and reconcile muster data before payroll closes—not three states away over email.",
           "Every worker deployed by ACS in Karnataka is hired on direct employer-of-record payroll with Aadhaar KYC, bank-account verification, and complete statutory coverage. Your plant or GCC never inherits hidden wage liability or unfiled ECR arrears.",
         ],
         bullets: [
-          "12–24 hour mobilization for 10 to 50 worker batches in Greater Bengaluru",
+          "24–48 hour mobilization for standard batches in Greater Bengaluru",
           "Direct bank salary on fixed monthly date with downloadable payslips",
           "Monthly audit pack: UAN-linked EPF ECR, TRRN proof, ESIC receipt & KLWF",
           "Dedicated local supervisor & reliever bench across North, South & East Bengaluru",
@@ -211,7 +212,7 @@ export const SOUTH_INDIA_PAGES: Record<string, SouthIndiaPageData> = {
       {
         heading: "Statutory Clarity Under Notification No. KAE 411 LWA 2023",
         paragraphs: [
-          "Karnataka's consolidated minimum wage structure divides deployments into Zone 1 (Greater Bengaluru BBMP), Zone 2 (other City Municipal Corporations and district headquarters), and Zone 3 (rural taluks and greenfield KIADB nodes). Because Zone 1 gross rates exceed the ₹21,000 ESIC ceiling for most skill bands, ACS transparently budgets Workmen's Compensation & Group Personal Accident (GPA) coverage so workers remain protected without surprise invoice add-ons.",
+          "Karnataka's consolidated minimum wage structure (22 May 2026 Notification No. KAE 411 LWA 2023; under High Court challenge, no stay reported as of 8 December 2026) divides deployments into Zone 1 (Greater Bengaluru), Zone 2 (other City Municipal Corporations and district headquarters), and Zone 3 (rural taluks and greenfield KIADB nodes). Because Zone 1 gross rates exceed the ₹21,000 ESIC ceiling for most skill bands, ACS transparently budgets Workmen's Compensation & Group Personal Accident (GPA) coverage so workers remain protected without surprise invoice add-ons.",
         ],
       },
     ],
@@ -258,37 +259,17 @@ export const SOUTH_INDIA_PAGES: Record<string, SouthIndiaPageData> = {
       },
     ],
     wageTable: KA_WAGE_TABLE,
-    faqs: [
-      {
-        question: "How quickly can ACS deploy 30–50 verified warehouse or factory workers in Bengaluru?",
-        answer:
-          "For standard batches of 10 to 50 helpers, loaders, or housekeeping staff inside Greater Bengaluru, Peenya, Hoskote, Chandapura, or Bidadi, mobilization typically takes 12 to 24 hours after PO confirmation and shift sign-off. Larger 100+ ramps are staggered over 3 to 7 days with KYC checks completed prior to joining.",
-      },
-      {
-        question: "How is ESIC handled when Karnataka Zone 1 minimum wages cross ₹21,000?",
-        answer:
-          "Under Karnataka Notification No. KAE 411 LWA 2023, Zone 1 monthly Basic + VDA starts at ₹24,407 for unskilled workers, which exceeds the ₹21,000 ESIC wage ceiling. ACS covers eligible staff under Workmen's Compensation (WC) and Group Personal Accident (GPA) insurance and documents the exact policy cost in your commercial sheet.",
-      },
-      {
-        question: "Does ACS handle PF, attendance, and payroll reconciliation locally in Bengaluru?",
-        answer:
-          "Yes. All payroll, muster verification, UAN generation, EPF ECR deposits, and KLWF annual remittances are handled by ACS as the employer-of-record, supported by our HSR Layout Sector 6 regional office.",
-      },
-      {
-        question: "What is the minimum team size for Bengaluru contracts?",
-        answer:
-          "We support both MSME sites starting from 5 workers (for example, a small warehouse or MEP AMC team) and large multi-shift manufacturing or 3PL hubs running 100 to 500+ deployed staff.",
-      },
-    ],
+    faqs: kaProcurementFaqObjects,
     rateCard: KA_RATE_CARD,
     relatedLinks: [
-      { label: "Peenya & Nelamangala Corridor", href: "/bengaluru/peenya-nelamangala" },
+      { label: "Peenya, Nelamangala & Dobbaspet Corridor", href: "/bengaluru/peenya-nelamangala" },
       { label: "Bommasandra, Jigani & Chandapura", href: "/bengaluru/bommasandra-jigani-chandapura" },
       { label: "Whitefield, Hoskote & Malur", href: "/bengaluru/whitefield-hoskote-malur" },
       { label: "HSR Layout, ORR & Bellandur", href: "/bengaluru/hsr-layout-orr-bellandur" },
       { label: "Electronic City & Bommanahalli", href: "/bengaluru/electronic-city-bommanahalli" },
       { label: "Devanahalli & KIADB Aerospace SEZ", href: "/bengaluru/devanahalli-kiadb-aerospace" },
-      { label: "Karnataka Wage Schedule 2026–27", href: "/procurement/security-minimum-wages-karnataka" },
+      { label: "Bidadi & Harohalli Industrial Belt", href: "/bengaluru/bidadi-harohalli" },
+      { label: "Karnataka Minimum Wages Schedule", href: "/procurement/minimum-wages-karnataka" },
     ],
   },
 

@@ -28,7 +28,7 @@ export const siteConfig = {
   shortName: "ACS",
   tagline: "Eastern India's Trusted Manpower & Facility Management Since 2000",
   description:
-    "Advance Corporate Security (ACS) is a professionally managed, PSARA-licensed and ISO 9001:2015 certified Integrated B2B Industrial Workforce, Facility Management & Security Partner headquartered in Barrackpore (West Bengal) with a Regional Office in HSR Layout, Bengaluru (Karnataka), serving 850+ cities nationwide since 2000. We provide PSARA Security Guards, Bulk Blue-Collar Manpower, Warehouse Hamali Labour, Corporate Housekeeping, Pest Control, MEP Maintenance, Fire Fighting, Payroll Management, and Horticulture services.",
+    "Advance Corporate Security (ACS) is an ISO 9001:2015 certified B2B industrial manpower, blue-collar staffing, warehouse hamali, corporate & industrial housekeeping, Soft IFM, and MEP maintenance partner headquartered in Barrackpore (West Bengal) with a Regional Office in HSR Layout, Bengaluru (Karnataka), serving 850+ cities nationwide since 2000.",
   foundedYear: 2000,
   certification: "ISO 9001:2015",
   founder: "Jai Gopal Roy",
@@ -37,7 +37,7 @@ export const siteConfig = {
   entityType: "Sole Proprietorship",
   statutoryTimeline:
     "Founded in 2000 as a private security and facility management proprietary enterprise by Mr. Jai Gopal Roy; formally registered under GSTIN 19AJKPR7582B1ZR upon enactment of the Central GST Act in July 2017.",
-  psaraJurisdictions: ["West Bengal", "Delhi NCR", "Jharkhand"] as const,
+  psaraJurisdictions: ["West Bengal", "Jharkhand"] as const,
   operationalHeadcount: "5000+",
 
   // --- Domain & URLs ---
@@ -76,7 +76,7 @@ export const siteConfig = {
         "1st Floor, Port Plaza, Port Blair Lane, Shanti Bazar Lane, Barrackpore, West Bengal — 700120",
       mapsUrl: "https://share.google/zcmdLHlxS8Ih6TA3l",
       gbpUrl: "https://share.google/zcmdLHlxS8Ih6TA3l",
-      serviceCoverage: "Eastern & Northern Hub: West Bengal, Delhi NCR, Jharkhand",
+      serviceCoverage: "Eastern Hub: West Bengal & Jharkhand",
       phone: "+91 93399 88999",
       geo: { lat: 22.7591, lng: 88.3655 },
     },

@@ -132,7 +132,7 @@ export default function IntegratedSolutionsSection() {
             suppressHydrationWarning
             className="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#0d2458] tracking-tight leading-snug font-roboto"
           >
-            Integrated Solutions for {currentCity.name}, {currentCity.state} Enterprises
+            Integrated Solutions for {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`} Enterprises
           </h2>
         </div>
 

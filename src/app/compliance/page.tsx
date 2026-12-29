@@ -49,7 +49,7 @@ const faqs = [
   {
     question: "Is ACS PSARA licensed in all states it operates in?",
     answer:
-      "ACS holds direct PSARA Form-V licenses in West Bengal (Head Office), Delhi (NCR Hub), and Jharkhand (Eastern Zone). In other states, ACS deploys through state-registered PSARA partner entities with full compliance oversight, ensuring every guard deployed is covered under the Private Security Agencies (Regulation) Act 2005.",
+      "ACS holds direct PSARA Form-V licenses in West Bengal (Head Office) and Jharkhand (Eastern Zone). Outside these jurisdictions, ACS focuses on direct blue-collar manpower, Soft IFM, and MEP staffing.",
   },
   {
     question: "How are minimum wages calculated for security guards?",
@@ -370,7 +370,7 @@ export default function StatutoryCompliancePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/15 max-w-5xl">
             <div className="bg-white/10 border border-white/15 rounded-xl p-3.5 backdrop-blur-xs">
               <div className="text-emerald-400 font-bold text-sm mb-0.5">PSARA Licensed</div>
-              <div className="text-slate-200 text-xs">WB, Delhi &amp; Jharkhand — Direct</div>
+              <div className="text-slate-200 text-xs">WB &amp; Jharkhand — Direct</div>
             </div>
             <div className="bg-white/10 border border-white/15 rounded-xl p-3.5 backdrop-blur-xs">
               <div className="text-sky font-bold text-sm mb-0.5">13 States Covered</div>
@@ -936,7 +936,7 @@ export default function StatutoryCompliancePage() {
                 </p>
                 <ul className="space-y-2 text-xs text-slate-200 mb-6">
                   {[
-                    "PSARA Form-V License Copies (WB, Delhi, Jharkhand)",
+                    "PSARA Form-V License Copies (WB & Jharkhand)",
                     "Monthly EPF ECR Challans & TRRN Receipts",
                     "ESIC Form 5 Payment Receipts",
                     "ISO 9001:2015 Certificate",

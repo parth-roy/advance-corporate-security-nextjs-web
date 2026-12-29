@@ -14,7 +14,7 @@ export default function DynamicGeoFactBox() {
     { label: "24×7 Operations", value: `Control Room active for ${currentCity.name}` },
     { label: "Govt. Empanelment", value: "Indian Air Force, BSF, Indian Oil, HAL" },
     { label: "Operational Hub", value: `${currentCity.name} (${currentCity.state})` },
-    { label: "Pan-India Reach", value: "828 operational cities nationwide" },
+    { label: "Pan-India Reach", value: "850+ operational cities nationwide" },
   ];
 
   return (

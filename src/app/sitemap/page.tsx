@@ -372,7 +372,7 @@ export default function HtmlSitemapPage() {
                 Statutory Credentials Vault
               </h3>
               <p className="text-xs text-slate-500 mt-1">
-                Form-V PSARA licenses (WB, Delhi, Jharkhand), ISO certificates, GSTIN &amp; EPFO codes.
+                Form-V PSARA licenses (WB &amp; Jharkhand), ISO certificates, GSTIN &amp; EPFO codes.
               </p>
             </Link>
 
@@ -1161,7 +1161,7 @@ export default function HtmlSitemapPage() {
                 </Link>
 
                 <Link
-                  href="/procurement/security-minimum-wages-karnataka"
+                  href="/procurement/minimum-wages-karnataka"
                   className="block p-3.5 rounded-xl border border-slate-150 bg-slate-50/50 hover:bg-white hover:border-emerald-500 hover:shadow-xs transition-all group"
                 >
                   <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-800">

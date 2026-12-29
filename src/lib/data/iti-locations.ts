@@ -442,7 +442,7 @@ export const ITI_LOCATIONS: ItiLocationNode[] = [
     industrialZones: ["Peenya Stages I–IV", "Jalahalli Aerospace Ancillary Belt", "Yeshwanthpur Heavy Tooling Corridor"],
     nearestItis: ["Govt ITI Peenya", "Govt Tool Room & Training Centre (GTTC) Rajajinagar"],
     localPowerAndShiftNote: "Asia's dense CNC/VMC, aerospace tooling, hydraulic press, and 3-shift industrial electrician/fitter concentration.",
-    statutoryHook: "Karnataka Zone 1 Skilled/Highly Skilled Wages, Peenya non-unionized biometric gate deployment, KLWF & EPF/ESIC pass-through.",
+    statutoryHook: "Karnataka Zone 1 Skilled/Highly Skilled Wages, Peenya biometric gate deployment, KLWF & EPF/ESIC pass-through.",
     nearbySlugs: ["bengaluru", "dobbaspet", "yelahanka", "bidadi", "devanahalli", "tumakuru"],
     zoneHubSlug: "peenya-bengaluru-iti",
     commandHq: "HSR Layout Regional Office, Bengaluru",

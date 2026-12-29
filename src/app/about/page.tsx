@@ -11,7 +11,7 @@ import AcsFactSheet from "@/components/common/AcsFactSheet";
 export const metadata: Metadata = {
   title: "About Us — 25 Years of Trusted Security & Facility Management",
   description:
-    "Learn about Advance Corporate Security (ACS) — founded in 2000, ISO 9001:2015 certified, PSARA licensed in West Bengal, Delhi & Jharkhand, with Registered Corporate HQ in Barrackpore (West Bengal) and Regional Office in HSR Layout, Bengaluru (Karnataka). Serving 850+ cities across India.",
+    "Learn about Advance Corporate Security (ACS) — founded in 2000, ISO 9001:2015 certified, PSARA licensed in West Bengal & Jharkhand, with Registered Corporate HQ in Barrackpore (West Bengal) and Regional Office in HSR Layout, Bengaluru (Karnataka). Serving 850+ cities across India.",
   alternates: { canonical: `${siteConfig.url}/about` },
 };
 
@@ -58,7 +58,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
-              Advance Corporate Security (ACS) provides comprehensive, government-empanelled workforce outsourcing, PSARA-licensed armed &amp; unarmed security guards, and integrated facility management across 800+ cities — PSARA licensed in West Bengal, Delhi &amp; Jharkhand, with deployment capability across India.
+              Advance Corporate Security (ACS) provides comprehensive, government-empanelled workforce outsourcing, industrial manpower, Soft IFM, and integrated facility management across 800+ cities — with direct PSARA licensing in West Bengal &amp; Jharkhand.
             </p>
 
             <div className="flex flex-wrap gap-3 items-center">

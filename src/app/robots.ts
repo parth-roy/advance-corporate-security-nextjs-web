@@ -1,26 +1,28 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/config';
 
+const SHARED_DISALLOW = ['/api/', '/admin/', '/quote?*', '/*?s=*'];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/', '/admin/', '/quote?*', '/*?s=*'],
+        disallow: SHARED_DISALLOW,
       },
-      // Explicitly allow all major AI crawlers
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'ChatGPT-User', allow: '/' },
-      { userAgent: 'OAI-SearchBot', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'anthropic-ai', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Amazonbot', allow: '/' },
-      { userAgent: 'Applebot-Extended', allow: '/' },
-      { userAgent: 'Applebot', allow: '/' },
-      { userAgent: 'Bingbot', allow: '/' },
+      // Explicitly allow major AI & search crawlers while keeping Disallow rules intact
+      { userAgent: 'GPTBot', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'ChatGPT-User', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'OAI-SearchBot', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'Google-Extended', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'ClaudeBot', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'anthropic-ai', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'PerplexityBot', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'Amazonbot', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'Applebot-Extended', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'Applebot', allow: '/', disallow: SHARED_DISALLOW },
+      { userAgent: 'Bingbot', allow: '/', disallow: SHARED_DISALLOW },
     ],
     sitemap: [
       `${siteConfig.url}/sitemap.xml`,

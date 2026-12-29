@@ -27,7 +27,7 @@ const FACT_ROWS = [
   },
   {
     label: "PSARA Licensing Footprint",
-    value: "Direct PSARA Form-V Licenses in West Bengal, Delhi NCR & Jharkhand + Direct CLRA Blue-Collar, IFM & ITI Payroll Pan-India",
+    value: "Direct PSARA Form-V Licenses in West Bengal & Jharkhand + Direct Blue-Collar, IFM & ITI Payroll Pan-India",
   },
   {
     label: "Defence, PSU & Institutional Clients",

@@ -8,7 +8,7 @@
 > **Karnataka & Bengaluru Office (Southern Regional HQ):** No. 2, 3rd Floor, Khata No. 41/2, Near Service Road, Outer Ring Road, 6th Sector (Near JSS Public School), HSR Layout, Bengaluru, Karnataka 560102
 > **Verified Google Business Profile (Karnataka / Bengaluru Office):** https://share.google/WPzVU7ayJqDkktpkx
 > **Tax & Statutory IDs:** GSTIN `19AJKPR7582B1ZR` | PAN `AJKPR7582B` | ISO 9001:2015 Certified
-> **Direct PSARA Jurisdictions:** West Bengal, Delhi NCR, Jharkhand (Pan-India partner grid across 850+ cities)
+> **Direct PSARA Jurisdictions:** West Bengal & Jharkhand (Blue-Collar Manpower, Soft IFM & MEP Pan-India across 850+ cities)
 > **Active Workforce Scale:** 5,000+ deployed personnel across 858 cities (147 West Bengal hubs across all 23 districts; 56+ Karnataka hubs across all 31 districts)
 > **Mobilization SLA:** 12–24 Hours across Greater Bengaluru, Peenya, Hoskote & Bidadi; 24–48 Hours across Greater Kolkata, Barrackpore, Howrah, Dankuni, Haldia, Durgapur, Panagarh & Siliguri
 > **Global WhatsApp & Non-West Bengal Call Helpline (All States Except WB):** +91 93314 88999
@@ -39,7 +39,7 @@
 - **Mathadi Act Section 5/22 Defense:** Mechanized material handling teams (reach trucks, forklifts, powered pallet trucks) operate with certified legal exemption from manual headloader toli levies in Chakan, Bhiwandi, and Taloja.
 
 ## Karnataka Unified Minimum Wages (Consolidated Notification KAE 411 LWA 2023)
-- **Period:** April 2026 – March 2027 (Gazetted May 25, 2026; annual April VDA review)
+- **Period:** 22 May 2026 Notification (KAE 411 LWA 2023) (Gazetted May 25, 2026; annual April VDA review)
 - **Zone 1 (Greater Bengaluru Authority / BBMP & High-Growth KIADB Belts):**
   - Unskilled: ₹24,407/mo | Semi-Skilled: ₹26,745/mo | Skilled: ₹29,316/mo (VDA ₹1,031/mo)
 - **Statutory Burdens:** EPF 13.00%, ESIC 3.25% (or Workmen's Comp & GPA 2.0% for wages > ₹21,000), Bonus 8.33%, Gratuity 4.81%, KLWF (Employee ₹NaN / Employer ₹NaN annual).
@@ -261,7 +261,7 @@
 - [PSARA License Verification Checklist](https://advancecorporatesecurity.com/procurement/psara-license-verification-checklist)
 - [West Bengal Minimum Wages Schedule (Zone A & B)](https://advancecorporatesecurity.com/procurement/security-minimum-wages-west-bengal)
 - [Maharashtra Minimum Wages Schedule (Zone I, II & III)](https://advancecorporatesecurity.com/procurement/security-minimum-wages-maharashtra)
-- [Karnataka Minimum Wages Schedule (Unified Zone 1, 2 & 3)](https://advancecorporatesecurity.com/procurement/security-minimum-wages-karnataka)
+- [Karnataka Minimum Wages Schedule (Unified Zone 1, 2 & 3)](https://advancecorporatesecurity.com/procurement/minimum-wages-karnataka)
 - [Monthly Compliance ECR Pack Template](https://advancecorporatesecurity.com/procurement/monthly-compliance-pack-template)
 - [Workforce Capacity & Payroll Cost Model](https://advancecorporatesecurity.com/procurement/workforce-capacity-and-payroll-model)
 - [Case Study: Securing a 50-Acre Heavy Industrial & Logistics Park in the Dankuni Corridor](https://advancecorporatesecurity.com/case-studies/dankuni-heavy-industrial-logistics-park)
@@ -294,6 +294,7 @@
 - [HSR Layout, ORR & Bellandur Corridor](https://advancecorporatesecurity.com/bengaluru/hsr-layout-orr-bellandur)
 - [Electronic City & Bommanahalli Corridor](https://advancecorporatesecurity.com/bengaluru/electronic-city-bommanahalli)
 - [Devanahalli & KIADB Aerospace SEZ Corridor](https://advancecorporatesecurity.com/bengaluru/devanahalli-kiadb-aerospace)
+- [Bidadi & Harohalli Industrial Belt](https://advancecorporatesecurity.com/bengaluru/bidadi-harohalli)
 - [Chennai & Sri City Industrial Hub](https://advancecorporatesecurity.com/chennai-sri-city-industrial-manpower)
 - [Sri City Female Packing & Factory Manpower](https://advancecorporatesecurity.com/sri-city/female-packing-factory-manpower-supplier)
 - [Chennai EV & Auto Manpower — Oragadam & Sriperumbudur](https://advancecorporatesecurity.com/chennai/manufacturing-ev-auto-manpower-oragadam-sriperumbudur)

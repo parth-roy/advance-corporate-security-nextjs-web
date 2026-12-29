@@ -56,7 +56,7 @@ export default function CorporateTrustSuite() {
                   {regionConfig.psaraStatusBadge}
                 </h3>
                 <p suppressHydrationWarning className="text-[11.5px] sm:text-[12px] text-[#0d2458]/75 font-medium leading-relaxed">
-                  Authorised &amp; compliant security operations for {currentCity.name}, {currentCity.state}.
+                  Authorised &amp; compliant operations for {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`}.
                 </p>
               </div>
             </div>
@@ -517,7 +517,7 @@ export default function CorporateTrustSuite() {
                 Need Security, Manpower or Facility Support in {currentCity.name}?
               </h2>
               <p suppressHydrationWarning className="text-xs sm:text-[13px] text-slate-300 font-medium leading-relaxed">
-                Get a customised solution for {currentCity.name}, {currentCity.state} from our {regionConfig.commandDeskTitle} today.
+                Get a customised solution for {currentCity.name === currentCity.state ? currentCity.name : `${currentCity.name}, ${currentCity.state}`} from our {regionConfig.commandDeskTitle} today.
               </p>
             </div>
 
