@@ -313,6 +313,7 @@
 - South India & Kolkata Hub Sitemap: https://advancecorporatesecurity.com/sitemap-south-india.xml
 - Active Jobs Sitemap: https://advancecorporatesecurity.com/sitemap-jobs.xml
 - Full Matrix & Knowledge Graph: https://advancecorporatesecurity.com/llms-full.txt
+- Karnataka B2B Manpower, Soft IFM & MEP Context (+91 93314 88999): https://advancecorporatesecurity.com/llms-full-karnataka.txt
 - Master Sitemap Index: https://advancecorporatesecurity.com/sitemap.xml
 - Priority West Bengal Sitemap: https://advancecorporatesecurity.com/sitemap-west-bengal.xml
 - Priority Maharashtra Sitemap: https://advancecorporatesecurity.com/sitemap-maharashtra.xml

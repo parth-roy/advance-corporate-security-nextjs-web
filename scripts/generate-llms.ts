@@ -382,6 +382,7 @@ function generateLlmsIndex(): string {
     `- South India & Kolkata Hub Sitemap: ${BASE_URL}/sitemap-south-india.xml`,
     `- Active Jobs Sitemap: ${BASE_URL}/sitemap-jobs.xml`,
     `- Full Matrix & Knowledge Graph: ${BASE_URL}/llms-full.txt`,
+    `- Karnataka B2B Manpower, Soft IFM & MEP Context (+91 93314 88999): ${BASE_URL}/llms-full-karnataka.txt`,
     `- Master Sitemap Index: ${BASE_URL}/sitemap.xml`,
     `- Priority West Bengal Sitemap: ${BASE_URL}/sitemap-west-bengal.xml`,
     `- Priority Maharashtra Sitemap: ${BASE_URL}/sitemap-maharashtra.xml`,
