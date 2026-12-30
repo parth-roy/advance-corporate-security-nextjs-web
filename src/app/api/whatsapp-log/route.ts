@@ -1,17 +1,17 @@
 // src/app/api/whatsapp-log/route.ts
 // ============================================================
-// ACS — WhatsApp Intent Logger API Route
-// Syncs to "WhatsApp Messages" tab in Google Sheets via Apps Script,
-// and forwards to ACS backend. Non-blocking & resilient.
+// ACS — WhatsApp Intent Logger API Route (Single-Writer Pattern)
+// 1. Persists to Backend MongoDB FIRST to obtain canonical leadId
+// 2. Syncs ONCE to "WhatsApp Messages" tab in Google Sheets via Apps Script
+//    (prevents duplicate rows & duplicate Calendar/Task phone alarms!)
 // ============================================================
 
 import { NextRequest, NextResponse } from "next/server";
 import { siteConfig } from "@/lib/config";
 import { syncToGoogleSheetsBackground } from "@/lib/sheetsSync";
 
-// In-memory rate limiting check (OWASP mitigation)
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const MAX_REQUESTS_PER_WINDOW = 10;
+const MAX_REQUESTS_PER_WINDOW = 15;
 const ipCounts = new Map<string, { count: number; expiresAt: number }>();
 
 function isRateLimited(ip: string): boolean {
@@ -28,6 +28,12 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+function makeFallbackLeadId(): string {
+  const year = new Date().getFullYear();
+  const token = Math.random().toString(36).substring(2, 7).toUpperCase();
+  return `ACS-WA-${year}-${token}`;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const clientIp =
@@ -41,6 +47,8 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
     const {
+      leadId,
+      clientRequestId,
       name,
       fullName,
       phone,
@@ -48,36 +56,54 @@ export async function POST(req: NextRequest) {
       intent,
       service,
       deploymentLocation,
+      location,
       headcount,
+      guardsCount,
+      manCount,
       organization,
+      premises,
+      supportOrg,
       city,
       source,
     } = body;
 
-    const cleanName = (name || fullName || "").trim();
-    const cleanPhone = (phone || contactNumber || "").trim();
-    const cleanLocation = (deploymentLocation || city || "").trim();
+    const cleanName = String(name || fullName || "").trim();
+    const cleanPhone = String(phone || contactNumber || "").trim();
+    const cleanIntent = String(intent || "SECURITY").trim().toUpperCase();
+    const cleanService = String(service || "General Enquiry").trim();
+    const cleanLocation = String(deploymentLocation || location || city || "").trim();
+    const cleanHeadcount = String(headcount || guardsCount || manCount || "").trim();
+    const cleanOrg = String(organization || premises || supportOrg || "").trim();
+    const cleanCity = String(city || "").trim();
+    const cleanSource = String(source || "WhatsApp Intent Modal").trim();
 
-    // 1. Sync to Google Sheets "WhatsApp Messages" Tab via Apps Script
-    syncToGoogleSheetsBackground({
-      type: "whatsapp_message",
+    // Prevent blank rows from ever hitting MongoDB or Google Sheets
+    if (!cleanName && !cleanPhone) {
+      return NextResponse.json({ success: false, message: "Empty WhatsApp payload ignored" });
+    }
+
+    const requestLeadId = String(leadId || clientRequestId || "").trim() || makeFallbackLeadId();
+
+    // 1. Persist to Backend MongoDB FIRST to keep canonical leadId in sync
+    const backendUrl = process.env.BACKEND_INTERNAL_URL || "http://localhost:4000";
+    let backendData: Record<string, unknown> | null = null;
+    const backendPayload = {
+      ...body,
+      leadId: requestLeadId,
+      clientRequestId: requestLeadId,
       name: cleanName,
       fullName: cleanName,
       phone: cleanPhone,
       contactNumber: cleanPhone,
-      intent: intent || "SECURITY",
-      service: service || "General",
+      intent: cleanIntent,
+      service: cleanService,
       deploymentLocation: cleanLocation,
-      headcount: headcount || "",
-      organization: organization || "",
-      city: city || "",
-      source: source || "WhatsApp Intent Modal",
-      submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST",
-    });
+      headcount: cleanHeadcount,
+      organization: cleanOrg,
+      city: cleanCity,
+      source: cleanSource,
+    };
 
-    // 2. Persist directly to Backend MongoDB (with public API fallback)
-    const backendUrl = process.env.BACKEND_INTERNAL_URL || "http://localhost:4000";
-    let backendData: Record<string, unknown> | null = null;
     try {
       const res = await fetch(`${backendUrl}/api/whatsapp-log`, {
         method: "POST",
@@ -86,7 +112,7 @@ export async function POST(req: NextRequest) {
           Accept: "application/json",
           "X-Forwarded-For": clientIp,
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify(backendPayload),
       });
       if (res.ok) {
         const json = await res.json().catch(() => null);
@@ -97,7 +123,7 @@ export async function POST(req: NextRequest) {
         const fbRes = await fetch(`${siteConfig.apiUrl}/api/whatsapp-log`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(body),
+          body: JSON.stringify(backendPayload),
         });
         if (fbRes.ok) {
           const json = await fbRes.json().catch(() => null);
@@ -105,6 +131,31 @@ export async function POST(req: NextRequest) {
         }
       } catch {}
     }
+
+    const canonicalLeadId =
+      typeof backendData?.leadId === "string" && backendData.leadId.trim()
+        ? backendData.leadId.trim()
+        : requestLeadId;
+
+    // 2. Single authoritative dispatch to Google Sheets "WhatsApp Messages" tab
+    // (Backend appendWhatsAppMessage is disabled to prevent duplicate rows/alarms.)
+    syncToGoogleSheetsBackground({
+      type: "whatsapp_message",
+      id: canonicalLeadId,
+      leadId: canonicalLeadId,
+      name: cleanName || "WhatsApp Visitor",
+      fullName: cleanName || "WhatsApp Visitor",
+      phone: cleanPhone,
+      contactNumber: cleanPhone,
+      intent: cleanIntent,
+      service: cleanService,
+      deploymentLocation: cleanLocation || cleanCity || "Pan-India",
+      headcount: cleanHeadcount,
+      organization: cleanOrg,
+      city: cleanCity,
+      source: cleanSource,
+      submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST",
+    });
 
     return NextResponse.json({
       success: true,
@@ -115,11 +166,11 @@ export async function POST(req: NextRequest) {
         deploymentLocation: cleanLocation,
         notifyPhone: "+91 93314 88999",
         ...(backendData || {}),
+        leadId: canonicalLeadId,
       },
     });
   } catch (err: unknown) {
     console.error("[API/whatsapp-log] Error:", err);
-    // Always return 200 so user can proceed to WhatsApp seamlessly
     return NextResponse.json({ success: true, message: "Logged" });
   }
 }

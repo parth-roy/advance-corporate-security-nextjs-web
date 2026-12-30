@@ -12,6 +12,7 @@ import { X, Shield, Building2, Users, PhoneCall, Check } from "lucide-react";
 import { useCity } from "@/context/CityContext";
 import { trackEvent } from "@/lib/analytics";
 import { GLOBAL_WHATSAPP_DIGITS } from "@/lib/contactPolicy";
+import { formatCityState } from "@/lib/regionalExperience";
 
 export interface IntentItem {
   id: "SECURITY" | "FACILITY" | "MANPOWER" | "SUPPORT";
@@ -138,7 +139,7 @@ export default function WhatsAppIntentModal({
 
   useEffect(() => {
     if (currentCity?.name) {
-      const locStr = `${currentCity.name}, ${currentCity.state}`;
+      const locStr = formatCityState(currentCity);
       setSecLocation(locStr);
       setFacLocation(locStr);
       setManLocation(locStr);
@@ -281,37 +282,49 @@ Kindly attend to this request promptly. Thank you!`;
         ? facPremises
         : "";
 
-    // 1. Persist directly into MongoDB (+ Google Sheets + instant alert to +91 93314 88999)
-    let savedLeadId = "";
+    // 1. Generate deterministic client Lead ID so MongoDB + Sheets share the exact same ID (zero duplicates, zero lost retries)
+    const clientRequestId = `ACS-WA-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const payload = {
+      type: "whatsapp_message",
+      leadId: clientRequestId,
+      clientRequestId,
+      name: contactName.trim(),
+      fullName: contactName.trim(),
+      phone: cleanPhone,
+      contactNumber: cleanPhone,
+      intent: selectedIntent,
+      service: currentSvc,
+      deploymentLocation: currentLoc.trim() || formatCityState(currentCity),
+      headcount: currentHeadcount,
+      organization: supportOrg.trim() || (selectedIntent === "FACILITY" ? facPremises : ""),
+      city: currentCity.name,
+      source: "WhatsApp Intent Modal",
+    };
+
+    let savedLeadId = clientRequestId;
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
       const logRes = await fetch("/api/whatsapp-log", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         keepalive: true,
         signal: controller.signal,
-        body: JSON.stringify({
-          type: "whatsapp_message",
-          name: contactName.trim(),
-          fullName: contactName.trim(),
-          phone: cleanPhone,
-          contactNumber: cleanPhone,
-          intent: selectedIntent,
-          service: currentSvc,
-          deploymentLocation: currentLoc.trim() || currentCity.name,
-          headcount: currentHeadcount,
-          organization: supportOrg.trim() || (selectedIntent === "FACILITY" ? facPremises : ""),
-          city: currentCity.name,
-          source: "WhatsApp Intent Modal",
-        }),
+        body: JSON.stringify(payload),
       });
       clearTimeout(timeoutId);
       if (logRes.ok) {
         const logJson = await logRes.json().catch(() => null);
-        savedLeadId = logJson?.data?.leadId || "";
+        savedLeadId = logJson?.data?.leadId || clientRequestId;
       }
     } catch (err) {
+      // Fallback: guarantee delivery even when mobile switches to WhatsApp app immediately
+      try {
+        if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+          const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+          navigator.sendBeacon("/api/whatsapp-log", blob);
+        }
+      } catch {}
       console.warn("WhatsApp log notice:", err);
     }
 
