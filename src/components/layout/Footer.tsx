@@ -227,6 +227,31 @@ export default function Footer() {
                 Karnataka &amp; Bengaluru ITI Hub
               </Link>
             </li>
+            <li className="pt-2 border-t border-slate-200 mt-2">
+              <p className="text-xs text-slate-500 font-semibold mb-1 uppercase tracking-wide">
+                2027 Ex-Servicemen Vertical
+              </p>
+            </li>
+            <li>
+              <Link href="/services/ex-servicemen-manpower-india" className="text-sky-700 font-semibold text-sm hover:text-navy transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                Ex-Servicemen Manpower (India)
+              </Link>
+            </li>
+            <li>
+              <Link href="/bengaluru/ex-servicemen-manpower" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                <span className="text-sky font-bold text-xs">›</span>
+                Veteran Drivers &amp; Supervisors (BLR)
+              </Link>
+            </li>
+            {showPsaraCopy && (
+              <li>
+                <Link href="/kolkata/ex-servicemen-security-guards" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
+                  <span className="text-sky font-bold text-xs">›</span>
+                  Ex-Servicemen Guards (Kolkata &amp; WB)
+                </Link>
+              </li>
+            )}
             <li>
               <Link href="/locations/maharashtra/iti-manpower" className="text-slate-600 text-sm hover:text-navy hover:font-medium transition-colors inline-flex items-center min-h-[32px] py-1 gap-1.5">
                 <span className="text-sky font-bold text-xs">›</span>

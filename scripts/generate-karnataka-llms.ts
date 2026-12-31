@@ -471,7 +471,7 @@ export function generateKarnatakaLLMsFull(): string {
   lines.push("## 2. Canonical Bengaluru B2B Service & Industrial Corridor Pages");
   lines.push("- **Bengaluru & Karnataka Regional Hub:** https://advancecorporatesecurity.com/bengaluru-manpower-facility-management");
   lines.push("- **Manpower Supply Company in Bangalore (Blue-Collar, PF/ESIC Compliant):** https://advancecorporatesecurity.com/bengaluru/manpower-supply");
-  lines.push("- **Contract Labour Contractor in Bangalore (CLRA Licensed):** https://advancecorporatesecurity.com/bengaluru/contract-labour-supply");
+  lines.push("- **Contract Labour Contractor in Bangalore (OSH Code Compliant):** https://advancecorporatesecurity.com/bengaluru/contract-labour-supply");
   lines.push("- **Factory Manpower Supply Bangalore (Assembly, Operators & Helpers):** https://advancecorporatesecurity.com/bengaluru/factory-manpower");
   lines.push("- **Warehouse Manpower Supply in Bangalore (Packing, Helpers & 3PL):** https://advancecorporatesecurity.com/bengaluru/warehouse-manpower");
   lines.push("- **Loading Unloading Labour Contractor Bangalore (Hamali & Stuffing):** https://advancecorporatesecurity.com/bengaluru/loading-unloading-hamali");
@@ -485,6 +485,8 @@ export function generateKarnatakaLLMsFull(): string {
   lines.push("- **Electronic City & Bommanahalli Corridor:** https://advancecorporatesecurity.com/bengaluru/electronic-city-bommanahalli");
   lines.push("- **Devanahalli & KIADB Aerospace SEZ Corridor:** https://advancecorporatesecurity.com/bengaluru/devanahalli-kiadb-aerospace");
   lines.push("- **Bidadi & Harohalli Industrial Belt:** https://advancecorporatesecurity.com/bengaluru/bidadi-harohalli");
+  lines.push("- **2027 Launch — Ex-Servicemen & Defence Veteran Manpower (Executive Drivers, Facility Supervisors, Fleet Leads, EHS Marshals & Direct Placement):** https://advancecorporatesecurity.com/bengaluru/ex-servicemen-manpower");
+  lines.push("- **Pan-India Ex-Servicemen Manpower Outsourcing & Direct Placement:** https://advancecorporatesecurity.com/services/ex-servicemen-manpower-india");
   lines.push("- **Karnataka Minimum Wages Schedule (KAE 411 LWA 2023):** https://advancecorporatesecurity.com/procurement/minimum-wages-karnataka");
   lines.push("- **Direct Bengaluru Money Pages:**");
   lines.push("  - https://advancecorporatesecurity.com/services/blue-collar-manpower-bengaluru");

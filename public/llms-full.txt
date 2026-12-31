@@ -115,8 +115,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** hamali contractor, mutia mazdoor, godown loader, container stuffing/destuffing labour, truck loading gang
 - **Verified Workforce Roles:** Container Loaders, Dock Workers, Pallet Jack Operators, Bag Stackers, Cold Storage Re-Packers
 - **Batch Supply Scale:** 10 to 300+ shift workers within 24 hours
-- **WB Zone A Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (unskilled):** ₹10,558/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,158/mo
+- **WB Zone B Gazette Base (unskilled):** ₹9,760/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹12,164/mo
 - **Overview:** Advance Corporate Security deploys disciplined, CLRA-licensed loading and unloading gangs (Hamali & Mutia Mazdoor contractors) for warehouses, godowns, cold storages, railway goods sheds, and 3PL cross-docks across West Bengal and India. Available on fixed monthly shift rosters or containerized tonnage SLAs with biometric attendance and full EPF/ESIC indemnity.
 
 ### Pillar A — Warehouse Fulfilment, Picking & Packaging: Warehouse Logistics Staffing & Helper Manpower
@@ -124,8 +124,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** warehouse helper, e-commerce picker packer, bin sorting staff, barcode scanner operator, forklift helper
 - **Verified Workforce Roles:** Pickers, Packers, Put-Away Loaders, Inventory Counter Helpers, Forklift/Reach-Truck Support
 - **Batch Supply Scale:** 15 to 400+ multi-shift staff within 24–48 hours
-- **WB Zone A Gazette Base (semiSkilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (semiSkilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (semiSkilled):** ₹11,615/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹14,475/mo
+- **WB Zone B Gazette Base (semiSkilled):** ₹10,733/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,376/mo
 - **Overview:** ACS deploys high-velocity, background-verified warehouse workforces including pickers, packers, container loaders, inventory sorters, palletizers, and forklift operators for multi-acre logistics hubs and ecommerce fulfillment centers across India. Backed by 100% statutory CLRA Form V licensing, biometric attendance, and zero client co-employment liability.
 
 ### Pillar C — Factory, Karkhana & Manufacturing Workforce: Industrial Factory Labor & Technical Machine Operators
@@ -133,8 +133,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** karkhana mazdoor, factory general helper, ITI welder (ARC/MIG/TIG), CNC lathe helper, assembly line worker
 - **Verified Workforce Roles:** Production Line Helpers, Raw Material Feeders, Packaging Machine Operators, ITI Welders, Fitters, Turners
 - **Batch Supply Scale:** 20 to 500+ continuous shift personnel
-- **WB Zone A Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (unskilled):** ₹10,558/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,158/mo
+- **WB Zone B Gazette Base (unskilled):** ₹9,760/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹12,164/mo
 - **Overview:** ACS delivers end-to-end industrial staffing for manufacturing facilities, engineering workshops, and fabrication plants across India. From CNC and lathe operators to edge banding technicians, assembly line associates, and material helpers, every associate is deployed under strict Factories Act standards, valid medical fitness certificates, and comprehensive ESIC/EPF statutory shields.
 
 ### Pillar B1 — Industrial Electrical & DG Power Operations: Industrial & Commercial Electrician Contractors (HT/LT)
@@ -142,8 +142,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** HT LT panel electrician, factory wireman, 3-phase industrial electrician, DG set operator
 - **Verified Workforce Roles:** HT/LT Panel Operators, Factory Shift Electricians, DG Set Operators, PLC/MCC Troubleshooting Techs
 - **Batch Supply Scale:** 2 to 50+ licensed wiremen per plant/SEZ
-- **WB Zone A Gazette Base (skilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (skilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (skilled):** ₹12,777/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹15,922/mo
+- **WB Zone B Gazette Base (skilled):** ₹11,807/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹14,715/mo
 - **Overview:** ACS deploys government-licensed Wireman Permit holders, HT/LT switchgear technicians, DG set operators, and plant electrical maintenance staff for manufacturing factories, IT towers, cold storages, and industrial estates. Every technician follows strict LOTO isolation protocols and CEA electrical safety guidelines under full contractor payroll compliance.
 
 ### Pillar B2 — Commercial Plumbing & STP/WTP Utility Operations: Commercial Plumbing, Pipeline & STP/WTP Operator Staffing
@@ -151,8 +151,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** industrial pipeline fitter, factory plumber contractor, STP WTP ETP plant operator, boiler utility staff
 - **Verified Workforce Roles:** Industrial Pipe Fitters, Commercial Plumbers, STP/WTP Operators, Fire Hydrant & Pump Mechanics
 - **Batch Supply Scale:** 2 to 40+ utility technicians
-- **WB Zone A Gazette Base (skilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (skilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (skilled):** ₹12,777/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹15,922/mo
+- **WB Zone B Gazette Base (skilled):** ₹11,807/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹14,715/mo
 - **Overview:** ACS provides multi-site commercial plumbing contractors, industrial utility pipe fitters, Sewage/Effluent/Water Treatment Plant (STP/ETP/WTP) operators, and fire-hydrant line fitters for factories, logistics parks, hospitals, and corporate campuses. Deployed personnel manage preventive pipeline upkeep, chilled water headers, pump houses, and emergency leak isolation around the clock.
 
 ### Pillar B3 — HVAC, Chiller Plant & Cold Storage Refrigeration: Commercial HVAC, Chiller & Cold Storage AC Technicians
@@ -160,8 +160,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** commercial AC AMC tech, industrial chiller operator, cold storage refrigeration mechanic, AHU exhaust tech
 - **Verified Workforce Roles:** Chiller Plant Operators, VRF/VRV AC Technicians, Cold Room Ammonia/Freon Mechanics, Duct Cleaners
 - **Batch Supply Scale:** 2 to 35+ AMC technicians
-- **WB Zone A Gazette Base (skilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (skilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (skilled):** ₹12,777/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹15,922/mo
+- **WB Zone B Gazette Base (skilled):** ₹11,807/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹14,715/mo
 - **Overview:** ACS supplies trained HVAC shift operators, industrial chiller mechanics, AHU duct cleaners, VRF/split AC AMC technicians, and ammonia/Freon cold-storage refrigeration operators. Supporting IT campuses, pharmaceuticals, hospitals, and cold-chain hubs across West Bengal with continuous temperature log compliance and energy-efficient preventive maintenance.
 
 ### Pillar B4 — Industrial Carpentry, Painting & Civil Crew: Industrial Carpentry, Shed Painting & Civil Maintenance Labour
@@ -169,8 +169,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** export packing crate carpenter, epoxy floor coating crew, factory shed painter, modular office carpenter
 - **Verified Workforce Roles:** Wooden Crate Packers, Commercial Carpenters, Epoxy Floor Coaters, Shed Painters, Civil Masons
 - **Batch Supply Scale:** 4 to 60+ project/AMC tradespeople
-- **WB Zone A Gazette Base (semiSkilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (semiSkilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (semiSkilled):** ₹11,615/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹14,475/mo
+- **WB Zone B Gazette Base (semiSkilled):** ₹10,733/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,376/mo
 - **Overview:** ACS provides skilled and semi-skilled civil maintenance teams on contract—including heavy wooden packing-crate carpenters for engineering/leather exporters, commercial furniture repair carpenters, industrial epoxy floor and structural shed painters, and masonry/waterproofing hands for plants, warehouses, and real estate estates.
 
 ### Pillar D2 — Corporate Office Support, Peon & Pantry Crew: Corporate Office Boys, Peons, Pantry & Facility Support Staff
@@ -178,8 +178,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** office boy, corporate peon, dak runner, pantry tea boy, front-office courier helper
 - **Verified Workforce Roles:** Office Boys, Dak/File Runners, Tea/Coffee Pantry Attendants, Stationery & Meeting Room Helpers
 - **Batch Supply Scale:** 2 to 100+ verified corporate support staff
-- **WB Zone A Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (unskilled):** ₹10,558/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,158/mo
+- **WB Zone B Gazette Base (unskilled):** ₹9,760/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹12,164/mo
 - **Overview:** ACS supplies well-groomed, etiquette-trained corporate office support staff including executive peons, mailroom & photocopy runners, pantry tea/coffee stewards, boardroom setup attendants, scrap & waste handlers, and dedicated washroom janitors. All personnel undergo thorough police verification and work under zero-liability third-party payroll.
 
 ### Pillar E — Commercial Shifting, Racking & Heavy Machinery Rigging: Commercial Office Moving, Heavy Machinery & Warehouse Shifting Crew
@@ -187,8 +187,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** office furniture shifting labour, warehouse rack dismantling crew, heavy factory machinery rigging helpers
 - **Verified Workforce Roles:** Crate Packers, IT Workstation Movers, Pallet-Rack Erectors/Dismantlers, Chain-Pulley Rigging Helpers
 - **Batch Supply Scale:** 8 to 120+ weekend/turnkey crew
-- **WB Zone A Gazette Base (semiSkilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (semiSkilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (semiSkilled):** ₹11,615/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹14,475/mo
+- **WB Zone B Gazette Base (semiSkilled):** ₹10,733/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,376/mo
 - **Overview:** ACS delivers high-discipline commercial relocation and heavy industrial shifting workforces across West Bengal. Whether moving a 500-seat IT floor over a single weekend, dismantling and reassembling multi-tier warehouse pallet racking, or rigging CNC machines inside a factory expansion, our trained crews work under experienced safety riggers and supervisory marshals.
 
 ### Pillar F — PSARA Security, Perimeter & Weighbridge Control: Security Guard Services
@@ -196,8 +196,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** PSARA security guard, factory gatekeeper, time-office guard, warehouse weighbridge guard
 - **Verified Workforce Roles:** Gatekeepers, Time-Office Checkers, Perimeter Sentries, Female Frisking Staff, Weighbridge Guards
 - **Batch Supply Scale:** 4 to 400+ uniformed PSARA sentries
-- **WB Zone A Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (unskilled):** ₹10,558/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,158/mo
+- **WB Zone B Gazette Base (unskilled):** ₹9,760/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹12,164/mo
 - **Overview:** Advance Corporate Security provides battle-tested, PSARA-licensed security guards for offices, factories, hospitals, banks, and government buildings across India. All personnel are background-verified, uniformed, trained in first aid, fire-fighting, and emergency response.
 
 ### Pillar D1 — Mechanized Industrial & Corporate Housekeeping: Corporate Housekeeping & Soft Facility Management (IFM)
@@ -205,8 +205,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** factory floor cleaner, ride-on scrubber operator, hospital sanitation staff, washroom cleaner
 - **Verified Workforce Roles:** Mechanized Sweeper Operators, Cleanroom/Hospital Janitors, Shopfloor Degreasing Crew, Washroom Stewards
 - **Batch Supply Scale:** 5 to 250+ trained housekeeping staff
-- **WB Zone A Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (unskilled):** ₹10,558/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,158/mo
+- **WB Zone B Gazette Base (unskilled):** ₹9,760/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹12,164/mo
 - **Overview:** ACS transforms corporate housekeeping from basic janitorial upkeep into measurable Soft Facility Management ROI — reducing marble, epoxy, and carpet asset depreciation in Grade-A IT parks while keeping manufacturing, cold-storage, and hospital floors audit-ready. Seamlessly bundled with office peon/pantry support and MEP maintenance under ISO 9001:2015 SOPs and 100% EPF/ESIC statutory compliance.
 
 ### Pillar G — Bulk CLRA Third-Party Payroll & Contract Staffing: Manpower Outsourcing Services
@@ -214,8 +214,8 @@ This machine-readable knowledge base powers Generative AI retrieval (ChatGPT Sea
 - **Vernacular & MSME Buyer Keywords:** CLRA labour contractor, ESIC PF manpower agency, bulk third-party payroll vendor
 - **Verified Workforce Roles:** Unskilled/Semi-Skilled/Skilled Plant Workforce under 100% Statutory Compliance
 - **Batch Supply Scale:** 25 to 1,000+ third-party payroll headcount
-- **WB Zone A Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
-- **WB Zone B Gazette Base (unskilled):** ₹NaN/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹NaN/mo
+- **WB Zone A Gazette Base (unskilled):** ₹10,558/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹13,158/mo
+- **WB Zone B Gazette Base (unskilled):** ₹9,760/mo | Statutory Floor CTC (incl. EPF 13% + ESIC 3.25% + Bonus 8.33%): ₹12,164/mo
 - **Overview:** ACS provides skilled, semi-skilled, and unskilled contract manpower for industrial, logistics, and commercial operations. We handle all statutory compliances including PF, ESIC, minimum wages, and labour law documentation for all outsourced staff.
 
 ---
@@ -229,7 +229,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** WBIIDC Plasto Steel Park Manikanchan [Steel & Plastics Manufacturing]; Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]; New Town Rajarhat Smart City [Smart City & Corporate Hub]; Taratala Hyde Road Manufacturing Area [Manufacturing & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kolkata
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kolkata
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kolkata
@@ -254,7 +254,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Shalimar & Garden Reach Shipbuilding Zone [Shipbuilding & Port Services]; Dhulagarh – Ranihati – Panchla NH-16 Logistics Belt [E-Commerce Fulfilment, Cold Chain & FMCG Warehousing Axis]; Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/howrah
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/howrah
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/howrah
@@ -279,7 +279,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (ADPC) | Deputy Labour Commissioner Office, Paschim Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Asansol Burnpur IISCO Steel Zone [Integrated Steel Plant & Heavy Engineering]; Raghunathpur Thermal & Heavy Industrial Belt [Steel, Thermal Power & Mineral Processing Industrial Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/asansol
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/asansol
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/asansol
@@ -304,7 +304,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (ADPC) | Deputy Labour Commissioner Office, Paschim Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Durgapur Steel Plant & Chemicals Hub [Steel & Chemical Industry]; Durgapur Pharma & Chemicals SEZ [Pharma & Chemical SEZ]; Panagarh Industrial Park (WBIDC) [Heavy Manufacturing, Fertilizer & Chemicals (1,445 Acres)]; Barjora Industrial Park (WBIDC) [Metal Casting, Sponge Iron, Plastics & Light Engineering]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/durgapur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/durgapur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/durgapur
@@ -329,7 +329,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Siliguri Police Commissionerate | Deputy Labour Commissioner Office, Darjeeling District Jurisdiction
 - **Active Industrial Parks & Corridors:** Siliguri Sevoke Road Commercial Hub [Trade, Commerce & Logistics]; Dabgram – Fulbari Growth Centre & Logistics Hub [North Bengal FMCG Warehousing, Tea & Cold Storage Hub]; Kalimpong – Hill Logistics & Tourism Infrastructure Zone [Hydro-Power Support, Border Roads Logistics & Commercial Estates]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/siliguri
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/siliguri
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/siliguri
@@ -354,7 +354,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police | Deputy Labour Commissioner Office, Purba Medinipur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Haldia Petrochemical Complex [Petrochemicals & Refinery]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/haldia
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/haldia
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/haldia
@@ -379,7 +379,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/barrackpore
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/barrackpore
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/barrackpore
@@ -404,7 +404,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kharagpur R&D & Logistics Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Paschim Medinipur District Police | Deputy Labour Commissioner Office, Paschim Medinipur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kharagpur IIT & Industrial Belt [R&D, Technology & Manufacturing]; Vidyasagar Industrial Park (WBIDC) [Heavy Machinery, Auto Components & Engineering (1,166 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kharagpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kharagpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kharagpur
@@ -429,7 +429,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/barasat
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/barasat
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/barasat
@@ -454,7 +454,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Darjeeling District Police | Deputy Labour Commissioner Office, Darjeeling District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kalimpong – Hill Logistics & Tourism Infrastructure Zone [Hydro-Power Support, Border Roads Logistics & Commercial Estates]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/darjeeling
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/darjeeling
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/darjeeling
@@ -479,7 +479,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Jalpaiguri District Police | Deputy Labour Commissioner Office, Jalpaiguri District Jurisdiction
 - **Active Industrial Parks & Corridors:** Siliguri Sevoke Road Commercial Hub [Trade, Commerce & Logistics]; Dabgram – Fulbari Growth Centre & Logistics Hub [North Bengal FMCG Warehousing, Tea & Cold Storage Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/jalpaiguri
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/jalpaiguri
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/jalpaiguri
@@ -504,7 +504,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Nadia District Police | Deputy Labour Commissioner Office, Nadia District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kalyani Expressway Industrial Growth Centre [Pharma & Light Manufacturing]; Krishnanagar – Ranaghat – Nabadwip Nadia MSME Cluster [Agro-Machinery, Cold Storage, Textile & District Institutional Hubs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kalyani
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kalyani
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kalyani
@@ -529,7 +529,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kharagpur R&D & Logistics Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Paschim Medinipur District Police | Deputy Labour Commissioner Office, Paschim Medinipur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Vidyasagar Industrial Park (WBIDC) [Heavy Machinery, Auto Components & Engineering (1,166 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/medinipur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/medinipur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/medinipur
@@ -554,7 +554,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Malda District Police | Deputy Labour Commissioner Office, Malda District Jurisdiction
 - **Active Industrial Parks & Corridors:** Murshidabad – Baharampur – Dhulian Agri & MSME Corridor [Jute, Rice Mills, Bidis/Packaging & Riverine Cargo Depots]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/malda
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/malda
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/malda
@@ -579,7 +579,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Murshidabad District Police | Deputy Labour Commissioner Office, Murshidabad District Jurisdiction
 - **Active Industrial Parks & Corridors:** Murshidabad – Baharampur – Dhulian Agri & MSME Corridor [Jute, Rice Mills, Bidis/Packaging & Riverine Cargo Depots]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/baharampur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/baharampur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/baharampur
@@ -604,7 +604,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Uttar Dinajpur District Police | Deputy Labour Commissioner Office, Uttar Dinajpur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Balurghat Foodgrain Processing Hub [Agri-Processing & Cold Storage]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/raiganj
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/raiganj
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/raiganj
@@ -629,7 +629,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/serampore
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/serampore
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/serampore
@@ -654,7 +654,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bandel Thermal Power Logistics Corridor [Power Generation & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/chandannagar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/chandannagar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/chandannagar
@@ -679,7 +679,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bhatpara
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bhatpara
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bhatpara
@@ -704,7 +704,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/panihati
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/panihati
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/panihati
@@ -729,7 +729,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kamarhati
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kamarhati
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kamarhati
@@ -754,7 +754,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/naihati
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/naihati
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/naihati
@@ -779,7 +779,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Asansol-Raniganj Western Mining Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bankura District Police | Deputy Labour Commissioner Office, Bankura District Jurisdiction
 - **Active Industrial Parks & Corridors:** Barjora Industrial Park (WBIDC) [Metal Casting, Sponge Iron, Plastics & Light Engineering]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bankura
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bankura
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bankura
@@ -804,7 +804,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Asansol-Raniganj Western Mining Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purulia District Police | Deputy Labour Commissioner Office, Purulia District Jurisdiction
 - **Active Industrial Parks & Corridors:** Raghunathpur Thermal & Heavy Industrial Belt [Steel, Thermal Power & Mineral Processing Industrial Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/puruliya
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/puruliya
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/puruliya
@@ -829,7 +829,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (ADPC) | Deputy Labour Commissioner Office, Paschim Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Asansol Burnpur IISCO Steel Zone [Integrated Steel Plant & Heavy Engineering]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/raniganj
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/raniganj
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/raniganj
@@ -854,7 +854,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Dakshin Dinajpur District Police | Deputy Labour Commissioner Office, Dakshin Dinajpur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Balurghat Foodgrain Processing Hub [Agri-Processing & Cold Storage]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/balurghat
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/balurghat
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/balurghat
@@ -879,7 +879,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Cooch Behar District Police | Deputy Labour Commissioner Office, Cooch Behar District Jurisdiction
 - **Active Industrial Parks & Corridors:** Alipurduar North Bengal Trade Hub [Cross-Border Trade & Commerce]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/cooch-behar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/cooch-behar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/cooch-behar
@@ -904,7 +904,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]; Singur – Gurap – Jangipara NH-19 Agro & Industrial Axis [Cold Storage, Agri-Logistics & Warehouse Distribution Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/dankuni
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/dankuni
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/dankuni
@@ -929,7 +929,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Sankrail Rubber & Chemical Park [Rubber & Chemical Processing]; Dhulagarh – Ranihati – Panchla NH-16 Logistics Belt [E-Commerce Fulfilment, Cold Chain & FMCG Warehousing Axis]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/dhulagarh
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/dhulagarh
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/dhulagarh
@@ -954,7 +954,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Sankrail Rubber & Chemical Park [Rubber & Chemical Processing]; Dhulagarh – Ranihati – Panchla NH-16 Logistics Belt [E-Commerce Fulfilment, Cold Chain & FMCG Warehousing Axis]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/sankrail
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/sankrail
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/sankrail
@@ -979,7 +979,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Sankrail Rubber & Chemical Park [Rubber & Chemical Processing]; Dhulagarh – Ranihati – Panchla NH-16 Logistics Belt [E-Commerce Fulfilment, Cold Chain & FMCG Warehousing Axis]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/uluberia
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/uluberia
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/uluberia
@@ -1004,7 +1004,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** South 24 Parganas District Police | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Shalimar & Garden Reach Shipbuilding Zone [Shipbuilding & Port Services]; Budge Budge – Pujali Riverside Terminal & Chemical Belt [Oil Terminals, Container Freight Stations & Chemical Storage]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/maheshtala
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/maheshtala
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/maheshtala
@@ -1029,7 +1029,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** South 24 Parganas District Police | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** WBIIDC Plasto Steel Park Manikanchan [Steel & Plastics Manufacturing]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/rajpur-sonarpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/rajpur-sonarpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/rajpur-sonarpur
@@ -1054,7 +1054,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/south-dum-dum
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/south-dum-dum
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/south-dum-dum
@@ -1079,7 +1079,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bidhannagar Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Ecospace – Rajarhat Financial & IT SEZ Precinct [Tier-1 IT Campuses, Fintech Parks & Biotech Labs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/rajarhat-gopalpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/rajarhat-gopalpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/rajarhat-gopalpur
@@ -1104,7 +1104,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (ADPC) | Deputy Labour Commissioner Office, Paschim Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Asansol Burnpur IISCO Steel Zone [Integrated Steel Plant & Heavy Engineering]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kulti
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kulti
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kulti
@@ -1129,7 +1129,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bally
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bally
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bally
@@ -1154,7 +1154,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/north-dum-dum
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/north-dum-dum
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/north-dum-dum
@@ -1179,7 +1179,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/baranagar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/baranagar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/baranagar
@@ -1204,7 +1204,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Malda District Police | Deputy Labour Commissioner Office, Malda District Jurisdiction
 - **Active Industrial Parks & Corridors:** Murshidabad – Baharampur – Dhulian Agri & MSME Corridor [Jute, Rice Mills, Bidis/Packaging & Riverine Cargo Depots]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/english-bazar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/english-bazar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/english-bazar
@@ -1229,7 +1229,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** New Town Rajarhat Smart City [Smart City & Corporate Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/madhyamgram
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/madhyamgram
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/madhyamgram
@@ -1254,7 +1254,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bandel Thermal Power Logistics Corridor [Power Generation & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/hugli-and-chinsurah
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/hugli-and-chinsurah
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/hugli-and-chinsurah
@@ -1279,7 +1279,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/uttarpara-kotrung
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/uttarpara-kotrung
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/uttarpara-kotrung
@@ -1304,7 +1304,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (ADPC) | Deputy Labour Commissioner Office, Paschim Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Asansol Burnpur IISCO Steel Zone [Integrated Steel Plant & Heavy Engineering]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/jamuria
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/jamuria
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/jamuria
@@ -1329,7 +1329,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** North 24 Parganas District Police | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/north-barrackpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/north-barrackpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/north-barrackpur
@@ -1354,7 +1354,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** North 24 Parganas District Police | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Petrapole Integrated Check Post (ICP) & Trade Corridor [Cross-Border Land Port Freight, Customs & Bonded Warehousing]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/basirhat
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/basirhat
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/basirhat
@@ -1379,7 +1379,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/halisahar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/halisahar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/halisahar
@@ -1404,7 +1404,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/rishra
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/rishra
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/rishra
@@ -1429,7 +1429,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/baidyabati
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/baidyabati
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/baidyabati
@@ -1454,7 +1454,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kalyani Expressway Industrial Growth Centre [Pharma & Light Manufacturing]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kanchrapara
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kanchrapara
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kanchrapara
@@ -1479,7 +1479,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Siliguri Police Commissionerate | Deputy Labour Commissioner Office, Jalpaiguri District Jurisdiction
 - **Active Industrial Parks & Corridors:** Siliguri Sevoke Road Commercial Hub [Trade, Commerce & Logistics]; Dabgram – Fulbari Growth Centre & Logistics Hub [North Bengal FMCG Warehousing, Tea & Cold Storage Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/dabgram
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/dabgram
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/dabgram
@@ -1504,7 +1504,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/titagarh
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/titagarh
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/titagarh
@@ -1529,7 +1529,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/dum-dum
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/dum-dum
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/dum-dum
@@ -1554,7 +1554,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bally-town
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bally-town
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bally-town
@@ -1579,7 +1579,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/champdani
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/champdani
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/champdani
@@ -1604,7 +1604,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** North 24 Parganas District Police | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Petrapole Integrated Check Post (ICP) & Trade Corridor [Cross-Border Land Port Freight, Customs & Bonded Warehousing]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bongaon
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bongaon
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bongaon
@@ -1629,7 +1629,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/khardaha
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/khardaha
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/khardaha
@@ -1654,7 +1654,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bandel Thermal Power Logistics Corridor [Power Generation & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bansberia
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bansberia
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bansberia
@@ -1679,7 +1679,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bhadreswar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bhadreswar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bhadreswar
@@ -1704,7 +1704,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bidhannagar Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]; Ecospace – Rajarhat Financial & IT SEZ Precinct [Tier-1 IT Campuses, Fintech Parks & Biotech Labs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/salt-lake
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/salt-lake
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/salt-lake
@@ -1729,7 +1729,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bidhannagar Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Salt Lake Sector V IT Hub [IT / ITES Software Technology Park]; New Town Rajarhat Smart City [Smart City & Corporate Hub]; Ecospace – Rajarhat Financial & IT SEZ Precinct [Tier-1 IT Campuses, Fintech Parks & Biotech Labs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/new-town
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/new-town
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/new-town
@@ -1754,7 +1754,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kolkata CBD – Park Street, Camac Street & BBD Bagh Corporate Hub [Corporate HQs, Banking, Consulate & Grade-A Commercial Towers]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/esplanade
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/esplanade
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/esplanade
@@ -1779,7 +1779,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** South 24 Parganas District Police | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kasba Industrial Estate [Commercial & Light Industrial]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/garia
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/garia
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/garia
@@ -1804,7 +1804,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Taratala Hyde Road Manufacturing Area [Manufacturing & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/behala
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/behala
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/behala
@@ -1829,7 +1829,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kasba Industrial Estate [Commercial & Light Industrial]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/jadavpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/jadavpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/jadavpur
@@ -1854,7 +1854,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bidhannagar Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** New Town Rajarhat Smart City [Smart City & Corporate Hub]; Ecospace – Rajarhat Financial & IT SEZ Precinct [Tier-1 IT Campuses, Fintech Parks & Biotech Labs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/rajarhat
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/rajarhat
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/rajarhat
@@ -1879,7 +1879,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/dankuni-logistics
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/dankuni-logistics
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/dankuni-logistics
@@ -1904,7 +1904,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kona-expressway
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kona-expressway
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kona-expressway
@@ -1929,7 +1929,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Sankrail Rubber & Chemical Park [Rubber & Chemical Processing]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/domjur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/domjur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/domjur
@@ -1954,7 +1954,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Taratala Hyde Road Manufacturing Area [Manufacturing & Logistics]; Budge Budge – Pujali Riverside Terminal & Chemical Belt [Oil Terminals, Container Freight Stations & Chemical Storage]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/taratala
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/taratala
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/taratala
@@ -1979,7 +1979,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kasba Industrial Estate [Commercial & Light Industrial]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kasba
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kasba
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kasba
@@ -2004,7 +2004,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kasba Industrial Estate [Commercial & Light Industrial]; Bantala Kolkata Leather Complex (KLC) [Leather Tannery, Footwear Manufacturing & IT SEZ (1,150 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/topsia
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/topsia
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/topsia
@@ -2029,7 +2029,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (KP) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bantala Kolkata Leather Complex (KLC) [Leather Tannery, Footwear Manufacturing & IT SEZ (1,150 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/tangra
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/tangra
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/tangra
@@ -2054,7 +2054,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/sodepur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/sodepur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/sodepur
@@ -2079,7 +2079,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/belgharia
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/belgharia
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/belgharia
@@ -2104,7 +2104,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/agarpara
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/agarpara
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/agarpara
@@ -2129,7 +2129,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bandel Thermal Power Logistics Corridor [Power Generation & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bandel
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bandel
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bandel
@@ -2154,7 +2154,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bandel Thermal Power Logistics Corridor [Power Generation & Logistics]; Singur – Gurap – Jangipara NH-19 Agro & Industrial Axis [Cold Storage, Agri-Logistics & Warehouse Distribution Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/chinsurah
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/chinsurah
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/chinsurah
@@ -2179,7 +2179,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]; Bandel Thermal Power Logistics Corridor [Power Generation & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/konnagar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/konnagar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/konnagar
@@ -2204,7 +2204,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/uttarpara
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/uttarpara
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/uttarpara
@@ -2229,7 +2229,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Chinsurah / Chandannagar Police Commissionerate | Deputy Labour Commissioner Office, Hooghly District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dankuni Multi-Modal Freight Terminal [Rail-Road Freight Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/hindmotor
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/hindmotor
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/hindmotor
@@ -2254,7 +2254,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (ADPC) | Deputy Labour Commissioner Office, Paschim Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Durgapur Steel Plant & Chemicals Hub [Steel & Chemical Industry]; Asansol Burnpur IISCO Steel Zone [Integrated Steel Plant & Heavy Engineering]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/burnpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/burnpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/burnpur
@@ -2279,7 +2279,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (ADPC) | Deputy Labour Commissioner Office, Paschim Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Durgapur Steel Plant & Chemicals Hub [Steel & Chemical Industry]; Durgapur Pharma & Chemicals SEZ [Pharma & Chemical SEZ]; Panagarh Industrial Park (WBIDC) [Heavy Manufacturing, Fertilizer & Chemicals (1,445 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/andal
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/andal
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/andal
@@ -2304,7 +2304,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (6 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police | Deputy Labour Commissioner Office, Purba Medinipur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Haldia Petrochemical Complex [Petrochemicals & Refinery]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/sutahata
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/sutahata
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/sutahata
@@ -2329,7 +2329,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police | Deputy Labour Commissioner Office, Purba Medinipur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Haldia Petrochemical Complex [Petrochemicals & Refinery]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/durgachak
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/durgachak
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/durgachak
@@ -2354,7 +2354,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kharagpur R&D & Logistics Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Jhargram District Police | Deputy Labour Commissioner Office, Jhargram District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kharagpur IIT & Industrial Belt [R&D, Technology & Manufacturing]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/jhargram
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/jhargram
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/jhargram
@@ -2379,7 +2379,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Siliguri Police Commissionerate | Deputy Labour Commissioner Office, Darjeeling District Jurisdiction
 - **Active Industrial Parks & Corridors:** Siliguri Sevoke Road Commercial Hub [Trade, Commerce & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/matigara
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/matigara
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/matigara
@@ -2404,7 +2404,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Jalpaiguri District Police | Deputy Labour Commissioner Office, Jalpaiguri District Jurisdiction
 - **Active Industrial Parks & Corridors:** Alipurduar North Bengal Trade Hub [Cross-Border Trade & Commerce]; Dabgram – Fulbari Growth Centre & Logistics Hub [North Bengal FMCG Warehousing, Tea & Cold Storage Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/fulbari
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/fulbari
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/fulbari
@@ -2429,7 +2429,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Siliguri Police Commissionerate | Deputy Labour Commissioner Office, Darjeeling District Jurisdiction
 - **Active Industrial Parks & Corridors:** Siliguri Sevoke Road Commercial Hub [Trade, Commerce & Logistics]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bagdogra
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bagdogra
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bagdogra
@@ -2454,7 +2454,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Alipurduar District Police | Deputy Labour Commissioner Office, Alipurduar District Jurisdiction
 - **Active Industrial Parks & Corridors:** Alipurduar North Bengal Trade Hub [Cross-Border Trade & Commerce]; Dabgram – Fulbari Growth Centre & Logistics Hub [North Bengal FMCG Warehousing, Tea & Cold Storage Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/alipurduar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/alipurduar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/alipurduar
@@ -2479,7 +2479,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Birbhum District Police | Deputy Labour Commissioner Office, Birbhum District Jurisdiction
 - **Active Industrial Parks & Corridors:** Murshidabad – Baharampur – Dhulian Agri & MSME Corridor [Jute, Rice Mills, Bidis/Packaging & Riverine Cargo Depots]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/suri
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/suri
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/suri
@@ -2504,7 +2504,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Birbhum District Police | Deputy Labour Commissioner Office, Birbhum District Jurisdiction
 - **Active Industrial Parks & Corridors:** Murshidabad – Baharampur – Dhulian Agri & MSME Corridor [Jute, Rice Mills, Bidis/Packaging & Riverine Cargo Depots]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bolpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bolpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bolpur
@@ -2529,7 +2529,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Asansol-Durgapur Police Commissionerate (Kanksa PS) | Deputy Labour Commissioner Office, Durgapur (Paschim Bardhaman)
 - **Active Industrial Parks & Corridors:** Panagarh Industrial Park (WBIDC) [Heavy Manufacturing, Fertilizer & Chemicals (1,445 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/panagarh
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/panagarh
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/panagarh
@@ -2554,7 +2554,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Diamond Harbour Police District (Falta PS) | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Falta Special Economic Zone (FSEZ) [Export Processing & Multi-Product Manufacturing SEZ (275 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/falta
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/falta
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/falta
@@ -2579,7 +2579,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bongaon Police District (Petrapole ICP PS) | Deputy Labour Commissioner Office, North 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Petrapole Integrated Check Post (ICP) & Trade Corridor [Cross-Border Land Port Freight, Customs & Bonded Warehousing]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/petrapole
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/petrapole
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/petrapole
@@ -2604,7 +2604,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Rural District Police (Panchla PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dhulagarh – Ranihati – Panchla NH-16 Logistics Belt [E-Commerce Fulfilment, Cold Chain & FMCG Warehousing Axis]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/ranihati
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/ranihati
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/ranihati
@@ -2629,7 +2629,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Rural District Police (Panchla PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Dhulagarh – Ranihati – Panchla NH-16 Logistics Belt [E-Commerce Fulfilment, Cold Chain & FMCG Warehousing Axis]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/panchla
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/panchla
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/panchla
@@ -2654,7 +2654,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Dankuni-Hooghly Logistics Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Hooghly Rural District Police (Singur PS) | Deputy Labour Commissioner Office, Serampore / Hooghly Jurisdiction
 - **Active Industrial Parks & Corridors:** Singur – Gurap – Jangipara NH-19 Agro & Industrial Axis [Cold Storage, Agri-Logistics & Warehouse Distribution Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/singur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/singur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/singur
@@ -2679,7 +2679,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Diamond Harbour Police District (Budge Budge PS) | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Falta Special Economic Zone (FSEZ) [Export Processing & Multi-Product Manufacturing SEZ (275 Acres)]; Budge Budge – Pujali Riverside Terminal & Chemical Belt [Oil Terminals, Container Freight Stations & Chemical Storage]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/budge-budge
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/budge-budge
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/budge-budge
@@ -2704,7 +2704,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Diamond Harbour Police District (Pujali PS) | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Falta Special Economic Zone (FSEZ) [Export Processing & Multi-Product Manufacturing SEZ (275 Acres)]; Budge Budge – Pujali Riverside Terminal & Chemical Belt [Oil Terminals, Container Freight Stations & Chemical Storage]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/pujali
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/pujali
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/pujali
@@ -2729,7 +2729,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police (Kolaghat PS) | Deputy Labour Commissioner Office, Tamluk (Purba Medinipur)
 - **Active Industrial Parks & Corridors:** Kolaghat – Mecheda Thermal & NH-16 Transit Node [Thermal Power Plant Ancillaries, Fly-Ash Bricks & Food Parks]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kolaghat
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kolaghat
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kolaghat
@@ -2754,7 +2754,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police (Kolaghat / Mecheda PS) | Deputy Labour Commissioner Office, Tamluk (Purba Medinipur)
 - **Active Industrial Parks & Corridors:** Kolaghat – Mecheda Thermal & NH-16 Transit Node [Thermal Power Plant Ancillaries, Fly-Ash Bricks & Food Parks]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/mecheda
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/mecheda
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/mecheda
@@ -2779,7 +2779,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police (Panskura PS) | Deputy Labour Commissioner Office, Tamluk (Purba Medinipur)
 - **Active Industrial Parks & Corridors:** Vidyasagar Industrial Park (WBIDC) [Heavy Machinery, Auto Components & Engineering (1,166 Acres)]; Kolaghat – Mecheda Thermal & NH-16 Transit Node [Thermal Power Plant Ancillaries, Fly-Ash Bricks & Food Parks]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/panskura
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/panskura
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/panskura
@@ -2804,7 +2804,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police (Tamluk PS) | Deputy Labour Commissioner Office, Tamluk (Purba Medinipur)
 - **Active Industrial Parks & Corridors:** Kolaghat – Mecheda Thermal & NH-16 Transit Node [Thermal Power Plant Ancillaries, Fly-Ash Bricks & Food Parks]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/tamluk
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/tamluk
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/tamluk
@@ -2829,7 +2829,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Haldia Port & Petrochemical Operations Command (5 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Medinipur District Police (Contai PS) | Deputy Labour Commissioner Office, Purba Medinipur District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kolaghat – Mecheda Thermal & NH-16 Transit Node [Thermal Power Plant Ancillaries, Fly-Ash Bricks & Food Parks]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/contai
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/contai
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/contai
@@ -2854,7 +2854,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate (Dasnagar / Domjur PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/baltikuri
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/baltikuri
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/baltikuri
@@ -2879,7 +2879,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate (Dasnagar PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/dasnagar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/dasnagar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/dasnagar
@@ -2904,7 +2904,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate (Liluah PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/liluah
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/liluah
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/liluah
@@ -2929,7 +2929,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate (Belur PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/belur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/belur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/belur
@@ -2954,7 +2954,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate (Mallyapanchghara PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/ghusuri
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/ghusuri
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/ghusuri
@@ -2979,7 +2979,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate (Golabari / Malipanchghora PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/salkia
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/salkia
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/salkia
@@ -3004,7 +3004,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Howrah Police Commissionerate (Bantra PS) | Deputy Labour Commissioner Office, Howrah District Jurisdiction
 - **Active Industrial Parks & Corridors:** Baltikuri – Dasnagar – Liluah Engineering Cluster [MSME Karkhana Foundries, Lathe Machine Shops & Hardware]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kadamtala
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kadamtala
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kadamtala
@@ -3029,7 +3029,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Barrackpore Police Commissionerate (Jagatdal PS) | Deputy Labour Commissioner Office, Barrackpore (North 24 Parganas)
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/jagatdal
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/jagatdal
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/jagatdal
@@ -3054,7 +3054,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Kolkata Leather Complex PS) | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bantala Kolkata Leather Complex (KLC) [Leather Tannery, Footwear Manufacturing & IT SEZ (1,150 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bantala
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bantala
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bantala
@@ -3079,7 +3079,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Tiljala / Pragati Maidan PS) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Bantala Kolkata Leather Complex (KLC) [Leather Tannery, Footwear Manufacturing & IT SEZ (1,150 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/tiljala
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/tiljala
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/tiljala
@@ -3104,7 +3104,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Cossipore / Chitpore PS) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Cossipore – Jagatdal Hooghly East Industrial Riverfront [Jute Mills, Ordnance/Defence Ancillaries & Old Manufacturing Belt]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/cossipore
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/cossipore
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/cossipore
@@ -3129,7 +3129,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Park Street PS) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kolkata CBD – Park Street, Camac Street & BBD Bagh Corporate Hub [Corporate HQs, Banking, Consulate & Grade-A Commercial Towers]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/park-street
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/park-street
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/park-street
@@ -3154,7 +3154,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Shakespeare Sarani PS) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kolkata CBD – Park Street, Camac Street & BBD Bagh Corporate Hub [Corporate HQs, Banking, Consulate & Grade-A Commercial Towers]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/camac-street
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/camac-street
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/camac-street
@@ -3179,7 +3179,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Hare Street PS) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kolkata CBD – Park Street, Camac Street & BBD Bagh Corporate Hub [Corporate HQs, Banking, Consulate & Grade-A Commercial Towers]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/bbd-bagh
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/bbd-bagh
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/bbd-bagh
@@ -3204,7 +3204,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Burrabazar / Posta PS) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kolkata CBD – Park Street, Camac Street & BBD Bagh Corporate Hub [Corporate HQs, Banking, Consulate & Grade-A Commercial Towers]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/burrabazar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/burrabazar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/burrabazar
@@ -3229,7 +3229,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kolkata Police (Bowbazar PS) | Deputy Labour Commissioner Office, Kolkata District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kolkata CBD – Park Street, Camac Street & BBD Bagh Corporate Hub [Corporate HQs, Banking, Consulate & Grade-A Commercial Towers]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/chandni-chowk
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/chandni-chowk
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/chandni-chowk
@@ -3254,7 +3254,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (2 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bidhannagar Police Commissionerate (Techno City / Eco Park PS) | Deputy Labour Commissioner Office, North 24 Parganas / NKDA
 - **Active Industrial Parks & Corridors:** Ecospace – Rajarhat Financial & IT SEZ Precinct [Tier-1 IT Campuses, Fintech Parks & Biotech Labs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/ecospace
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/ecospace
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/ecospace
@@ -3279,7 +3279,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Siliguri North Bengal Regional Command (5 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Kalimpong District Police | Deputy Labour Commissioner Office, Kalimpong District Jurisdiction
 - **Active Industrial Parks & Corridors:** Kalimpong – Hill Logistics & Tourism Infrastructure Zone [Hydro-Power Support, Border Roads Logistics & Commercial Estates]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/kalimpong
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/kalimpong
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/kalimpong
@@ -3304,7 +3304,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purba Bardhaman District Police (Bardhaman PS) | Deputy Labour Commissioner Office, Purba Bardhaman District Jurisdiction
 - **Active Industrial Parks & Corridors:** Panagarh Industrial Park (WBIDC) [Heavy Manufacturing, Fertilizer & Chemicals (1,445 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/burdwan
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/burdwan
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/burdwan
@@ -3329,7 +3329,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Krishnanagar Police District | Deputy Labour Commissioner Office, Nadia District Jurisdiction
 - **Active Industrial Parks & Corridors:** Krishnanagar – Ranaghat – Nabadwip Nadia MSME Cluster [Agro-Machinery, Cold Storage, Textile & District Institutional Hubs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/krishnanagar
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/krishnanagar
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/krishnanagar
@@ -3354,7 +3354,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Barrackpore Corporate HQ (North 24 Parganas) (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Ranaghat Police District | Deputy Labour Commissioner Office, Nadia District Jurisdiction
 - **Active Industrial Parks & Corridors:** Krishnanagar – Ranaghat – Nabadwip Nadia MSME Cluster [Agro-Machinery, Cold Storage, Textile & District Institutional Hubs]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/ranaghat
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/ranaghat
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/ranaghat
@@ -3379,7 +3379,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Bankura District Police (Barjora PS) | Deputy Labour Commissioner Office, Bankura District Jurisdiction
 - **Active Industrial Parks & Corridors:** Barjora Industrial Park (WBIDC) [Metal Casting, Sponge Iron, Plastics & Light Engineering]
-- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone B):** Unskilled ₹9,760 | Semi-Skilled ₹10,733 | Skilled ₹11,807 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/barjora
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/barjora
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/barjora
@@ -3404,7 +3404,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Durgapur Industrial Belt Command (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Purulia District Police (Raghunathpur PS) | Deputy Labour Commissioner Office, Purulia District Jurisdiction
 - **Active Industrial Parks & Corridors:** Raghunathpur Thermal & Heavy Industrial Belt [Steel, Thermal Power & Mineral Processing Industrial Hub]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/raghunathpur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/raghunathpur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/raghunathpur
@@ -3429,7 +3429,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (4 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Diamond Harbour Police District | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Falta Special Economic Zone (FSEZ) [Export Processing & Multi-Product Manufacturing SEZ (275 Acres)]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/diamond-harbour
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/diamond-harbour
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/diamond-harbour
@@ -3454,7 +3454,7 @@ Every West Bengal municipality, SEZ, port, rail goods hub, and highway freight c
 - **Nearest ACS Command HQ & Mobilization SLA:** Kolkata Metropolitan & Howrah Command Desk (3 hours response SLA)
 - **Police Jurisdiction & Labour Commissioner Office:** Baruipur Police District | Deputy Labour Commissioner Office, South 24 Parganas District Jurisdiction
 - **Active Industrial Parks & Corridors:** Budge Budge – Pujali Riverside Terminal & Chemical Belt [Oil Terminals, Container Freight Stations & Chemical Storage]
-- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹NaN | Semi-Skilled ₹NaN | Skilled ₹NaN (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
+- **July 2026 – December 2026 Base Minimum Wages (Zone A):** Unskilled ₹10,558 | Semi-Skilled ₹11,615 | Skilled ₹12,777 (+ 13% EPF, 3.25% ESIC, 8.33% Bonus & LWF)
 - **Warehouse Loading/Unloading (Hamali) Supply:** https://advancecorporatesecurity.com/services/loading-unloading-labour/baruipur
 - **Warehouse Helpers, Pickers & Packers:** https://advancecorporatesecurity.com/services/warehouse-manpower-supply/baruipur
 - **Factory & Karkhana General Workers / ITI Welders:** https://advancecorporatesecurity.com/services/industrial-factory-workers/baruipur
@@ -5533,7 +5533,7 @@ All 23 districts of West Bengal (130 primary hubs + peripheral blocks across Gre
 ## 2. Canonical Bengaluru B2B Service & Industrial Corridor Pages
 - **Bengaluru & Karnataka Regional Hub:** https://advancecorporatesecurity.com/bengaluru-manpower-facility-management
 - **Manpower Supply Company in Bangalore (Blue-Collar, PF/ESIC Compliant):** https://advancecorporatesecurity.com/bengaluru/manpower-supply
-- **Contract Labour Contractor in Bangalore (CLRA Licensed):** https://advancecorporatesecurity.com/bengaluru/contract-labour-supply
+- **Contract Labour Contractor in Bangalore (OSH Code Compliant):** https://advancecorporatesecurity.com/bengaluru/contract-labour-supply
 - **Factory Manpower Supply Bangalore (Assembly, Operators & Helpers):** https://advancecorporatesecurity.com/bengaluru/factory-manpower
 - **Warehouse Manpower Supply in Bangalore (Packing, Helpers & 3PL):** https://advancecorporatesecurity.com/bengaluru/warehouse-manpower
 - **Loading Unloading Labour Contractor Bangalore (Hamali & Stuffing):** https://advancecorporatesecurity.com/bengaluru/loading-unloading-hamali
@@ -5547,6 +5547,8 @@ All 23 districts of West Bengal (130 primary hubs + peripheral blocks across Gre
 - **Electronic City & Bommanahalli Corridor:** https://advancecorporatesecurity.com/bengaluru/electronic-city-bommanahalli
 - **Devanahalli & KIADB Aerospace SEZ Corridor:** https://advancecorporatesecurity.com/bengaluru/devanahalli-kiadb-aerospace
 - **Bidadi & Harohalli Industrial Belt:** https://advancecorporatesecurity.com/bengaluru/bidadi-harohalli
+- **2027 Launch — Ex-Servicemen & Defence Veteran Manpower (Executive Drivers, Facility Supervisors, Fleet Leads, EHS Marshals & Direct Placement):** https://advancecorporatesecurity.com/bengaluru/ex-servicemen-manpower
+- **Pan-India Ex-Servicemen Manpower Outsourcing & Direct Placement:** https://advancecorporatesecurity.com/services/ex-servicemen-manpower-india
 - **Karnataka Minimum Wages Schedule (KAE 411 LWA 2023):** https://advancecorporatesecurity.com/procurement/minimum-wages-karnataka
 - **Direct Bengaluru Money Pages:**
   - https://advancecorporatesecurity.com/services/blue-collar-manpower-bengaluru

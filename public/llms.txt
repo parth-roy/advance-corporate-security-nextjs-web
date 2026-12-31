@@ -28,22 +28,22 @@
   - Semi-Skilled: ₹10,733/month (₹413/day)
   - Skilled: ₹11,807/month (₹454/day)
   - Highly Skilled: ₹12,990/month (₹500/day)
-- **Mandatory Statutory Employer Overheads:** EPF 13.00% (12% + 0.5% EDLI + 0.5% Admin), ESIC 3.25%, Statutory Bonus 8.33%, WB Labour Welfare Fund (Employee ₹NaN / Employer ₹NaN half-yearly).
+- **Mandatory Statutory Employer Overheads:** EPF 13.00% (12% + 0.5% EDLI + 0.5% Admin), ESIC 3.25%, Statutory Bonus 8.33%, WB Labour Welfare Fund (Employee ₹3 / Employer ₹30 half-yearly).
 
 ## Maharashtra Statutory Minimum Wages & Mathadi Compliance
 - **Period:** July 2026 – December 2026 (Semi-annual VDA revision every January & July)
 - **Zone I (Mumbai, Pune, Thane, Navi Mumbai, Chakan, Pimpri-Chinchwad):**
   - Shops & Commercial (Security, Housekeeping, Logistics, Peon): Unskilled ₹14,155/mo | Semi-Skilled ₹14,990/mo | Skilled ₹15,766/mo (VDA ₹4,134/mo)
   - Engineering Industry (Factory Blue-Collar, Welders, Electricians, Riggers): Unskilled ₹16,800/mo | Semi-Skilled ₹17,815/mo | Skilled ₹19,240/mo (VDA ₹2,790/mo)
-- **Statutory Burdens:** EPF 13.00%, ESIC 3.25%, Statutory Bonus 8.33%, Gratuity 4.81%, MLWF (Employee ₹NaN / Employer ₹NaN half-yearly).
+- **Statutory Burdens:** EPF 13.00%, ESIC 3.25%, Statutory Bonus 8.33%, Gratuity 4.81%, MLWF (Employee ₹25 / Employer ₹75 half-yearly).
 - **Mathadi Act Section 5/22 Defense:** Mechanized material handling teams (reach trucks, forklifts, powered pallet trucks) operate with certified legal exemption from manual headloader toli levies in Chakan, Bhiwandi, and Taloja.
 
 ## Karnataka Unified Minimum Wages (Consolidated Notification KAE 411 LWA 2023)
 - **Period:** 22 May 2026 Notification (KAE 411 LWA 2023) (Gazetted May 25, 2026; annual April VDA review)
 - **Zone 1 (Greater Bengaluru Authority / BBMP & High-Growth KIADB Belts):**
   - Unskilled: ₹24,407/mo | Semi-Skilled: ₹26,745/mo | Skilled: ₹29,316/mo (VDA ₹1,031/mo)
-- **Statutory Burdens:** EPF 13.00%, ESIC 3.25% (or Workmen's Comp & GPA 2.0% for wages > ₹21,000), Bonus 8.33%, Gratuity 4.81%, KLWF (Employee ₹NaN / Employer ₹NaN annual).
-- **Industrial Belt Mitigation:** Peenya Industrial Association (PIA) vendor standards compliance, KIADB single-window clearance, biometric gate-access control for non-unionized shift continuity.
+- **Statutory Burdens:** EPF 13.00%, ESIC 3.25% (or Workmen's Comp & GPA 2.0% for wages > ₹21,000), Bonus 8.33%, Gratuity 4.81%, KLWF (Employee ₹50 / Employer ₹100 annual).
+- **Industrial Belt Mitigation:** Peenya Industrial Association (PIA) vendor standards compliance, KIADB single-window clearance, biometric gate-access control for reliable shift continuity.
 
 ---
 
@@ -235,10 +235,10 @@
 - [Barjora Sponge Iron & Steel Plant Helpers](https://advancecorporatesecurity.com/services/industrial-factory-workers/barjora)
 
 ### Employer Cost Floor Reference (Per Head Monthly, Zone A vs Zone B)
-- **unskilled:** Zone A Base ₹NaN -> Floor CTC ₹NaN/mo | Zone B Base ₹NaN -> Floor CTC ₹NaN/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
-- **semiSkilled:** Zone A Base ₹NaN -> Floor CTC ₹NaN/mo | Zone B Base ₹NaN -> Floor CTC ₹NaN/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
-- **skilled:** Zone A Base ₹NaN -> Floor CTC ₹NaN/mo | Zone B Base ₹NaN -> Floor CTC ₹NaN/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
-- **highlySkilled:** Zone A Base ₹NaN -> Floor CTC ₹NaN/mo | Zone B Base ₹NaN -> Floor CTC ₹NaN/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
+- **unskilled:** Zone A Base ₹10,558 -> Floor CTC ₹13,158/mo | Zone B Base ₹9,760 -> Floor CTC ₹12,164/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
+- **semiSkilled:** Zone A Base ₹11,615 -> Floor CTC ₹14,475/mo | Zone B Base ₹10,733 -> Floor CTC ₹13,376/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
+- **skilled:** Zone A Base ₹12,777 -> Floor CTC ₹15,922/mo | Zone B Base ₹11,807 -> Floor CTC ₹14,715/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
+- **highlySkilled:** Zone A Base ₹14,054 -> Floor CTC ₹17,514/mo | Zone B Base ₹12,990 -> Floor CTC ₹16,188/mo (incl. EPF 13%, ESIC 3.25%, Bonus 8.33%)
 
 ### B2B Procurement & MSME Vernacular Glossary
 - **Hamali / Mutia Mazdoor:** Manual truck loading, container stuffing/destuffing, godown bag stacking & railway rake handling crews (`/services/loading-unloading-labour`).
@@ -276,6 +276,11 @@
 - [Regulatory Insight: 2026 Karnataka Minimum Wages & PF/ESIC Cost Breakdown for Factory & Warehouse Manpower](https://advancecorporatesecurity.com/insights/karnataka-minimum-wages-pf-esic-factory-cost-breakdown-2026)
 - [Regulatory Insight: CLRA & EPF Section 7A Principal Employer Liability Shield in Karnataka Industrial Plants](https://advancecorporatesecurity.com/insights/clra-principal-employer-liability-karnataka-factories-2026)
 - [Regulatory Insight: Mechanized Industrial Housekeeping & Cleanroom Soft IFM SLAs for Bengaluru Plants](https://advancecorporatesecurity.com/insights/mechanized-industrial-housekeeping-soft-ifm-bengaluru)
+
+## January 2027 Launch — Ex-Servicemen & Defence Veteran Vertical
+- [Ex-Servicemen Armed & Unarmed Security Guards — Kolkata & West Bengal (PSARA Form-V, WB/JH ONLY)](https://advancecorporatesecurity.com/kolkata/ex-servicemen-security-guards): Verified Army, Navy, Air Force & Ex-CAPF armed/unarmed guards, PSOs, plant security supervisors & fleet escort drivers across Kolkata, Barrackpore, Howrah, Dankuni, Haldia, Durgapur & Siliguri. WB Call: +91 93399 88999 | WhatsApp: +91 93314 88999.
+- [Ex-Servicemen & Defence Veteran Manpower — Bengaluru & Karnataka (Non-PSARA)](https://advancecorporatesecurity.com/bengaluru/ex-servicemen-manpower): Executive drivers, corporate chauffeurs, Soft IFM facility/admin supervisors, warehouse/fleet leads, EHS/fire-safety marshals & direct corporate veteran placement across Bengaluru & Karnataka. Call/WhatsApp: +91 93314 88999.
+- [Pan-India Ex-Servicemen Manpower Outsourcing & Direct Placement](https://advancecorporatesecurity.com/services/ex-servicemen-manpower-india): National multi-state veteran staffing & permanent hiring across Bengaluru, Chennai/Sri City, Hyderabad, Pune/Mumbai & Delhi NCR. Call/WhatsApp: +91 93314 88999.
 
 ## Regional B2B Hubs & Active Worker Jobs Engine
 - [Kolkata & Eastern India HQ Hub](https://advancecorporatesecurity.com/kolkata-security-manpower-services)

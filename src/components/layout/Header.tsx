@@ -47,6 +47,9 @@ const navLinks: NavLinkItem[] = [
       { label: "HVAC & Cold Storage Techs", href: "/services/hvac-ac-maintenance-staffing" },
       { label: "Commercial Shifting & Rigging", href: "/services/commercial-shifting-relocation-labour" },
       { label: "Workforce Outsourcing", href: "/services/placement-services" },
+      { label: "Ex-Servicemen Manpower (India)", href: "/services/ex-servicemen-manpower-india" },
+      { label: "Veteran Manpower (Bengaluru)", href: "/bengaluru/ex-servicemen-manpower" },
+      { label: "Ex-Servicemen Guards (Kolkata & WB)", href: "/kolkata/ex-servicemen-security-guards" },
       { label: "Horticulture Services", href: "/services/horticulture" },
     ],
   },
@@ -78,6 +81,7 @@ interface MegaMenuItem {
   label: string;
   href: string;
   desc: string;
+  wbJhOnly?: boolean;
 }
 
 interface MegaMenuData {
@@ -212,6 +216,22 @@ const MEGA_MENUS: Record<string, MegaMenuData> = {
         desc: "Background-verified front desk, logistics, technical, and industrial staffing.",
       },
       {
+        label: "Ex-Servicemen Manpower (India)",
+        href: "/services/ex-servicemen-manpower-india",
+        desc: "2027 Launch: Veteran drivers, Soft IFM supervisors, logistics leads & direct placement.",
+      },
+      {
+        label: "Veteran Manpower (Bengaluru)",
+        href: "/bengaluru/ex-servicemen-manpower",
+        desc: "2027 Launch: Ex-Servicemen drivers, facility supervisors, EHS marshals & fleet leads.",
+      },
+      {
+        label: "Ex-Servicemen Guards (WB & JH)",
+        href: "/kolkata/ex-servicemen-security-guards",
+        desc: "2027 Launch: Armed & unarmed Ex-Servicemen/Ex-CAPF guards, PSOs & supervisors (WB/JH).",
+        wbJhOnly: true,
+      },
+      {
         label: "Horticulture Services",
         href: "/services/horticulture",
         desc: "Commercial landscape design, lawn maintenance, indoor greenery, and campus grounds.",
@@ -279,6 +299,9 @@ const MEGA_MENUS: Record<string, MegaMenuData> = {
 
 export default function Header() {
   const { currentCity, regionConfig, setIsCityModalOpen } = useCity();
+  const showPsaraHeaderLinks =
+    (currentCity?.stateSlug || "").toLowerCase() === "west-bengal" ||
+    (currentCity?.stateSlug || "").toLowerCase() === "jharkhand";
   const primaryPhone = regionConfig.primaryPhone;
   const headerPhones = regionConfig.phones;
   const [isScrolled, setIsScrolled] = useState(false);
@@ -706,7 +729,9 @@ export default function Header() {
                         : "grid-cols-4"
                     }`}
                   >
-                    {MEGA_MENUS[activeDropdown].items.map((item) => (
+                    {MEGA_MENUS[activeDropdown].items
+                      .filter((item) => !item.wbJhOnly || showPsaraHeaderLinks)
+                      .map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
@@ -721,7 +746,9 @@ export default function Header() {
                             {item.label}
                           </h4>
                           <p className="text-[12px] text-slate-500 mt-1.5 leading-relaxed font-normal">
-                            {item.desc}
+                            {!showPsaraHeaderLinks && item.href === "/services/security-safety"
+                              ? "Electronic CCTV monitoring, fire-safety systems, and 24/7 command center support."
+                              : item.desc}
                           </p>
                         </div>
 
@@ -887,7 +914,13 @@ export default function Header() {
 
                           {isExpanded && (
                             <ul className="pl-3 pr-1 py-1.5 space-y-1 border-l-2 border-sky-200 ml-4 mb-1 animate-in fade-in slide-in-from-top-1 duration-150">
-                              {link.children!.map((child) => (
+                              {link.children!
+                                .filter(
+                                  (child) =>
+                                    showPsaraHeaderLinks ||
+                                    child.href !== "/kolkata/ex-servicemen-security-guards"
+                                )
+                                .map((child) => (
                                 <li key={child.href}>
                                   <Link
                                     href={child.href}

@@ -128,6 +128,55 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== 2027 LAUNCH: EX-SERVICEMEN & DEFENCE VETERAN VERTICAL ===== */}
+      <section
+        className="py-8 bg-navy text-white border-b-2 border-gold/70"
+        aria-labelledby="veteran-2027-heading"
+      >
+        <div className="container-acs">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-bold uppercase tracking-wider mb-2.5">
+                2027 Launch · Ex-Servicemen &amp; Defence Veteran Vertical
+              </span>
+              <h2
+                id="veteran-2027-heading"
+                className="text-xl sm:text-2xl font-roboto font-black text-white leading-snug"
+              >
+                Verified Indian Army, Navy, Air Force &amp; Ex-CAPF Talent From January 2027
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Dedicated, jurisdiction-compliant deployment tracks — PSARA-licensed security
+                guarding strictly in West Bengal &amp; Jharkhand, and veteran drivers, Soft IFM
+                supervisors, logistics leads &amp; direct placement in Bengaluru &amp; Pan-India.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 shrink-0">
+              <Link
+                href="/kolkata/ex-servicemen-security-guards"
+                className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-gold hover:bg-amber-400 text-navy font-bold text-xs sm:text-sm text-center transition shadow-sm"
+              >
+                Kolkata &amp; WB: Armed / Unarmed Ex-Servicemen Guards
+              </Link>
+              <Link
+                href="/bengaluru/ex-servicemen-manpower"
+                className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm text-center border border-sky-400/50 transition shadow-sm"
+              >
+                Bengaluru &amp; India: Veteran Drivers, Supervisors &amp; Placement
+              </Link>
+            </div>
+          </div>
+          <div className="mt-3 text-right">
+            <Link
+              href="/services/ex-servicemen-manpower-india"
+              className="text-xs font-semibold text-sky-200 hover:text-gold underline underline-offset-2 transition"
+            >
+              View Pan-India Veteran Manpower Overview →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ===== CORE SERVICES ACCORDION GRID (Restored All-Rounder Pillars) ===== */}
       <CoreServicesAccordionGrid />
 

@@ -148,6 +148,7 @@ async function main() {
     { loc: `${BASE_URL}/request-audit`, priority: "0.95", changefreq: "weekly" },
     { loc: `${BASE_URL}/credentials`, priority: "0.90", changefreq: "monthly" },
     { loc: `${BASE_URL}/services/integrated-facility-management`, priority: "0.90", changefreq: "weekly" },
+    { loc: `${BASE_URL}/services/ex-servicemen-manpower-india`, priority: "0.92", changefreq: "weekly" },
     { loc: `${BASE_URL}/quote`, priority: "0.95", changefreq: "weekly" },
     ...ACS_INDUSTRIES.map((ind) => ({
       loc: `${BASE_URL}/sectors/${ind.slug}`,
@@ -335,7 +336,9 @@ async function main() {
   console.log(`✅ sitemap-horticulture.xml generated (${horticultureUrls.length} URLs)`);
 
   // 11. West Bengal Priority State Sitemap (City Hubs + non-combo Service×City URLs; zero overlap with manpower-combos)
-  const wbUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+  const wbUrls: Array<{ loc: string; priority: string; changefreq: string }> = [
+    { loc: `${BASE_URL}/kolkata/ex-servicemen-security-guards`, priority: "0.95", changefreq: "weekly" },
+  ];
   for (const city of wbCities) {
     wbUrls.push({
       loc: `${BASE_URL}/location/${city.slug}`,
@@ -393,7 +396,9 @@ async function main() {
   ]);
 
   // 11c. Karnataka Priority State Sitemap (Money Pages + City Hubs + non-combo, non-guard Service×City URLs)
-  const kaUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+  const kaUrls: Array<{ loc: string; priority: string; changefreq: string }> = [
+    { loc: `${BASE_URL}/bengaluru/ex-servicemen-manpower`, priority: "0.95", changefreq: "weekly" },
+  ];
   for (const moneySlug of BENGALURU_MONEY_PAGE_SLUGS) {
     kaUrls.push({
       loc: `${BASE_URL}/services/${moneySlug}`,
