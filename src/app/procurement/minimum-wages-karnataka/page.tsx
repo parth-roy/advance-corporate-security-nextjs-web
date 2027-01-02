@@ -1,29 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/lib/config";
 import {
   KA_WAGES_ZONE_1,
   KA_WAGES_ZONE_2,
   KA_WAGES_ZONE_3,
   KA_CURRENT_PERIOD,
-  KA_EPF_EMPLOYER_RATE,
-  KA_ESIC_EMPLOYER_RATE,
-  KA_WC_GPA_RATE,
-  KA_BONUS_RATE,
-  KA_GRATUITY_RATE,
-  KA_LWF,
+  KA_WAGE_COURT_NOTE,
 } from "@/lib/ka-wages";
+import {
+  canPublishKaWageNumbers,
+  KA_NEUTRAL_QUOTE_CATEGORIES,
+  KA_HYPOTHETICAL_ADDITION_EXAMPLE,
+} from "@/lib/karnataka/publication";
+import { kaMeta } from "@/lib/karnataka/metadata";
 
-export const metadata: Metadata = {
-  title: "Karnataka Minimum Wage Calculator 2026 | ACS Procurement",
+export const metadata: Metadata = kaMeta({
+  path: "/procurement/minimum-wages-karnataka",
+  title: "Karnataka Minimum Wage & Quote Comparison Guide",
   description:
-    "Official Karnataka Consolidated Notification No. KAE 411 LWA 2023 minimum wage guidelines for security, aerospace, IT parks, and KIADB industrial workforce. Calculate EPF, ESIC, and KLWF statutory burdens. Direct Karnataka Procurement Helpline: +91 93314 88999.",
-  alternates: {
-    canonical: `${siteConfig.url}/procurement/minimum-wages-karnataka`,
-  },
-};
+    "Compare Karnataka staffing and facility quote components cleanly while published wage notifications remain under review. Direct Karnataka Desk: +91 93314 88999.",
+});
 
 export default function KarnatakaMinimumWagePage() {
+  const showWages = canPublishKaWageNumbers();
   return (
     <>
       <section className="bg-gradient-to-br from-navy to-navy-light text-white py-16">
@@ -38,82 +37,125 @@ export default function KarnatakaMinimumWagePage() {
             </ol>
           </nav>
           <h1 className="text-3xl md:text-5xl font-black font-roboto mb-4">
-            Karnataka Minimum Wage for Security &amp; Industrial Manpower (2026)
+            Karnataka Minimum Wage &amp; Quote Comparison Guide
           </h1>
           <p className="text-sky-200 text-lg max-w-3xl">
-            Official statutory wage schedules under Consolidated Notification No. KAE 411 LWA 2023 (effective May 2026), VDA notifications, KLWF rules, and KIADB industrial compliance for enterprise procurement officers and plant heads.
+            Statutory scope guidance, OSH Code employer obligations, and itemised quote comparison categories for Bengaluru and Karnataka industrial buyers.
           </p>
         </div>
       </section>
 
       <section className="section-py bg-white">
         <div className="container-acs max-w-5xl">
-          {/* Karnataka Consolidated Notification Slabs */}
+          {/* Karnataka Consolidated Notification Slabs (publication-gated) */}
           <div className="mb-12">
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
-              <div>
-                <span className="text-xs font-bold text-sky uppercase tracking-wider font-roboto">Unified Gazette</span>
-                <h2 className="text-2xl font-bold text-navy">
-                  Unified Minimum Wage Slabs ({KA_CURRENT_PERIOD})
-                </h2>
+            {showWages ? (
+              <>
+                <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
+                  <div>
+                    <span className="text-xs font-bold text-sky uppercase tracking-wider font-roboto">Unified Gazette</span>
+                    <h2 className="text-2xl font-bold text-navy">
+                      Unified Minimum Wage Slabs ({KA_CURRENT_PERIOD})
+                    </h2>
+                  </div>
+                  <span className="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">
+                    Notification No. KAE 411 LWA 2023 (dated 22 May 2026)
+                  </span>
+                </div>
+                <p className="text-gray-600 text-sm mb-4 leading-relaxed">
+                  {KA_WAGE_COURT_NOTE}
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-xs">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-sky-50 text-navy">
+                      <tr>
+                        <th className="px-5 py-3.5 font-bold border-b border-gray-200">Trade Category</th>
+                        <th className="px-5 py-3.5 font-bold border-b border-gray-200">Zone 1 (Greater Bengaluru)</th>
+                        <th className="px-5 py-3.5 font-bold border-b border-gray-200">Zone 2 (Other City Corporations &amp; District HQs)</th>
+                        <th className="px-5 py-3.5 font-bold border-b border-gray-200">Zone 3 (Other Areas &amp; Rural Belts)</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 text-gray-700">
+                      <tr>
+                        <td className="px-5 py-3.5 font-medium text-gray-900">
+                          Unskilled
+                          <span className="block text-xs text-gray-400">Housekeeper, Hamali Loader, Factory Helper</span>
+                        </td>
+                        <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.unskilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.unskilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.unskilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.unskilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.unskilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.unskilled.daily}/day)</span></td>
+                      </tr>
+                      <tr>
+                        <td className="px-5 py-3.5 font-medium text-gray-900">
+                          Semi-Skilled
+                          <span className="block text-xs text-gray-400">Warehouse Picker/Packer, Machine Helper</span>
+                        </td>
+                        <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.semiSkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.semiSkilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.semiSkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.semiSkilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.semiSkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.semiSkilled.daily}/day)</span></td>
+                      </tr>
+                      <tr>
+                        <td className="px-5 py-3.5 font-medium text-gray-900">
+                          Skilled
+                          <span className="block text-xs text-gray-400">ITI Electrician, CNC Operator, Welder, Plumber</span>
+                        </td>
+                        <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.skilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.skilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.skilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.skilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.skilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.skilled.daily}/day)</span></td>
+                      </tr>
+                      <tr>
+                        <td className="px-5 py-3.5 font-medium text-gray-900">
+                          Highly Skilled
+                          <span className="block text-xs text-gray-400">Chiller Technician, Senior Site Supervisor</span>
+                        </td>
+                        <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.highlySkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.highlySkilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.highlySkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.highlySkilled.daily}/day)</span></td>
+                        <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.highlySkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.highlySkilled.daily}/day)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
+                  <p className="font-bold mb-1">Public Wage Table Temporarily Held for Compliance Review</p>
+                  <p className="text-xs leading-relaxed">
+                    {KA_WAGE_COURT_NOTE} Until final compliance sign-off reconciles published periods
+                    and active challenges, ACS omits unverified figures here and provides itemised,
+                    site-zone-specific quotes directly to buyers.
+                  </p>
+                </div>
+                <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-xs">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-sky-50 text-navy">
+                      <tr>
+                        <th className="px-5 py-3 font-bold border-b border-gray-200">Quote Component</th>
+                        <th className="px-5 py-3 font-bold border-b border-gray-200">What to Verify</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 text-gray-700">
+                      {KA_NEUTRAL_QUOTE_CATEGORIES.map((row) => (
+                        <tr key={row.component}>
+                          <td className="px-5 py-3 font-semibold text-navy">{row.component}</td>
+                          <td className="px-5 py-3">{row.whatToCheck}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
+                  <p className="font-bold text-navy mb-1">{KA_HYPOTHETICAL_ADDITION_EXAMPLE.label}</p>
+                  <p>
+                    {KA_HYPOTHETICAL_ADDITION_EXAMPLE.lines
+                      .map((l) => `${l.label}: ₹${l.amount.toLocaleString("en-IN")}`)
+                      .join(" + ")}{" "}
+                    = <strong>₹{KA_HYPOTHETICAL_ADDITION_EXAMPLE.subtotalBeforeTax.toLocaleString("en-IN")} before tax</strong>.{" "}
+                    {KA_HYPOTHETICAL_ADDITION_EXAMPLE.disclaimer}
+                  </p>
+                </div>
               </div>
-              <span className="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">
-                Notification No. KAE 411 LWA 2023 (Gazetted 25 May 2026)
-              </span>
-            </div>
-            <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-              Karnataka&apos;s landmark reform superseded 81 fragmented industry schedules into 3 unified territorial zones. The unified Variable Dearness Allowance (VDA) is <strong>₹1,030.80/mo</strong> across all zones (reviewed annually in April).
-            </p>
-            <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-xs">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-sky-50 text-navy">
-                  <tr>
-                    <th className="px-5 py-3.5 font-bold border-b border-gray-200">Trade Category</th>
-                    <th className="px-5 py-3.5 font-bold border-b border-gray-200">Zone 1 (Greater Bengaluru / BBMP)</th>
-                    <th className="px-5 py-3.5 font-bold border-b border-gray-200">Zone 2 (Mysuru, Hubballi, Belagavi, Mangaluru)</th>
-                    <th className="px-5 py-3.5 font-bold border-b border-gray-200">Zone 3 (Other Areas &amp; Rural Belts)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 text-gray-700">
-                  <tr>
-                    <td className="px-5 py-3.5 font-medium text-gray-900">
-                      Unskilled
-                      <span className="block text-xs text-gray-400">Security Guard, Sweeper, Hamali Loader, Factory Helper</span>
-                    </td>
-                    <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.unskilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.unskilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.unskilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.unskilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.unskilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.unskilled.daily}/day)</span></td>
-                  </tr>
-                  <tr>
-                    <td className="px-5 py-3.5 font-medium text-gray-900">
-                      Semi-Skilled
-                      <span className="block text-xs text-gray-400">Head Guard, Warehouse Picker/Packer, Drill Machine Helper</span>
-                    </td>
-                    <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.semiSkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.semiSkilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.semiSkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.semiSkilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.semiSkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.semiSkilled.daily}/day)</span></td>
-                  </tr>
-                  <tr>
-                    <td className="px-5 py-3.5 font-medium text-gray-900">
-                      Skilled
-                      <span className="block text-xs text-gray-400">Armed Guard, ITI Electrician, CNC Operator, Welder, Plumber</span>
-                    </td>
-                    <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.skilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.skilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.skilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.skilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.skilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.skilled.daily}/day)</span></td>
-                  </tr>
-                  <tr>
-                    <td className="px-5 py-3.5 font-medium text-gray-900">
-                      Highly Skilled
-                      <span className="block text-xs text-gray-400">Chief Security Officer, Chiller Tech, Aerospace Cleanroom Sup</span>
-                    </td>
-                    <td className="px-5 py-3.5 font-semibold text-navy">₹{KA_WAGES_ZONE_1.highlySkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500 font-normal"> (₹{KA_WAGES_ZONE_1.highlySkilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_2.highlySkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_2.highlySkilled.daily}/day)</span></td>
-                    <td className="px-5 py-3.5">₹{KA_WAGES_ZONE_3.highlySkilled.monthly.toLocaleString("en-IN")}<span className="text-xs text-gray-500"> (₹{KA_WAGES_ZONE_3.highlySkilled.daily}/day)</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            )}
           </div>
 
           {/* Statutory On-Cost Compliance Framework */}
@@ -143,8 +185,8 @@ export default function KarnatakaMinimumWagePage() {
                 <span>Karnataka Labour Welfare Board annual remittance (₹50 employee / ₹100 employer) by December 31.</span>
               </div>
               <div className="bg-white p-4 rounded-lg border border-slate-200">
-                <span className="font-bold text-navy block text-sm mb-1">Occupier Legal Shield</span>
-                <span>Principal Employer indemnification under CLRA Section 21(4) and Factories Act Section 2(n).</span>
+                <span className="font-bold text-navy block text-sm mb-1">Principal Employer Obligations</span>
+                <span>OSH Code 2020 (Section 55 wage payment responsibility; 50-worker contractor licensing threshold, subject to Karnataka state rules).</span>
               </div>
             </div>
           </div>

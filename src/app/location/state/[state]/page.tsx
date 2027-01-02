@@ -17,6 +17,7 @@ import {
   buildKarnatakaStateHubGraphSchema,
   serializeJsonLd,
 } from "@/lib/schema";
+import { kaMeta } from "@/lib/karnataka/metadata";
 
 interface Params { state: string; }
 
@@ -43,9 +44,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const stateName = STATE_NAMES[stateSlug] ?? stateSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
   if (stateSlug === "karnataka") {
-    return {
-      title: "B2B Blue-Collar Manpower & Industrial Staffing Agency in Karnataka | Advance Corporate Security",
-      description: "Hire 5 to 500+ verified blue-collar manpower, warehouse loaders (hamali), factory staffing, Soft IFM/housekeeping, and MEP technicians across all 31 Karnataka districts. 100% CLRA, EPF, ESIC & KAE 411 compliant. Direct Karnataka Helpline: +91 93314 88999.",
+    return kaMeta({
+      path: "/location/state/karnataka",
+      title: "Manpower & Industrial Staffing Agency in Karnataka",
+      description:
+        "Compare factory helpers, warehouse staffing, loading crews, recurring workplace housekeeping and MEP technicians across Karnataka districts. Direct helpline: +91 93314 88999.",
       keywords: [
         "manpower supply Karnataka",
         "labour contractor Bengaluru",
@@ -58,8 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
         "contract labour supplier Karnataka",
         "Advance Corporate Security Karnataka",
       ],
-      alternates: { canonical: `${siteConfig.url}/location/state/karnataka` },
-    };
+    });
   }
 
   if (stateSlug === "maharashtra") {
@@ -168,6 +170,9 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
             <Link href="/quote" className="btn-primary">Get Instant Quote</Link>
             {stateSlug === "karnataka" && (
               <>
+                <Link href="/bengaluru-manpower-facility-management" className="btn-secondary">
+                  Bengaluru staffing and facilities
+                </Link>
                 <Link href="/services/blue-collar-manpower-bengaluru" className="btn-secondary">
                   🏭 Blue-Collar Manpower Bengaluru
                 </Link>
@@ -878,7 +883,11 @@ export default async function StateHubPage({ params }: { params: Promise<Params>
       <section className="py-10 bg-navy text-white text-center">
         <div className="container-acs">
           <h2 className="text-white font-roboto font-bold text-2xl mb-3">Need ACS Services in {stateName}?</h2>
-          <p className="text-gray-300 mb-6 text-sm max-w-lg mx-auto">PSARA licensed · ISO 9001:2015 · 25+ years · Full statutory compliance · 24-72 hour deployment</p>
+          <p className="text-gray-300 mb-6 text-sm max-w-lg mx-auto">
+            {stateSlug === "karnataka"
+              ? "ISO 9001:2015 · 25+ years · Itemised staffing & facility scopes · Direct Karnataka desk"
+              : "PSARA licensed · ISO 9001:2015 · 25+ years · Full statutory compliance · 24-72 hour deployment"}
+          </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/contact" className="btn-primary">Get Free Consultation</Link>
             <a href={`tel:${getRegionalPhone(stateSlug).replace(/[^+\d]/g, "")}`} className="btn-secondary">📞 {getRegionalPhone(stateSlug)}</a>

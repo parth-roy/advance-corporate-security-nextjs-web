@@ -21,6 +21,13 @@ import { getWBHubsForCity } from '@/lib/wb-industrial-hubs';
 import { isWBIndustryComboIndexable } from '@/lib/wb-content-quality';
 import { isMHIndustryComboIndexable } from '@/lib/mh-content-quality';
 import { isKAIndustryComboIndexable } from '@/lib/ka-content-quality';
+import {
+  getKaFeatureFlags,
+  isKaBlockedGuardService,
+  isKaCityRecord,
+} from '@/lib/karnataka/scope';
+import { kaMeta } from '@/lib/karnataka/metadata';
+import KaIndustryMatrixView from '@/components/karnataka/KaIndustryMatrixView';
 
 // Common search & industry aliases mapped to canonical database slugs
 const INDUSTRY_ALIASES: Record<string, string> = {
@@ -279,6 +286,22 @@ export async function generateMetadata({
     ? isKAIndustryComboIndexable(resolvedCity)
     : false;
 
+  if (isKarnataka && getKaFeatureFlags().kaAccuracy && isKaCityRecord(cityObj)) {
+    const displayService = isKaBlockedGuardService(resolvedSlug)
+      ? 'Industrial staffing and facility support'
+      : service.name;
+    return kaMeta({
+      path: `/services/${resolvedSlug}/${resolvedCity}/${resolvedIndustry}`,
+      title: `${displayService} for ${industry.name} in ${cityObj.name}`,
+      description: `Scope ${displayService.toLowerCase()} for ${industry.name.toLowerCase()} sites in ${cityObj.name}, ${districtName}, Karnataka. Compare roles, shifts, supervision and exclusions.`,
+      robots: {
+        index: shouldIndex && !isKaBlockedGuardService(resolvedSlug),
+        follow: true,
+        googleBot: { index: shouldIndex && !isKaBlockedGuardService(resolvedSlug), follow: true },
+      },
+    });
+  }
+
   return {
     title: meta.title,
     description: meta.description,
@@ -388,6 +411,22 @@ export default async function ServiceCityIndustryPage({
     rawHubs.length > 0
       ? rawHubs.map((h) => `${h.name} (${h.type})`)
       : regionExp.corridors.slice(0, 4).map((c) => `${c.name} (${c.hub})`);
+
+  if (getKaFeatureFlags().kaAccuracy && isKaCityRecord(cityObj)) {
+    return (
+      <KaIndustryMatrixView
+        serviceSlug={resolvedSlug}
+        serviceName={service.name}
+        citySlug={resolvedCity}
+        cityName={cityObj.name}
+        districtName={districtName}
+        industrySlug={resolvedIndustry}
+        industryName={industry.name}
+        nearbyHubs={nearbyHubs}
+        labourOffice={labourOffice}
+      />
+    );
+  }
 
   const intentId: BuyerIntentType = 'transactional';
   const meta = generatePageMetadata({

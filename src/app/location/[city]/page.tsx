@@ -17,6 +17,8 @@ import {
   getCityRiskAssessment,
 } from "@/lib/locationFaqHelper";
 import { buildFaqSchema, buildBreadcrumbSchema, buildCityLocalBusinessSchema, serializeJsonLd } from "@/lib/schema";
+import { getKaFeatureFlags, isKaBlockedGuardService, isKaCityRecord } from "@/lib/karnataka/scope";
+import { kaMeta } from "@/lib/karnataka/metadata";
 import CityMap from "@/components/common/CityMap";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
 import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
@@ -47,6 +49,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const isDirectPsaraState = ["West Bengal", "Jharkhand"].includes(stateName);
   const isKarnataka = cityData.stateSlug === "karnataka";
   const localPhone = getRegionalPhone(cityData.stateSlug);
+
+  if (isKarnataka && getKaFeatureFlags().kaAccuracy) {
+    return kaMeta({
+      path: `/location/${citySlug}`,
+      title: `Manpower, Warehouse Staffing & Facility Services in ${cityName}`,
+      description: `Compare factory helpers, warehouse staffing, loading crews, recurring housekeeping and MEP technician support in ${cityName}, ${stateName}. Call ${localPhone}.`,
+    });
+  }
+
   const title = isDirectPsaraState
     ? `PSARA Security, Facility Management & Manpower in ${cityName} | ACS`
     : `Blue-Collar Manpower, IFM, ITI Trades & Security in ${cityName} | ACS`;
@@ -89,7 +100,11 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
   if (!cityData) notFound();
   const { name: cityName, state: stateName, stateSlug, tier = 2 } = cityData;
   const isDirectPsaraState = ["West Bengal", "Jharkhand"].includes(stateName);
+  const isKaAccurate = getKaFeatureFlags().kaAccuracy && isKaCityRecord(cityData);
   const localPhone = getRegionalPhone(stateSlug);
+  const cityServices = isKaAccurate
+    ? ACS_SERVICES.filter((s) => !isKaBlockedGuardService(s.slug))
+    : ACS_SERVICES;
 
   const faqs = generateCityHubFaqs(cityName, stateName);
   const wageFramework = getStateWageFramework(stateName);
@@ -141,11 +156,15 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
           <h1 className="text-white font-roboto font-black text-2xl sm:text-4xl lg:text-5xl leading-tight mb-4 max-w-4xl break-words">
             {isDirectPsaraState
               ? `PSARA Security, Facility Management & Manpower in ${cityName}`
+              : isKaAccurate
+              ? `Manpower, Soft IFM, Housekeeping & Technical Staffing in ${cityName}`
               : `Blue-Collar Manpower, Soft IFM, ITI Trades & Security in ${cityName}`}
           </h1>
           <p className="text-sky-200 text-sm sm:text-lg mb-5 sm:mb-8 max-w-2xl">
             {isDirectPsaraState
               ? `Direct state-licensed security guards, factory/warehouse manpower, ITI technicians, and corporate housekeeping across ${cityName}, ${stateName}.`
+              : isKaAccurate
+              ? `Factory helpers, warehouse pickers and packers, loading crews, recurring workplace housekeeping and MEP technician staffing across ${cityName}, ${stateName}.`
               : `Direct ACS employer-of-record blue-collar manpower, mechanized Soft IFM housekeeping, and ITI technical staffing across ${cityName}, ${stateName} — alongside state-compliant security guarding.`}
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-3">
@@ -321,7 +340,7 @@ export default async function CityHubPage({ params }: { params: Promise<Params> 
             <div className="divider-sky mx-auto" />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ACS_SERVICES.map((service) => (
+            {cityServices.map((service) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}/${citySlug}`}

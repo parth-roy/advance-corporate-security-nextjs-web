@@ -1,0 +1,92 @@
+{
+  "manifestVersion": "1.0.0",
+  "auditDate": "2027-01-02",
+  "baselineCommit": "34c9eb34e6a31e85aa23934cbeb0334fbb1ccf84",
+  "sitemapSnapshot": {
+    "masterIndex": "public/sitemap.xml",
+    "referencedChildren": 31,
+    "staticChildren": 30,
+    "runtimeChildren": ["sitemap-talent.xml"],
+    "totalDistinctStaticUrls": 30718,
+    "karnatakaFiles": {
+      "sitemap-karnataka.xml": 527,
+      "sitemap-ka-matrix.xml": 800,
+      "sitemap-manpower-combos-ka.xml": 378,
+      "sitemap-iti-ka.xml": 684,
+      "sitemap-south-india.xml": 25
+    }
+  },
+  "approvedCommercialPages": [
+    { "id": "bengaluru-hub", "path": "/bengaluru-manpower-facility-management", "kind": "hub", "wave": "expanded" },
+    { "id": "blr-svc-manpower-supply", "path": "/bengaluru/manpower-supply", "kind": "service", "wave": "expanded" },
+    { "id": "blr-svc-contract-labour", "path": "/bengaluru/contract-labour-supply", "kind": "service", "wave": "expanded" },
+    { "id": "blr-svc-factory-manpower", "path": "/bengaluru/factory-manpower", "kind": "service", "wave": "expanded" },
+    { "id": "blr-svc-warehouse-manpower", "path": "/bengaluru/warehouse-manpower", "kind": "service", "wave": "pilot" },
+    { "id": "blr-svc-hamali", "path": "/bengaluru/loading-unloading-hamali", "kind": "service", "wave": "expanded" },
+    { "id": "blr-svc-facility-mgmt", "path": "/bengaluru/facility-management", "kind": "service", "wave": "expanded" },
+    { "id": "blr-svc-housekeeping", "path": "/bengaluru/housekeeping-services", "kind": "service", "wave": "expanded" },
+    { "id": "blr-svc-mep-techs", "path": "/bengaluru/mep-technicians", "kind": "service", "wave": "expanded" },
+    { "id": "blr-cor-peenya-nelamangala", "path": "/bengaluru/peenya-nelamangala", "kind": "corridor", "wave": "expanded" },
+    { "id": "blr-cor-bommasandra-jigani-chandapura", "path": "/bengaluru/bommasandra-jigani-chandapura", "kind": "corridor", "wave": "expanded" },
+    { "id": "blr-cor-whitefield-hoskote-malur", "path": "/bengaluru/whitefield-hoskote-malur", "kind": "corridor", "wave": "pilot" },
+    { "id": "blr-cor-hsr-orr-bellandur", "path": "/bengaluru/hsr-layout-orr-bellandur", "kind": "corridor", "wave": "expanded" },
+    { "id": "blr-cor-ecity-bommanahalli", "path": "/bengaluru/electronic-city-bommanahalli", "kind": "corridor", "wave": "expanded" },
+    { "id": "blr-cor-devanahalli-aerospace", "path": "/bengaluru/devanahalli-kiadb-aerospace", "kind": "corridor", "wave": "expanded" },
+    { "id": "blr-cor-bidadi-harohalli", "path": "/bengaluru/bidadi-harohalli", "kind": "corridor", "wave": "expanded" }
+  ],
+  "karnatakaIndustrialParks": [
+    "peenya-industrial-area",
+    "devanahalli-aerospace-park",
+    "vasanthanarasapura-industrial-park",
+    "bidadi-industrial-area",
+    "bommasandra-jigani-complex",
+    "narasapura-industrial-area",
+    "dharwad-bmic-mega-cluster",
+    "baikampady-industrial-area"
+  ],
+  "karnatakaSharedCorridors": [
+    "bengaluru-tumakuru-mega-manufacturing-axis",
+    "bengaluru-airport-kolar-aerospace-corridor",
+    "mysuru-bidadi-auto-precision-corridor",
+    "bmic-dharwad-belagavi-economic-node",
+    "ballari-chitradurga-steel-minerals-belt"
+  ],
+  "supportingServicePagesKeptAndDifferentiated": [
+    "/services/warehouse-logistics-manpower-bengaluru",
+    "/services/warehouse-manpower-supply/bengaluru",
+    "/services/blue-collar-manpower-bengaluru",
+    "/services/industrial-factory-workers/bengaluru",
+    "/services/industrial-housekeeping-bengaluru",
+    "/services/housekeeping/bengaluru",
+    "/services/mep-utility-maintenance-bengaluru",
+    "/services/mep-maintenance/bengaluru",
+    "/services/contract-staffing-compliance-karnataka",
+    "/services/manpower-outsourcing/bengaluru"
+  ],
+  "excludedMixedRoutes": [
+    "/bengaluru/ex-servicemen-manpower",
+    "/services/ex-servicemen-manpower-india",
+    "/kolkata/ex-servicemen-security-guards",
+    "/jobs",
+    "/jobs/bengaluru-loader-unloader-warehouse",
+    "/careers",
+    "/rate-card-calculator",
+    "/sitemap-talent.xml"
+  ],
+  "blockedGuardServiceSlugsReadOnly": [
+    "security-guard",
+    "armed-guard",
+    "night-patrol",
+    "executive-protection",
+    "event-security",
+    "industrial-security"
+  ],
+  "featureFlagsDefaults": {
+    "KA_ACCURACY_ENABLED": true,
+    "KA_CONTENT_MODE": "expanded",
+    "KA_INTAKE_MODE": "off",
+    "KA_MEASUREMENT_ENABLED": false,
+    "KA_GENERATED_ARTIFACTS_ENABLED": true,
+    "KA_SCOPE_ESTIMATOR_ENABLED": false
+  }
+}

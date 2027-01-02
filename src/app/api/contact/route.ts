@@ -9,6 +9,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { siteConfig, getContactPolicy } from "@/lib/config";
 import { syncToGoogleSheetsBackground } from "@/lib/sheetsSync";
+import { isNewKaFlow, validateKaInquiryV1 } from "@/lib/karnataka/intake";
+import { getKaFeatureFlags } from "@/lib/karnataka/scope";
+import {
+  createHttpDurableAdapter,
+  submitKaInquiryWithReceipt,
+} from "@/lib/karnataka/receipt";
 
 // In-memory sliding window rate limiter (OWASP API04:2023 mitigation)
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
@@ -245,7 +251,93 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    let body = await req.json();
+
+    // ─── 0b. Versioned Karnataka Buyer Intake (`ka-v1`) ──────
+    // Runs strictly BEFORE legacy `assignLeadOwner()` and NEVER sends the
+    // same Karnataka request down both pipelines.
+    if (isNewKaFlow(body)) {
+      const kaValidation = validateKaInquiryV1(body);
+
+      if (kaValidation.kind === "honeypot") {
+        return NextResponse.json({ success: true, message: "Your message has been received." });
+      }
+
+      if (kaValidation.kind === "invalid") {
+        return NextResponse.json(
+          {
+            success: false,
+            code: kaValidation.code,
+            message: kaValidation.message,
+            fieldErrors: kaValidation.fieldErrors,
+          },
+          { status: 400 }
+        );
+      }
+
+      if (kaValidation.kind === "valid_ka") {
+        const flags = getKaFeatureFlags();
+        if (flags.kaIntakeMode === "off") {
+          return NextResponse.json(
+            {
+              success: false,
+              durable: false,
+              errorClass: "DISABLED",
+              requestId: kaValidation.inquiry.requestId,
+              message:
+                "We couldn’t confirm receipt. Your details are still here. Retry or call the Karnataka team.",
+            },
+            { status: 503 }
+          );
+        }
+
+        const adapter = createHttpDurableAdapter();
+        const { primary, mirror } = await submitKaInquiryWithReceipt(
+          kaValidation.inquiry,
+          kaValidation.owner,
+          adapter
+        );
+
+        if (!primary.ok) {
+          console.warn(
+            `[API/contact:ka-v1] Primary storage failed: errorClass=${primary.errorClass}`
+          );
+          return NextResponse.json(
+            {
+              success: false,
+              durable: false,
+              errorClass: primary.errorClass,
+              requestId: kaValidation.inquiry.requestId,
+              message:
+                "We couldn’t confirm receipt. Your details are still here. Retry or call the Karnataka team.",
+            },
+            { status: primary.errorClass === "CONFLICT" ? 409 : 502 }
+          );
+        }
+
+        return NextResponse.json({
+          success: true,
+          durable: true,
+          requestId: primary.receipt.requestId,
+          receiptId: primary.receipt.receiptId,
+          duplicate: primary.receipt.duplicate,
+          ownerDesk: kaValidation.owner.desk,
+          ownerEmail: kaValidation.owner.email,
+          siteId: kaValidation.site.siteId,
+          siteStateSlug: "karnataka",
+          procurement: kaValidation.inquiry.procurement,
+          requiresClarification: kaValidation.owner.requiresClarification,
+          mirrorStatus: mirror.mirrored ? "mirrored" : "pending_or_skipped",
+          storedAt: primary.receipt.storedAt,
+          message: `We received your request. Your reference is ${primary.receipt.receiptId}.`,
+        });
+      }
+
+      // Clean non-KA handoff (e.g. Bengaluru visitor selecting Mumbai worksite):
+      // route through the exact legacy flow preserving its payload and owner logic.
+      body = kaValidation.legacyPayload;
+    }
+
     const {
       name,
       designation,

@@ -24,7 +24,11 @@ import { siteConfig, getRegionalPhone, getRegionalPhoneDisplay } from "@/lib/con
 import {
   getAllIndustrialParks,
   getIndustrialParkBySlug,
+  KARNATAKA_INDUSTRIAL_PARKS,
 } from "@/lib/industrialParks";
+import { getKaFeatureFlags, isKaParkSlug } from "@/lib/karnataka/scope";
+import { kaMeta } from "@/lib/karnataka/metadata";
+import KaParkView from "@/components/karnataka/KaParkView";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -56,6 +60,14 @@ export async function generateMetadata({
     };
   }
 
+  if (getKaFeatureFlags().kaAccuracy && isKaParkSlug(slug)) {
+    return kaMeta({
+      path: `/industrial-parks/${slug}`,
+      title: `${park.name} Manpower & Facility Staffing`,
+      description: `Scope industrial staffing, warehouse support, recurring housekeeping and planned technical maintenance at ${park.name}, ${park.district}, Karnataka.`,
+    });
+  }
+
   const title = `${park.name} Manpower, Facility & Gate Security | ACS`;
   const description = `${park.heroHeadline} 24/7 compliance, PF/ESIC payroll, and ${park.statutoryCompliance.minimumWageZone} staffing.`;
   const canonical = `${siteConfig.url}/industrial-parks/${slug}`;
@@ -81,6 +93,11 @@ export default async function IndustrialParkDetailPage({ params }: PageProps) {
 
   if (!park) {
     notFound();
+  }
+
+  if (getKaFeatureFlags().kaAccuracy && isKaParkSlug(slug)) {
+    const otherKaParks = KARNATAKA_INDUSTRIAL_PARKS.filter((p) => p.slug !== park.slug);
+    return <KaParkView park={park} otherKaParks={otherKaParks} />;
   }
 
   const breadcrumbs = [

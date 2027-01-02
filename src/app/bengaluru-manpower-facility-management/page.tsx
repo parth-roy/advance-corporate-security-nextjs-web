@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildSouthIndiaOrKaMetadata } from "@/lib/karnataka/page-meta";
 import { siteConfig } from "@/lib/config";
 import { serializeJsonLd } from "@/lib/schema";
 import { SOUTH_INDIA_PAGES } from "@/lib/data/south-india-hubs";
@@ -6,37 +7,27 @@ import SouthIndiaPageView from "@/components/south-india/SouthIndiaPageView";
 
 const page = SOUTH_INDIA_PAGES["bengaluru-hub"];
 
-export const metadata: Metadata = {
-  title: { absolute: page.metaTitle },
-  description: page.metaDescription,
-  keywords: page.keywords,
-  alternates: { canonical: `${siteConfig.url}${page.path}` },
-  openGraph: {
-    title: page.metaTitle,
-    description: page.metaDescription,
-    url: `${siteConfig.url}${page.path}`,
-  },
-};
+export const metadata: Metadata = buildSouthIndiaOrKaMetadata(page);
 
 const hubGraphJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://advancecorporatesecurity.com/#org",
-      name: "Advance Corporate Security",
-      alternateName: "ACS",
-      url: "https://advancecorporatesecurity.com/",
-      logo: "https://advancecorporatesecurity.com/images/acs-official-logo.avif",
-      foundingDate: "2000",
+      "@id": siteConfig.entityId,
+      name: siteConfig.name,
+      alternateName: siteConfig.shortName,
+      url: siteConfig.url,
+      logo: `${siteConfig.url}/images/acs-official-logo.avif`,
+      foundingDate: String(siteConfig.foundedYear),
     },
     {
       "@type": "EmploymentAgency",
-      "@id": "https://advancecorporatesecurity.com/bengaluru-manpower-facility-management#office",
+      "@id": `${siteConfig.url}/#localbusiness-bengaluru`,
       name: "Advance Corporate Security, Bengaluru Regional Office",
-      parentOrganization: { "@id": "https://advancecorporatesecurity.com/#org" },
-      url: "https://advancecorporatesecurity.com/bengaluru-manpower-facility-management",
-      image: "https://advancecorporatesecurity.com/images/og-default.jpg",
+      parentOrganization: { "@id": siteConfig.entityId },
+      url: `${siteConfig.url}/bengaluru-manpower-facility-management`,
+      image: `${siteConfig.url}/images/og-default.jpg`,
       telephone: "+919331488999",
       address: {
         "@type": "PostalAddress",
@@ -66,14 +57,15 @@ const hubGraphJsonLd = {
         "EPF and ESIC documentation",
         "Contract labour under the OSH Code",
       ],
-      sameAs: ["https://share.google/WPzVU7ayJqDkktpkx"],
+      sameAs: [siteConfig.gbp.karnataka],
     },
     {
       "@type": "Service",
-      "@id": "https://advancecorporatesecurity.com/bengaluru-manpower-facility-management#service",
+      "@id": `${siteConfig.url}/bengaluru-manpower-facility-management#service`,
+      url: `${siteConfig.url}/bengaluru-manpower-facility-management`,
       name: "Industrial manpower and facility services in Bengaluru",
       provider: {
-        "@id": "https://advancecorporatesecurity.com/bengaluru-manpower-facility-management#office",
+        "@id": `${siteConfig.url}/#localbusiness-bengaluru`,
       },
       areaServed: { "@type": "City", name: "Bengaluru" },
       hasOfferCatalog: {

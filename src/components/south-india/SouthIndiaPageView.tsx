@@ -9,6 +9,19 @@ import {
   serializeJsonLd,
 } from "@/lib/schema";
 import type { SouthIndiaPageData } from "@/lib/data/south-india-hubs";
+import {
+  canPublishKaRateCardDownload,
+  canPublishKaWageNumbers,
+  KA_NEUTRAL_QUOTE_CATEGORIES,
+  KA_HYPOTHETICAL_ADDITION_EXAMPLE,
+} from "@/lib/karnataka/publication";
+import { getKaCopyOverride } from "@/lib/karnataka/appendix-copy";
+import {
+  getKaFeatureFlags,
+  isKaIntakeUiEnabledForPage,
+} from "@/lib/karnataka/scope";
+import KaBuyerForm from "@/components/karnataka/KaBuyerForm";
+import ScopeEstimator from "@/components/karnataka/ScopeEstimator";
 import RateCardLeadMagnet from "./RateCardLeadMagnet";
 import SouthIndiaQuoteForm from "./SouthIndiaQuoteForm";
 
@@ -27,16 +40,29 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
     { name: page.breadcrumbLabel, url: pageUrl },
   ];
 
-  const faqSchema = buildFaqSchema(page.faqs);
-
+  const flags = getKaFeatureFlags();
   const isBengaluru = page.region === "karnataka";
+  const kaOverride = isBengaluru ? getKaCopyOverride(page.key, page.path, page.region, flags) : null;
+  const useKaBuyerForm =
+    isBengaluru && isKaIntakeUiEnabledForPage({ id: page.key, path: page.path, region: page.region }, flags);
+  const showKaWages = !isBengaluru || canPublishKaWageNumbers();
+
+  const effectiveTitle = kaOverride ? kaOverride.metaTitle : page.metaTitle;
+  const effectiveDescription = kaOverride ? kaOverride.metaDescription : page.metaDescription;
+  const effectiveH1 = kaOverride ? kaOverride.h1 : page.h1;
+  const effectiveHeroSubtitle = kaOverride ? kaOverride.openingCopy : page.heroSubtitle;
+  const effectiveFaqs = kaOverride ? kaOverride.faqs : page.faqs;
+  const effectiveRelatedLinks = kaOverride ? kaOverride.internalLinks : page.relatedLinks;
+
+  const faqSchema = buildFaqSchema(effectiveFaqs);
   const localBusinessSchema = isBengaluru
     ? {
         "@context": "https://schema.org",
         "@type": ["LocalBusiness", "EmploymentAgency"],
         "@id": `${siteConfig.url}/#localbusiness-bengaluru`,
         name: `${siteConfig.name} — Bengaluru Regional Office`,
-        url: pageUrl,
+        parentOrganization: { "@id": siteConfig.entityId },
+        url: `${siteConfig.url}/bengaluru-manpower-facility-management`,
         telephone: siteConfig.karnatakaPhone,
         email: siteConfig.email,
         image: `${siteConfig.url}/images/acs-official-logo.avif`,
@@ -62,7 +88,7 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
       ? { "@id": `${siteConfig.url}/#localbusiness-bengaluru` }
       : { "@id": siteConfig.entityId },
     areaServed: page.corridors.map((c) => ({ "@type": "Place", name: c })),
-    description: page.metaDescription,
+    description: effectiveDescription,
     url: pageUrl,
   };
 
@@ -105,8 +131,8 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(
             buildWebPageSchema({
-              title: page.metaTitle,
-              description: page.metaDescription,
+              title: effectiveTitle,
+              description: effectiveDescription,
               url: pageUrl,
             })
           ),
@@ -167,8 +193,25 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
               </div>
 
               <h1 className="text-white font-roboto font-black text-3xl sm:text-4xl lg:text-5xl leading-tight">
-                {page.h1}
+                {effectiveH1}
               </h1>
+
+              {kaOverride && (
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={kaOverride.primaryCtaHref}
+                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition shadow-sm"
+                  >
+                    {kaOverride.primaryCtaLabel}
+                  </a>
+                  <a
+                    href={kaOverride.secondaryCtaHref}
+                    className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition"
+                  >
+                    {kaOverride.secondaryCtaLabel}
+                  </a>
+                </div>
+              )}
 
               {/* 3-Bullet Trust Strip */}
               <ul className="space-y-2 pt-1">
@@ -198,16 +241,24 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
 
             {/* Instant 4-Field Quote Form Right Above the Fold */}
             <div className="lg:col-span-5" id="instant-quote">
-              <SouthIndiaQuoteForm
-                hubName={page.hubDisplayName}
-                defaultService={page.defaultService}
-                corridorLabel={primaryCorridor}
-                phone={siteConfig.karnatakaPhone}
-                rateCardPdfUrl={page.rateCard.pdfUrl}
-                rateCardPdfName={page.rateCard.pdfFileName}
-                rateCardRegionLabel={page.rateCard.regionLabel}
-                variant="hero"
-              />
+              {useKaBuyerForm ? (
+                <KaBuyerForm
+                  defaultServiceId={page.path.replace(/^\/bengaluru\//, "")}
+                  entryPath={page.path}
+                  measurementEnabled={flags.kaMeasurement}
+                />
+              ) : (
+                <SouthIndiaQuoteForm
+                  hubName={page.hubDisplayName}
+                  defaultService={page.defaultService}
+                  corridorLabel={primaryCorridor}
+                  phone={siteConfig.karnatakaPhone}
+                  rateCardPdfUrl={page.rateCard.pdfUrl}
+                  rateCardPdfName={page.rateCard.pdfFileName}
+                  rateCardRegionLabel={page.rateCard.regionLabel}
+                  variant="hero"
+                />
+              )}
             </div>
           </div>
         </div>
@@ -223,7 +274,7 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
               </span>
             </div>
             <p className="text-slate-800 text-sm sm:text-base leading-relaxed font-medium">
-              {page.heroSubtitle}
+              {effectiveHeroSubtitle}
             </p>
           </div>
         </div>
@@ -262,10 +313,10 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
       </section>
 
       {/* ── SECTION 4: Main Content & Compliance Matrix ── */}
-      <section className="section-py bg-white">
+      <section id="services" className="section-py bg-white scroll-mt-20">
         <div className="container-acs space-y-12">
           {/* Multi-Area Industrial Park Deployment Cards */}
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/40 p-6">
+          <div id="coverage" className="rounded-2xl border border-sky-200 bg-sky-50/40 p-6 scroll-mt-20">
             <div className="flex items-center gap-2 mb-4">
               <MapPin className="w-4 h-4 text-sky-700" />
               <h2 className="font-roboto font-black text-navy text-lg sm:text-xl">
@@ -286,6 +337,41 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
 
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <article className="lg:col-span-8 space-y-10">
+              {kaOverride?.exampleBlock && (
+                <div
+                  id="example-scope"
+                  className="rounded-2xl border border-sky-200 bg-sky-50/60 p-6 space-y-2.5 scroll-mt-20"
+                >
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-800 block">
+                    {kaOverride.exampleBlock.label}
+                  </span>
+                  <h2 className="font-roboto font-black text-navy text-xl sm:text-2xl">
+                    {kaOverride.exampleBlock.heading}
+                  </h2>
+                  {kaOverride.exampleBlock.paragraphs.map((p, i) => (
+                    <p key={i} className="text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              )}
+
+              {kaOverride?.corridorBrief && (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 space-y-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">
+                    Site Confirmation Brief
+                  </span>
+                  <h2 className="font-roboto font-black text-navy text-lg">
+                    {kaOverride.corridorBrief.question}
+                  </h2>
+                  <p className="text-sm text-slate-700">{kaOverride.corridorBrief.note}</p>
+                </div>
+              )}
+
+              {isBengaluru && flags.kaScopeEstimator && (
+                <ScopeEstimator enabled={flags.kaScopeEstimator} />
+              )}
+
               {page.sections.map((section) => (
                 <div key={section.heading} className="space-y-3">
                   <h2 className="font-roboto font-black text-navy text-2xl leading-snug">
@@ -340,40 +426,53 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
                 </div>
               )}
 
-              {/* 2026 Compliance & Wage Table */}
-              <div className="space-y-3">
-                <h2 className="font-roboto font-black text-navy text-2xl">
-                  {page.wageTable.title}
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600">{page.wageTable.note}</p>
-                <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
-                  <table className="w-full text-left text-xs sm:text-sm">
-                    <thead className="bg-navy text-white">
-                      <tr>
-                        {page.wageTable.headers.map((h) => (
-                          <th key={h} className="px-4 py-3 font-bold">
-                            {h}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {page.wageTable.rows.map((row, idx) => (
-                        <tr key={idx} className={idx % 2 === 1 ? "bg-slate-50/60" : "bg-white"}>
-                          {row.map((cell, ci) => (
-                            <td
-                              key={ci}
-                              className={`px-4 py-3 ${ci === 0 ? "font-semibold text-navy" : "text-slate-700"}`}
-                            >
-                              {cell}
-                            </td>
+              {/* 2026 Compliance & Wage Table (publication-gated on KA) */}
+              {showKaWages ? (
+                <div className="space-y-3">
+                  <h2 className="font-roboto font-black text-navy text-2xl">
+                    {page.wageTable.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600">{page.wageTable.note}</p>
+                  <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+                    <table className="w-full text-left text-xs sm:text-sm">
+                      <thead className="bg-navy text-white">
+                        <tr>
+                          {page.wageTable.headers.map((h) => (
+                            <th key={h} className="px-4 py-3 font-bold">
+                              {h}
+                            </th>
                           ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {page.wageTable.rows.map((row, idx) => (
+                          <tr key={idx} className={idx % 2 === 1 ? "bg-slate-50/60" : "bg-white"}>
+                            {row.map((cell, ci) => (
+                              <td
+                                key={ci}
+                                className={`px-4 py-3 ${ci === 0 ? "font-semibold text-navy" : "text-slate-700"}`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="space-y-3">
+                  <h2 className="font-roboto font-black text-navy text-2xl">
+                    Quote Components &amp; Statutory Verification
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Unverified or disputed statutory wage amounts are omitted from public tables
+                    pending owner compliance review. Request a site-specific written proposal to
+                    verify applicable rates for your exact Karnataka zone.
+                  </p>
+                </div>
+              )}
 
               {/* FAQs */}
               <div className="space-y-4">
@@ -381,7 +480,7 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
                   Procurement &amp; Operations FAQs
                 </h2>
                 <div className="space-y-3">
-                  {page.faqs.map((faq) => (
+                  {effectiveFaqs.map((faq) => (
                     <div key={faq.question} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
                       <h3 className="font-roboto font-bold text-navy text-sm sm:text-base mb-1.5">
                         {faq.question}
@@ -430,13 +529,13 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
                 </div>
               )}
 
-              {page.relatedLinks && page.relatedLinks.length > 0 && (
+              {effectiveRelatedLinks && effectiveRelatedLinks.length > 0 && (
                 <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
                   <h3 className="font-roboto font-bold text-navy text-xs uppercase tracking-wider mb-3">
                     Related Regional Resources
                   </h3>
                   <div className="flex flex-col gap-2 text-xs font-bold">
-                    {page.relatedLinks.map((rl) => (
+                    {effectiveRelatedLinks.map((rl) => (
                       <Link
                         key={rl.href}
                         href={rl.href}
@@ -451,14 +550,62 @@ export default function SouthIndiaPageView({ page, skipDefaultGraph = false }: S
             </aside>
           </div>
 
-          {/* Gated Rate Card Lead Magnet */}
-          <RateCardLeadMagnet
-            regionLabel={page.rateCard.regionLabel}
-            pdfUrl={page.rateCard.pdfUrl}
-            pdfFileName={page.rateCard.pdfFileName}
-            hubName={page.hubDisplayName}
-            phone={siteConfig.karnatakaPhone}
-          />
+          {/* Gated Rate Card Lead Magnet (suppressed on KA while PDF/wage notification is disputed) */}
+          {isBengaluru && !canPublishKaRateCardDownload() ? (
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-5">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
+                  Itemised Quote Checklist — Karnataka
+                </span>
+                <h2 className="font-roboto font-black text-navy text-xl sm:text-2xl mt-1">
+                  Compare Karnataka Staffing Quotes Without Unverified Rates
+                </h2>
+                <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
+                  Our downloadable Karnataka wage PDF is temporarily withheld pending final review of
+                  published notifications. Use the nine categories below to compare supplier quotes
+                  on the same scope and exclusions.
+                </p>
+              </div>
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead className="bg-slate-100 text-slate-800 uppercase text-[11px] tracking-wide">
+                    <tr>
+                      <th className="py-2.5 px-4">Component</th>
+                      <th className="py-2.5 px-4">What to Confirm</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {KA_NEUTRAL_QUOTE_CATEGORIES.map((row) => (
+                      <tr key={row.component}>
+                        <td className="py-2.5 px-4 font-semibold text-slate-900">{row.component}</td>
+                        <td className="py-2.5 px-4 text-slate-600">{row.whatToCheck}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-slate-700">
+                <p className="font-bold text-amber-900 mb-1">
+                  {KA_HYPOTHETICAL_ADDITION_EXAMPLE.label}
+                </p>
+                <p>
+                  {KA_HYPOTHETICAL_ADDITION_EXAMPLE.lines
+                    .map((l) => `${l.label}: ₹${l.amount.toLocaleString("en-IN")}`)
+                    .join(" + ")}{" "}
+                  = <strong>₹{KA_HYPOTHETICAL_ADDITION_EXAMPLE.subtotalBeforeTax.toLocaleString("en-IN")} before tax</strong>.{" "}
+                  {KA_HYPOTHETICAL_ADDITION_EXAMPLE.disclaimer}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <RateCardLeadMagnet
+              regionLabel={page.rateCard.regionLabel}
+              pdfUrl={page.rateCard.pdfUrl}
+              pdfFileName={page.rateCard.pdfFileName}
+              hubName={page.hubDisplayName}
+              phone={siteConfig.karnatakaPhone}
+            />
+          )}
 
           {/* Separate Candidate Utility Link (Kept Strictly Below B2B Funnels) */}
           <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">

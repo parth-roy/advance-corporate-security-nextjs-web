@@ -27,6 +27,8 @@ import { getKAHubsForCity, getKAWageZone } from "@/lib/ka-industrial-hubs";
 import { getKALocationProfile } from "@/lib/data/ka-zone-dictionary";
 import { getKAMonthlyWage, KA_CURRENT_PERIOD } from "@/lib/ka-wages";
 import { isKACityIndexable } from "@/lib/ka-content-quality";
+import { getKaFeatureFlags, isKaBlockedGuardService } from "@/lib/karnataka/scope";
+import { kaMeta } from "@/lib/karnataka/metadata";
 import CityMap from "@/components/common/CityMap";
 import ClientMarquee from "@/components/common/ClientMarquee";
 import EvidenceTrustEngine from "@/components/common/EvidenceTrustEngine";
@@ -91,6 +93,23 @@ export async function generateMetadata({
   const isWestBengal = cityObj.state === "West Bengal";
   const isMaharashtra = cityObj.state === "Maharashtra";
   const isKarnataka = cityObj.state === "Karnataka";
+
+  if (isKarnataka && getKaFeatureFlags().kaAccuracy) {
+    const kaBlocked = isKaBlockedGuardService(slug);
+    const kaDisplayName = kaBlocked ? "Industrial Staffing & Facility Support" : service.name;
+    const kaIndexable = !kaBlocked && isKACityIndexable(citySlug);
+    return kaMeta({
+      path: `/services/${slug}/${citySlug}`,
+      title: `${kaDisplayName} in ${cityName}, Karnataka`,
+      description: `Scope ${kaDisplayName.toLowerCase()} in ${cityName}, Karnataka. Compare roles, shift timings, supervision, inclusions and exclusions. Call ${getRegionalPhone("karnataka")}.`,
+      robots: {
+        index: kaIndexable,
+        follow: true,
+        googleBot: { index: kaIndexable, follow: true },
+      },
+      ogImage: service.heroImage || "/images/security-service-slider.jpg",
+    });
+  }
 
   const wbWageZone = isWestBengal ? getWBWageZone(citySlug) : null;
   const mhWageZone = isMaharashtra ? getMHWageZone(citySlug) : null;

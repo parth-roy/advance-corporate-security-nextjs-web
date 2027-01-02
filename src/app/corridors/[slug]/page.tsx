@@ -21,6 +21,8 @@ import {
 import { siteConfig, getRegionalPhone, getRegionalPhoneDisplay } from "@/lib/config";
 import { getAllCorridors, getCorridorBySlug } from "@/lib/corridors";
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
+import { getKaFeatureFlags, isKaCorridorSlug } from "@/lib/karnataka/scope";
+import { kaMeta } from "@/lib/karnataka/metadata";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -45,6 +47,14 @@ export async function generateMetadata({
     return {
       title: "Industrial Corridor Not Found | Advance Corporate Security",
     };
+  }
+
+  if (getKaFeatureFlags().kaAccuracy && isKaCorridorSlug(slug)) {
+    return kaMeta({
+      path: `/corridors/${slug}`,
+      title: `${corridor.name} Industrial Staffing & Facility Services`,
+      description: `Scope industrial manpower, warehouse support, recurring housekeeping and planned technical maintenance across the ${corridor.name} corridor in Karnataka.`,
+    });
   }
 
   const title = `${corridor.name} Security & Manpower | ACS`;
@@ -74,17 +84,26 @@ export default async function CorridorDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const isKaCorridor = getKaFeatureFlags().kaAccuracy && isKaCorridorSlug(slug);
+
   const breadcrumbs = [
     { name: "Home", url: siteConfig.url },
-    { name: "Eastern Industrial Corridors", url: `${siteConfig.url}/corridors/${slug}` },
+    {
+      name: isKaCorridor ? "Karnataka Corridors" : "Eastern Industrial Corridors",
+      url: isKaCorridor ? `${siteConfig.url}/location/state/karnataka` : `${siteConfig.url}/corridors/${slug}`,
+    },
     { name: corridor.name, url: `${siteConfig.url}/corridors/${slug}` },
   ];
 
   const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "SecurityService",
-    name: `Industrial Security Services - ${corridor.name}`,
-    description: corridor.description,
+    "@type": isKaCorridor ? "Service" : "SecurityService",
+    name: isKaCorridor
+      ? `Industrial Manpower & Facility Services - ${corridor.name}`
+      : `Industrial Security Services - ${corridor.name}`,
+    description: isKaCorridor
+      ? `Industrial manpower, warehouse crews, housekeeping and planned technical support across ${corridor.name}, Karnataka.`
+      : corridor.description,
     provider: {
       "@type": "Organization",
       name: siteConfig.name,
@@ -97,7 +116,7 @@ export default async function CorridorDetailPage({ params }: PageProps) {
     },
   };
 
-  const faqSchema = buildFaqSchema(corridor.faqs);
+  const faqSchema = isKaCorridor ? null : buildFaqSchema(corridor.faqs);
 
   return (
     <>
@@ -155,22 +174,26 @@ export default async function CorridorDetailPage({ params }: PageProps) {
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-sky/15 text-sky-light text-xs font-semibold tracking-wide uppercase border border-sky/30">
                 <ShieldCheck className="w-3.5 h-3.5 text-sky" />
-                PSARA Licensed Operations
+                {isKaCorridor ? "Karnataka Industrial Staffing & IFM" : "PSARA Licensed Operations"}
               </span>
               <span className="px-3 py-1 rounded bg-white/10 text-slate-300 text-xs font-medium">
                 {corridor.region}, {corridor.state}
               </span>
-              <span className="px-3 py-1 rounded bg-amber-400/20 text-amber-300 text-xs font-semibold">
-                24-48 Hr Supervisory Mobilization
-              </span>
+              {!isKaCorridor && (
+                <span className="px-3 py-1 rounded bg-amber-400/20 text-amber-300 text-xs font-semibold">
+                  24-48 Hr Supervisory Mobilization
+                </span>
+              )}
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6 leading-[1.15] max-w-4xl">
-              {corridor.heroHeadline}
+              {isKaCorridor ? `${corridor.name} — Staffing & Facility Scope` : corridor.heroHeadline}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed mb-8 font-light">
-              {corridor.description}
+              {isKaCorridor
+                ? `Scope production-line staffing, warehouse teams, recurring workplace housekeeping and technical maintenance across ${corridor.keyIndustrialZones.slice(0, 4).join(", ")} in Karnataka. Share the exact site locality and shift hours for an itemised proposal.`
+                : corridor.description}
             </p>
 
             {/* Mobilization Guarantee Banner */}
@@ -211,10 +234,10 @@ export default async function CorridorDetailPage({ params }: PageProps) {
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href="/quote"
+                href={isKaCorridor ? "/bengaluru-manpower-facility-management#services" : "/quote"}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-sky hover:bg-sky-dark text-white font-medium text-sm transition-colors shadow-sm"
               >
-                <span>Request Corridor Security Proposal</span>
+                <span>{isKaCorridor ? "Choose a Karnataka Service" : "Request Corridor Security Proposal"}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link

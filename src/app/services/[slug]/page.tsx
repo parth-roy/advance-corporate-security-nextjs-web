@@ -6,6 +6,7 @@ import { ACS_SERVICES, getServiceBySlug } from "@/lib/services";
 import { getEnterpriseServiceDetails } from "@/lib/serviceDetails";
 import { ACS_CITIES } from "@/lib/cities";
 import { buildBreadcrumbSchema, buildServiceSchema, buildFaqSchema, serializeJsonLd } from "@/lib/schema";
+import { kaMeta } from "@/lib/karnataka/metadata";
 import { notFound } from "next/navigation";
 import RegionalContextBanner from "@/components/common/RegionalContextBanner";
 import { ITI_TRADES, getItiTradeByUrlSlug } from "@/lib/data/iti-trades";
@@ -158,19 +159,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const bengaluruMoneyPage = getBengaluruMoneyPageBySlug(slug);
   if (bengaluruMoneyPage) {
-    const url = `${siteConfig.url}/services/${bengaluruMoneyPage.slug}`;
-    return {
+    return kaMeta({
+      path: `/services/${bengaluruMoneyPage.slug}`,
       title: bengaluruMoneyPage.metaTitle,
       description: bengaluruMoneyPage.metaDescription,
       keywords: bengaluruMoneyPage.keywords,
-      alternates: { canonical: url },
-      openGraph: {
-        title: bengaluruMoneyPage.metaTitle,
-        description: bengaluruMoneyPage.metaDescription,
-        url,
-        images: [{ url: "/images/placement-servicesw.jpg", width: 1200, height: 630 }],
-      },
-    };
+      ogImage: "/images/placement-servicesw.jpg",
+    });
   }
 
   const itiTrade = getItiTradeByUrlSlug(slug);
